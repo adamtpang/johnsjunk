@@ -2,9 +2,9 @@
 
 A simple menu of family items for sale, at [johnsjunk.vercel.app](https://johnsjunk.vercel.app).
 
-Categories: Purses, Electronics, Comic Books, Guns.
+Categories for now: Purses and Guns. Electronics and Comic Books are paused and can be added back later (see below).
 
-Purses, electronics and comic books get a **Buy with PayPal** button. Guns are cash only, in person, with no online payment.
+Purses get a **Buy with PayPal** button. Guns are cash only, in person, with no online payment.
 
 It is a plain static site: HTML, CSS and JavaScript, no build step. The items on the site right now are placeholders: generic names, descriptions, prices and neutral placeholder images in `photos/`. Real photos and price comparisons come later.
 
@@ -15,7 +15,7 @@ It is a plain static site: HTML, CSS and JavaScript, no build step. The items on
 | `index.html` | The page. |
 | `styles.css` | The look: light, minimal, mobile first. |
 | `app.js` | Loads the data and draws the menu and PayPal links. |
-| `config.json` | Site name, tagline, the one PayPal value, and the guns contact. |
+| `config.json` | Site name, tagline, the list of categories to show, the one PayPal value, and the guns contact. |
 | `items.json` | The list of items. |
 | `photos/` | Item photos, including the neutral `placeholder-*.svg` images (one per category). |
 | `favicon.svg` | Browser tab icon. |
@@ -37,7 +37,7 @@ Open `items.json`. Each item is one block like this:
 }
 ```
 
-- `category` is one of `Purses`, `Electronics`, `Comic Books`, `Guns`.
+- `category` must match a name in the `"categories"` list in `config.json` (for now `Purses` and `Guns`). Items in any other category are hidden.
 - `price` is a number in US dollars, with no `$` sign. Use `null` if there is no price yet, and the site shows "Price on request".
 - `photo` is the path to a photo in `photos/`, or `""` for a gray placeholder.
 - `status` is `available` or `sold`. Sold items get a "Sold" badge and no buy button.
@@ -86,3 +86,17 @@ Then open http://localhost:3000. Opening `index.html` directly from the folder w
 ## Deploys
 
 The Vercel project is linked to this GitHub repo. Anything pushed to `main` goes live at johnsjunk.vercel.app, so work on a branch and open a pull request unless Adam asks for a direct push.
+
+## Add a category back (or add a new one)
+
+The categories on the page come from one list in `config.json`:
+
+```json
+"categories": ["Purses", "Guns"]
+```
+
+1. Add the category name to that list, in the order you want it to appear, for example `"categories": ["Purses", "Electronics", "Comic Books", "Guns"]`.
+2. Add items with that exact `category` to `items.json`.
+3. Add a placeholder image if you want one. `photos/placeholder-electronics.svg` and `photos/placeholder-comic-books.svg` are still in the repo for this.
+
+Any non-gun category gets the PayPal button automatically. Only the `Guns` category is cash only, in person.

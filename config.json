@@ -1,6 +1,10 @@
 {
   "siteName": "John's Junk",
   "tagline": "Family items for sale.",
+  "categories": [
+    "Purses",
+    "Guns"
+  ],
   "paypal": {
     "type": "paypalme",
     "value": ""

@@ -1,6 +1,9 @@
 // John's Junk menu. Reads config.json (PayPal handle, guns contact) and items.json (the item list).
 (function () {
-  var CATEGORIES = ['Purses', 'Electronics', 'Comic Books', 'Guns'];
+  // Fallback category order if config.json has no "categories" list.
+  // To add a category back (for example Electronics or Comic Books), add its name to
+  // "categories" in config.json in the order you want, and add its items to items.json.
+  var CATEGORIES = ['Purses', 'Guns'];
   var GUNS_HEADLINE = 'Cash only, in person';
   var GUNS_LEGAL = 'Local, in person only. Contact to arrange. Buyer must be legally allowed to buy and the sale has to follow local law.';
 
@@ -136,9 +139,10 @@
       document.getElementById('example-banner').hidden = false;
     }
 
-    // Known categories first, then any extra categories found in the data.
-    var cats = CATEGORIES.slice();
-    items.forEach(function (i) { if (i.category && cats.indexOf(i.category) === -1) cats.push(i.category); });
+    // The "categories" list in config.json decides which sections show and in what order.
+    // Items in any other category are hidden.
+    var listed = Array.isArray(config.categories) && config.categories.length ? config.categories : CATEGORIES;
+    var cats = listed.slice();
 
     var menu = document.getElementById('menu');
     var nav = document.getElementById('catnav');
