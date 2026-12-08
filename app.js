@@ -1,0 +1,159 @@
+// John's Junk menu. Reads config.json (PayPal handle, guns contact) and items.json (the item list).
+(function () {
+  var CATEGORIES = ['Purses', 'Electronics', 'Comic Books', 'Guns'];
+  var GUNS_HEADLINE = 'Cash only, in person';
+  var GUNS_LEGAL = 'Local, in person only. Contact to arrange. Buyer must be legally allowed to buy and the sale has to follow local law.';
+
+  var PLACEHOLDER_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">' +
+    '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-5 3.5 3.5L15 13l5 5"/></svg>';
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function slug(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  }
+
+  function money(price) {
+    if (price == null || price === '') return null;
+    var n = Number(price);
+    if (!isFinite(n)) return null;
+    return n % 1 === 0 ? '$' + n.toLocaleString('en-US') : '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  // Builds a PayPal link from ONE config value. Never used for guns.
+  function paypalLink(paypal, item) {
+    if (!paypal || !paypal.value) return null;
+    var value = String(paypal.value).trim();
+    var amount = item.price != null && item.price !== '' && isFinite(Number(item.price)) ? Number(item.price).toFixed(2) : '';
+    if ((paypal.type || 'paypalme') === 'email') {
+      var q = 'cmd=_xclick&business=' + encodeURIComponent(value) +
+        '&item_name=' + encodeURIComponent(item.name) +
+        (amount ? '&amount=' + amount : '') +
+        '&currency_code=USD&no_shipping=1';
+      return 'https://www.paypal.com/cgi-bin/webscr?' + q;
+    }
+    var handle = value.replace(/^https?:\/\/(www\.)?paypal\.me\//i, '').replace(/^@/, '').replace(/\/.*$/, '');
+    return 'https://paypal.me/' + encodeURIComponent(handle) + (amount ? '/' + amount : '');
+  }
+
+  function renderItem(item, config) {
+    var sold = item.status === 'sold';
+    var isGun = item.category === 'Guns';
+    var card = el('article', 'item' + (sold ? ' sold' : ''));
+
+    var photo = el('div', 'photo');
+    if (item.photo) {
+      var img = document.createElement('img');
+      img.src = item.photo;
+      img.alt = item.name || '';
+      img.loading = 'lazy';
+      photo.appendChild(img);
+    } else {
+      photo.innerHTML = PLACEHOLDER_ICON;
+    }
+    if (sold) photo.appendChild(el('span', 'badge sold', 'Sold'));
+    else if (item.example) photo.appendChild(el('span', 'badge example', 'Example'));
+    card.appendChild(photo);
+
+    var body = el('div', 'body');
+    body.appendChild(el('h3', 'name', item.name || 'Untitled item'));
+    if (item.condition) body.appendChild(el('p', 'meta', 'Condition: ' + item.condition));
+    if (item.notes) body.appendChild(el('p', 'notes', item.notes));
+
+    var row = el('div', 'row');
+    var p = money(item.price);
+    row.appendChild(el('span', 'price' + (p ? '' : ' tbd'), p || 'Price on request'));
+
+    if (sold) {
+      row.appendChild(el('span', 'btn disabled', 'Sold'));
+    } else if (isGun) {
+      row.appendChild(el('span', 'cash', 'Cash only'));
+    } else {
+      var link = paypalLink(config.paypal, item);
+      if (link) {
+        var a = el('a', 'btn', 'Buy with PayPal');
+        a.href = link;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        row.appendChild(a);
+      } else {
+        row.appendChild(el('span', 'btn disabled', 'PayPal soon'));
+      }
+    }
+    body.appendChild(row);
+    card.appendChild(body);
+    return card;
+  }
+
+  function renderCategory(name, items, config) {
+    var id = slug(name);
+    var sec = el('section', 'cat');
+    sec.id = id;
+    sec.appendChild(el('h2', null, name));
+
+    if (name === 'Guns') {
+      var note = el('div', 'cat-note');
+      note.appendChild(el('strong', null, GUNS_HEADLINE));
+      note.appendChild(el('p', null, GUNS_LEGAL));
+      var c = config.gunsContact && String(config.gunsContact).trim();
+      note.appendChild(el('p', null, 'Contact: ' + (c || 'coming soon')));
+      sec.appendChild(note);
+    }
+
+    var grid = el('div', 'grid');
+    items.forEach(function (it) { grid.appendChild(renderItem(it, config)); });
+    sec.appendChild(grid);
+    return sec;
+  }
+
+  function loadJSON(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('Could not load ' + url);
+      return r.json();
+    });
+  }
+
+  Promise.all([loadJSON('config.json'), loadJSON('items.json')]).then(function (res) {
+    var config = res[0] || {};
+    var items = Array.isArray(res[1]) ? res[1] : [];
+
+    if (config.siteName) {
+      document.title = config.siteName;
+      document.querySelector('.brand').textContent = config.siteName;
+      document.getElementById('title').textContent = config.siteName;
+    }
+    if (config.tagline) document.getElementById('tagline').textContent = config.tagline;
+    if (items.length && items.every(function (i) { return i.example; })) {
+      document.getElementById('example-banner').hidden = false;
+    }
+
+    // Known categories first, then any extra categories found in the data.
+    var cats = CATEGORIES.slice();
+    items.forEach(function (i) { if (i.category && cats.indexOf(i.category) === -1) cats.push(i.category); });
+
+    var menu = document.getElementById('menu');
+    var nav = document.getElementById('catnav');
+    cats.forEach(function (cat) {
+      var list = items.filter(function (i) { return i.category === cat; });
+      if (!list.length) return;
+      var a = el('a', null, cat);
+      a.href = '#' + slug(cat);
+      nav.appendChild(a);
+      menu.appendChild(renderCategory(cat, list, config));
+    });
+
+    // Jump to a category if the URL has #category (sections exist only after render).
+    if (location.hash) {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
+    }
+  }).catch(function (err) {
+    document.getElementById('menu').appendChild(el('p', 'meta', err.message));
+  });
+})();

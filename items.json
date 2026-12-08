@@ -1,0 +1,57 @@
+[
+  {
+    "id": "example-gun-1",
+    "name": "EXAMPLE: Gun placeholder",
+    "category": "Guns",
+    "price": null,
+    "photo": "",
+    "condition": "",
+    "notes": "Placeholder only. Replace with a real item.",
+    "status": "available",
+    "example": true
+  },
+  {
+    "id": "example-gun-2",
+    "name": "EXAMPLE: Second gun placeholder",
+    "category": "Guns",
+    "price": null,
+    "photo": "",
+    "condition": "",
+    "notes": "Placeholder only. Shows how a sold item looks.",
+    "status": "sold",
+    "example": true
+  },
+  {
+    "id": "example-purse-1",
+    "name": "EXAMPLE: Purse placeholder",
+    "category": "Purses",
+    "price": null,
+    "photo": "",
+    "condition": "",
+    "notes": "Placeholder only. Replace with a real item.",
+    "status": "available",
+    "example": true
+  },
+  {
+    "id": "example-electronics-1",
+    "name": "EXAMPLE: Electronics placeholder",
+    "category": "Electronics",
+    "price": null,
+    "photo": "",
+    "condition": "",
+    "notes": "Placeholder only. Replace with a real item.",
+    "status": "available",
+    "example": true
+  },
+  {
+    "id": "example-comic-1",
+    "name": "EXAMPLE: Comic book placeholder",
+    "category": "Comic Books",
+    "price": null,
+    "photo": "",
+    "condition": "",
+    "notes": "Placeholder only. Replace with a real item.",
+    "status": "available",
+    "example": true
+  }
+]

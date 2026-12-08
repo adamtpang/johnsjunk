@@ -1,0 +1,9 @@
+{
+  "siteName": "John's Junk",
+  "tagline": "Family items for sale.",
+  "paypal": {
+    "type": "paypalme",
+    "value": ""
+  },
+  "gunsContact": ""
+}

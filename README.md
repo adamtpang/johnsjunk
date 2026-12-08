@@ -1,0 +1,87 @@
+# John's Junk
+
+A simple menu of family items for sale, at [johnsjunk.vercel.app](https://johnsjunk.vercel.app).
+
+Categories: Purses, Electronics, Comic Books, Guns.
+
+Purses, electronics and comic books get a **Buy with PayPal** button. Guns are cash only, in person, with no online payment.
+
+It is a plain static site: HTML, CSS and JavaScript, no build step. The items on the site right now are EXAMPLE placeholders so you can see the layout.
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `index.html` | The page. |
+| `styles.css` | The look: light, minimal, mobile first. |
+| `app.js` | Loads the data and draws the menu and PayPal links. |
+| `config.json` | Site name, tagline, the one PayPal value, and the guns contact. |
+| `items.json` | The list of items. |
+| `photos/` | Item photos. |
+| `favicon.svg` | Browser tab icon. |
+
+## Add or edit an item
+
+Open `items.json`. Each item is one block like this:
+
+```json
+{
+  "id": "purse-1",
+  "name": "Item name",
+  "category": "Purses",
+  "price": 50,
+  "photo": "photos/purse-1.jpg",
+  "condition": "Good",
+  "notes": "Short note about the item.",
+  "status": "available"
+}
+```
+
+- `category` is one of `Purses`, `Electronics`, `Comic Books`, `Guns`.
+- `price` is a number in US dollars, with no `$` sign. Use `null` if there is no price yet, and the site shows "Price on request".
+- `photo` is the path to a photo in `photos/`, or `""` for a gray placeholder.
+- `status` is `available` or `sold`. Sold items get a "Sold" badge and no buy button.
+- `example` marks a placeholder. Delete the `"example": true` line, or the whole example item, once real items are in.
+
+Items show in the order they are listed in `items.json`, grouped by category.
+
+## Add photos
+
+1. Put the photo in `photos/`, for example `photos/purse-1.jpg`. Use short names with no spaces.
+2. Set `"photo": "photos/purse-1.jpg"` on that item.
+3. Photos around 1200 pixels wide and under 500 KB load fast on phones.
+
+## Set up PayPal
+
+Open `config.json`. There is one PayPal setting:
+
+```json
+"paypal": {
+  "type": "paypalme",
+  "value": ""
+}
+```
+
+- For a PayPal.Me link, keep `"type": "paypalme"` and put the handle in `value`, for example `yourhandle`. The button goes to `paypal.me/yourhandle/AMOUNT`.
+- For a PayPal account email, set `"type": "email"` and put the email in `value`. The button opens a PayPal Buy Now page with the item name and price filled in.
+
+While `value` is empty, non-gun items show a gray "PayPal soon" button. Only add a PayPal email or handle after the owner of that PayPal account says it is OK to publish it on a public site.
+
+## Guns policy
+
+- Guns are **cash only, in person**. The Guns section says so at the top.
+- Guns never get a PayPal button or any other online payment link, even when PayPal is set up. This is built into `app.js` by category.
+- The Guns section also shows: "Local, in person only. Contact to arrange. Buyer must be legally allowed to buy and the sale has to follow local law."
+- The guns contact is `"gunsContact"` in `config.json`. It is blank for now, so the site shows "Contact: coming soon".
+
+## Preview on your computer
+
+```bash
+python -m http.server 3000
+```
+
+Then open http://localhost:3000. Opening `index.html` directly from the folder will not load the data, because browsers block `fetch` on local files.
+
+## Deploys
+
+The Vercel project is linked to this GitHub repo. Anything pushed to `main` goes live at johnsjunk.vercel.app, so work on a branch and open a pull request unless Adam asks for a direct push.
