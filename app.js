@@ -3,7 +3,7 @@
   // Fallback category order if config.json has no "categories" list.
   // To add a category back (for example Electronics or Comic Books), add its name to
   // "categories" in config.json in the order you want, and add its items to items.json.
-  var CATEGORIES = ['Purses', 'Guns'];
+  var CATEGORIES = ['Guns', 'Purses'];
   var GUNS_HEADLINE = 'Cash only, in person';
   var GUNS_LEGAL = 'Local, in person only. Contact to arrange. Buyer must be legally allowed to buy and the sale has to follow local law.';
 
@@ -141,9 +141,14 @@
       sec.appendChild(note);
     }
 
-    var grid = el('div', 'grid');
-    items.forEach(function (it) { grid.appendChild(renderItem(it, config)); });
-    sec.appendChild(grid);
+    var noteText = config.categoryNotes && config.categoryNotes[name];
+    if (noteText) sec.appendChild(el('p', 'coming-soon', noteText));
+
+    if (items.length) {
+      var grid = el('div', 'grid');
+      items.forEach(function (it) { grid.appendChild(renderItem(it, config)); });
+      sec.appendChild(grid);
+    }
     return sec;
   }
 
@@ -164,9 +169,10 @@
       document.getElementById('title').textContent = config.siteName;
     }
     if (config.tagline) document.getElementById('tagline').textContent = config.tagline;
-    if (items.some(function (i) { return i.example; })) {
-      document.getElementById('example-banner').hidden = false;
-    }
+    // Placeholder note at the top and in the footer: only if a visible item is a placeholder.
+    var visibleExample = items.some(function (i) { return i.example && !i.hidden; });
+    document.getElementById('example-banner').hidden = !visibleExample;
+    document.getElementById('example-footer').hidden = !visibleExample;
 
     // The "categories" list in config.json decides which sections show and in what order.
     // Items in any other category are hidden.
@@ -176,8 +182,9 @@
     var menu = document.getElementById('menu');
     var nav = document.getElementById('catnav');
     cats.forEach(function (cat) {
-      var list = items.filter(function (i) { return i.category === cat; });
-      if (!list.length) return;
+      var list = items.filter(function (i) { return i.category === cat && !i.hidden; });
+      var hasNote = config.categoryNotes && config.categoryNotes[cat];
+      if (!list.length && !hasNote) return;
       var a = el('a', null, cat);
       a.href = '#' + slug(cat);
       nav.appendChild(a);

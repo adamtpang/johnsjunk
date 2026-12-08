@@ -2,12 +2,15 @@
   "siteName": "John's Junk",
   "tagline": "Family items for sale.",
   "categories": [
-    "Purses",
-    "Guns"
+    "Guns",
+    "Purses"
   ],
   "paypal": {
     "type": "paypalme",
     "value": ""
   },
-  "gunsContact": ""
+  "gunsContact": "",
+  "categoryNotes": {
+    "Purses": "Purses coming soon"
+  }
 }

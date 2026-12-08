@@ -8,7 +8,8 @@
     "condition": "",
     "notes": "Placeholder description. Leather handbag with a top handle.",
     "status": "available",
-    "example": true
+    "example": true,
+    "hidden": true
   },
   {
     "id": "purse-2",
@@ -19,7 +20,8 @@
     "condition": "",
     "notes": "Placeholder description. Everyday shoulder bag with a long strap.",
     "status": "available",
-    "example": true
+    "example": true,
+    "hidden": true
   },
   {
     "id": "purse-3",
@@ -30,7 +32,8 @@
     "condition": "",
     "notes": "Placeholder description. Small clutch for evenings.",
     "status": "available",
-    "example": true
+    "example": true,
+    "hidden": true
   },
   {
     "id": "purse-4",
@@ -41,14 +44,14 @@
     "condition": "",
     "notes": "Placeholder description. Roomy tote with two handles.",
     "status": "available",
-    "example": true
+    "example": true,
+    "hidden": true
   },
   {
     "id": "gun-taurus-g2c",
     "name": "Taurus G2C 9mm",
     "category": "Guns",
-    "price": null,
-    "priceText": "Price coming soon",
+    "price": 200,
     "photo": "photos/gun-taurus-g2c.jpg",
     "photoDetail": "photos/gun-taurus-g2c-detail.jpg",
     "condition": "ask",
@@ -60,8 +63,7 @@
     "id": "gun-springfield-xds",
     "name": "Springfield Armory XD-S 9mm",
     "category": "Guns",
-    "price": null,
-    "priceText": "Price coming soon",
+    "price": 285,
     "photo": "photos/gun-springfield-xds.jpg",
     "photoDetail": "photos/gun-springfield-xds-detail.jpg",
     "condition": "ask",
@@ -73,8 +75,7 @@
     "id": "gun-ruger-mark-ii",
     "name": "Ruger Mark II .22 LR",
     "category": "Guns",
-    "price": null,
-    "priceText": "Price coming soon",
+    "price": 395,
     "photo": "photos/gun-ruger-mark-ii.jpg",
     "photoDetail": "photos/gun-ruger-mark-ii-detail.jpg",
     "condition": "ask",
@@ -86,8 +87,7 @@
     "id": "gun-ruger-2245-lite",
     "name": "Ruger 22/45 Lite .22 LR",
     "category": "Guns",
-    "price": null,
-    "priceText": "Price coming soon",
+    "price": 550,
     "photo": "photos/gun-ruger-2245-lite.jpg",
     "photoDetail": "photos/gun-ruger-2245-lite-detail.jpg",
     "condition": "ask",
@@ -99,8 +99,7 @@
     "id": "gun-ruger-gp100",
     "name": "Ruger GP100 .357 Magnum",
     "category": "Guns",
-    "price": null,
-    "priceText": "Price coming soon",
+    "price": 725,
     "photo": "photos/gun-ruger-gp100.jpg",
     "photoDetail": "photos/gun-ruger-gp100-detail.jpg",
     "condition": "ask",

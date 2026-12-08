@@ -2,11 +2,11 @@
 
 A simple menu of family items for sale, at [johnsjunk.vercel.app](https://johnsjunk.vercel.app).
 
-Categories for now: Purses and Guns. Electronics and Comic Books are paused and can be added back later (see below).
+Categories for now, in page order: Guns and Purses. Electronics and Comic Books are paused and can be added back later (see below).
 
 Purses get a **Buy with PayPal** button. Guns are cash only, in person, with no online payment.
 
-It is a plain static site: HTML, CSS and JavaScript, no build step. The Guns section has real photos of 5 guns, with serial numbers covered. The Purses section still uses placeholder items, images and prices until real ones are added.
+It is a plain static site: HTML, CSS and JavaScript, no build step. The Guns section has real photos of 5 guns, with serial numbers covered. The Purses section shows a "Purses coming soon" note. The placeholder purse items are still in `items.json`, marked `"hidden": true`.
 
 ## Files
 
@@ -37,14 +37,15 @@ Open `items.json`. Each item is one block like this:
 }
 ```
 
-- `category` must match a name in the `"categories"` list in `config.json` (for now `Purses` and `Guns`). Items in any other category are hidden.
+- `category` must match a name in the `"categories"` list in `config.json` (for now `Guns` and `Purses`). Items in any other category are hidden.
 - `price` is a number in US dollars, with no `$` sign. Use `null` if there is no price yet, and the site shows "Price on request".
 - `photo` is the path to a photo in `photos/`, or `""` for a gray placeholder.
 - `photoDetail` is optional. If set, a small thumbnail row appears under the main photo so visitors can switch between the main photo and a detail photo.
 - `priceText` is optional. If `price` is `null` and `priceText` is set (for example `"Price coming soon"`), the site shows that text instead of "Price on request".
 - `status` is `available` or `sold`. Sold items get a "Sold" badge and no buy button.
 - `example` marks a placeholder. While it is `true`, the item shows a "Placeholder" tag on its photo and next to its price. Delete the `"example": true` line, or the whole placeholder item, once real items are in.
-- If any item has `"example": true`, the note at the top of the page also shows. The footer always says "Photos and prices are placeholders until real ones are added." Remove that footer line once real photos and prices are in.
+- If any visible item (not hidden) has `"example": true`, the note "Some photos and prices are placeholders until real ones are added." shows at the top and in the footer. It is hidden right now, because the visible guns have real photos and prices and the placeholder purses are hidden.
+- `hidden`: set `"hidden": true` on an item to keep it in `items.json` but not show it on the page. To bring the purses back, remove `"hidden": true` from the purse items and delete the Purses entry in `categoryNotes` in `config.json`.
 
 Items show in the order they are listed in `items.json`, grouped by category.
 
@@ -94,7 +95,7 @@ The Vercel project is linked to this GitHub repo. Anything pushed to `main` goes
 The categories on the page come from one list in `config.json`:
 
 ```json
-"categories": ["Purses", "Guns"]
+"categories": ["Guns", "Purses"]
 ```
 
 1. Add the category name to that list, in the order you want it to appear, for example `"categories": ["Purses", "Electronics", "Comic Books", "Guns"]`.
@@ -108,3 +109,15 @@ Any non-gun category gets the PayPal button automatically. Only the `Guns` categ
 - Gun photos on the site are rotated right side up, resized for the web, and saved with all metadata removed (including GPS).
 - Serial numbers in the gun photos are covered with a solid patch. Before adding any new gun photo, check it for serial numbers and cover them. Never put a serial number in item text, file names, alt text or commit messages.
 - Do not commit the original, unedited gun photos.
+
+## "Coming soon" note for a category
+
+`categoryNotes` in `config.json` puts a short note under a category heading:
+
+```json
+"categoryNotes": {
+  "Purses": "Purses coming soon"
+}
+```
+
+A category with no visible items still shows if it has a note here. Remove the entry to remove the note.
