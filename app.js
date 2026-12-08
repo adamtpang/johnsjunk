@@ -58,7 +58,7 @@
       photo.innerHTML = PLACEHOLDER_ICON;
     }
     if (sold) photo.appendChild(el('span', 'badge sold', 'Sold'));
-    else if (item.example) photo.appendChild(el('span', 'badge example', 'Example'));
+    else if (item.example) photo.appendChild(el('span', 'badge example', 'Placeholder'));
     card.appendChild(photo);
 
     var body = el('div', 'body');
@@ -68,7 +68,10 @@
 
     var row = el('div', 'row');
     var p = money(item.price);
-    row.appendChild(el('span', 'price' + (p ? '' : ' tbd'), p || 'Price on request'));
+    var priceWrap = el('span', 'pricewrap');
+    priceWrap.appendChild(el('span', 'price' + (p ? '' : ' tbd'), p || 'Price on request'));
+    if (item.example && p) priceWrap.appendChild(el('span', 'ptag', 'Placeholder'));
+    row.appendChild(priceWrap);
 
     if (sold) {
       row.appendChild(el('span', 'btn disabled', 'Sold'));

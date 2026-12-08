@@ -6,7 +6,7 @@ Categories: Purses, Electronics, Comic Books, Guns.
 
 Purses, electronics and comic books get a **Buy with PayPal** button. Guns are cash only, in person, with no online payment.
 
-It is a plain static site: HTML, CSS and JavaScript, no build step. The items on the site right now are EXAMPLE placeholders so you can see the layout.
+It is a plain static site: HTML, CSS and JavaScript, no build step. The items on the site right now are placeholders: generic names, descriptions, prices and neutral placeholder images in `photos/`. Real photos and price comparisons come later.
 
 ## Files
 
@@ -17,7 +17,7 @@ It is a plain static site: HTML, CSS and JavaScript, no build step. The items on
 | `app.js` | Loads the data and draws the menu and PayPal links. |
 | `config.json` | Site name, tagline, the one PayPal value, and the guns contact. |
 | `items.json` | The list of items. |
-| `photos/` | Item photos. |
+| `photos/` | Item photos, including the neutral `placeholder-*.svg` images (one per category). |
 | `favicon.svg` | Browser tab icon. |
 
 ## Add or edit an item
@@ -41,7 +41,8 @@ Open `items.json`. Each item is one block like this:
 - `price` is a number in US dollars, with no `$` sign. Use `null` if there is no price yet, and the site shows "Price on request".
 - `photo` is the path to a photo in `photos/`, or `""` for a gray placeholder.
 - `status` is `available` or `sold`. Sold items get a "Sold" badge and no buy button.
-- `example` marks a placeholder. Delete the `"example": true` line, or the whole example item, once real items are in.
+- `example` marks a placeholder. While it is `true`, the item shows a "Placeholder" tag on its photo and next to its price. Delete the `"example": true` line, or the whole placeholder item, once real items are in.
+- If every item has `"example": true`, the note at the top of the page also shows. The footer always says "Photos and prices are placeholders until real ones are added." Remove that footer line once real photos and prices are in.
 
 Items show in the order they are listed in `items.json`, grouped by category.
 

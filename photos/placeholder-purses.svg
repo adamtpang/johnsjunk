@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Purses placeholder image">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eeeef1"/><stop offset="1" stop-color="#e2e2e7"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g transform="translate(100 0)" fill="none" stroke="#9a9aa0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M150 250h300v170a20 20 0 0 1-20 20H170a20 20 0 0 1-20-20z"/><path d="M225 250v-35a75 75 0 0 1 150 0v35"/><path d="M150 320h300"/></g>
+  <text x="400" y="520" font-family='-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif' font-size="34" font-weight="600" letter-spacing="8" fill="#6e6e73" text-anchor="middle">PURSES</text>
+  <text x="400" y="560" font-family='-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif' font-size="22" fill="#9a9aa0" text-anchor="middle">Placeholder image</text>
+</svg>
