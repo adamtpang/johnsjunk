@@ -64,6 +64,31 @@
     else if (item.example) photo.appendChild(el('span', 'badge example', 'Placeholder'));
     card.appendChild(photo);
 
+    // Optional second photo (for example a close-up of the model markings).
+    // Small thumbnails under the main photo; click one to show it.
+    if (item.photo && item.photoDetail) {
+      var thumbs = el('div', 'thumbs');
+      var main = photo.querySelector('img');
+      [[item.photo, 'Main photo'], [item.photoDetail, 'Detail photo']].forEach(function (pair, idx) {
+        var b = el('button', 'thumb' + (idx === 0 ? ' active' : ''));
+        b.type = 'button';
+        b.setAttribute('aria-label', pair[1] + ' of ' + (item.name || 'item'));
+        var ti = document.createElement('img');
+        ti.src = pair[0];
+        ti.alt = '';
+        ti.loading = 'lazy';
+        b.appendChild(ti);
+        b.addEventListener('click', function () {
+          main.src = pair[0];
+          main.alt = (item.name || '') + (idx === 1 ? ', detail' : '');
+          Array.prototype.forEach.call(thumbs.children, function (c) { c.classList.remove('active'); });
+          b.classList.add('active');
+        });
+        thumbs.appendChild(b);
+      });
+      card.appendChild(thumbs);
+    }
+
     var body = el('div', 'body');
     body.appendChild(el('h3', 'name', item.name || 'Untitled item'));
     if (item.condition) body.appendChild(el('p', 'meta', 'Condition: ' + item.condition));
@@ -72,7 +97,11 @@
     var row = el('div', 'row');
     var p = money(item.price);
     var priceWrap = el('span', 'pricewrap');
-    priceWrap.appendChild(el('span', 'price' + (p ? '' : ' tbd'), p || 'Price on request'));
+    if (!p && item.priceText) {
+      priceWrap.appendChild(el('span', 'price tbd', item.priceText));
+    } else {
+      priceWrap.appendChild(el('span', 'price' + (p ? '' : ' tbd'), p || 'Price on request'));
+    }
     if (item.example && p) priceWrap.appendChild(el('span', 'ptag', 'Placeholder'));
     row.appendChild(priceWrap);
 
@@ -135,7 +164,7 @@
       document.getElementById('title').textContent = config.siteName;
     }
     if (config.tagline) document.getElementById('tagline').textContent = config.tagline;
-    if (items.length && items.every(function (i) { return i.example; })) {
+    if (items.some(function (i) { return i.example; })) {
       document.getElementById('example-banner').hidden = false;
     }
 

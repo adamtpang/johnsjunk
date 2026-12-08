@@ -6,7 +6,7 @@ Categories for now: Purses and Guns. Electronics and Comic Books are paused and 
 
 Purses get a **Buy with PayPal** button. Guns are cash only, in person, with no online payment.
 
-It is a plain static site: HTML, CSS and JavaScript, no build step. The items on the site right now are placeholders: generic names, descriptions, prices and neutral placeholder images in `photos/`. Real photos and price comparisons come later.
+It is a plain static site: HTML, CSS and JavaScript, no build step. The Guns section has real photos of 5 guns, with serial numbers covered. The Purses section still uses placeholder items, images and prices until real ones are added.
 
 ## Files
 
@@ -40,9 +40,11 @@ Open `items.json`. Each item is one block like this:
 - `category` must match a name in the `"categories"` list in `config.json` (for now `Purses` and `Guns`). Items in any other category are hidden.
 - `price` is a number in US dollars, with no `$` sign. Use `null` if there is no price yet, and the site shows "Price on request".
 - `photo` is the path to a photo in `photos/`, or `""` for a gray placeholder.
+- `photoDetail` is optional. If set, a small thumbnail row appears under the main photo so visitors can switch between the main photo and a detail photo.
+- `priceText` is optional. If `price` is `null` and `priceText` is set (for example `"Price coming soon"`), the site shows that text instead of "Price on request".
 - `status` is `available` or `sold`. Sold items get a "Sold" badge and no buy button.
 - `example` marks a placeholder. While it is `true`, the item shows a "Placeholder" tag on its photo and next to its price. Delete the `"example": true` line, or the whole placeholder item, once real items are in.
-- If every item has `"example": true`, the note at the top of the page also shows. The footer always says "Photos and prices are placeholders until real ones are added." Remove that footer line once real photos and prices are in.
+- If any item has `"example": true`, the note at the top of the page also shows. The footer always says "Photos and prices are placeholders until real ones are added." Remove that footer line once real photos and prices are in.
 
 Items show in the order they are listed in `items.json`, grouped by category.
 
@@ -100,3 +102,9 @@ The categories on the page come from one list in `config.json`:
 3. Add a placeholder image if you want one. `photos/placeholder-electronics.svg` and `photos/placeholder-comic-books.svg` are still in the repo for this.
 
 Any non-gun category gets the PayPal button automatically. Only the `Guns` category is cash only, in person.
+
+## Gun photos
+
+- Gun photos on the site are rotated right side up, resized for the web, and saved with all metadata removed (including GPS).
+- Serial numbers in the gun photos are covered with a solid patch. Before adding any new gun photo, check it for serial numbers and cover them. Never put a serial number in item text, file names, alt text or commit messages.
+- Do not commit the original, unedited gun photos.
