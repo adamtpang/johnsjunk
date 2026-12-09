@@ -57,7 +57,9 @@
     "condition": "ask",
     "notes": "9mm semi-automatic pistol. Teal frame with a stainless slide.",
     "status": "available",
-    "example": false
+    "example": false,
+    "brand": "Taurus",
+    "caliber": "9mm"
   },
   {
     "id": "gun-springfield-xds",
@@ -69,7 +71,9 @@
     "condition": "ask",
     "notes": "9mm semi-automatic pistol, subcompact. Black.",
     "status": "available",
-    "example": false
+    "example": false,
+    "brand": "Springfield",
+    "caliber": "9mm"
   },
   {
     "id": "gun-ruger-mark-ii",
@@ -81,7 +85,9 @@
     "condition": "ask",
     "notes": ".22 LR semi-automatic pistol. Blued finish, long barrel.",
     "status": "available",
-    "example": false
+    "example": false,
+    "brand": "Ruger",
+    "caliber": ".22 LR"
   },
   {
     "id": "gun-ruger-2245-lite",
@@ -93,7 +99,9 @@
     "condition": "ask",
     "notes": ".22 LR semi-automatic pistol. Blue anodized vented barrel, with a mounted optic.",
     "status": "available",
-    "example": false
+    "example": false,
+    "brand": "Ruger",
+    "caliber": ".22 LR"
   },
   {
     "id": "gun-ruger-gp100",
@@ -104,6 +112,151 @@
     "photoDetail": "photos/gun-ruger-gp100-detail.jpg",
     "condition": "ask",
     "notes": ".357 Magnum revolver. Stainless, rubber grip.",
+    "status": "available",
+    "example": false,
+    "brand": "Ruger",
+    "caliber": ".357 Magnum"
+  },
+  {
+    "id": "gun-sig-p239",
+    "name": "SIG Sauer P239 9mm",
+    "category": "Guns",
+    "brand": "SIG Sauer",
+    "caliber": "9mm",
+    "price": 525,
+    "photo": "photos/gun-sig-p239.jpg",
+    "condition": "ask",
+    "notes": "9mm compact pistol.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-walther-p22",
+    "name": "Walther P22 .22 LR with laser",
+    "category": "Guns",
+    "brand": "Walther",
+    "caliber": ".22 LR",
+    "price": 225,
+    "photo": "photos/gun-walther-p22.jpg",
+    "condition": "ask",
+    "notes": ".22 LR pistol with a laser.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-springfield-xds-mod2-osp",
+    "name": "Springfield Armory XD-S Mod.2 OSP 9mm with red dot",
+    "category": "Guns",
+    "brand": "Springfield",
+    "caliber": "9mm",
+    "price": 300,
+    "photo": "photos/gun-springfield-xds-mod2-osp.jpg",
+    "condition": "ask",
+    "notes": "9mm pistol with a red dot sight.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-sig-p365",
+    "name": "SIG Sauer P365 9mm",
+    "category": "Guns",
+    "brand": "SIG Sauer",
+    "caliber": "9mm",
+    "price": 350,
+    "photo": "photos/gun-sig-p365.jpg",
+    "condition": "ask",
+    "notes": "9mm subcompact pistol.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-glock-g42-g43",
+    "name": "Glock G42/G43",
+    "category": "Guns",
+    "brand": "Glock",
+    "caliber": "",
+    "price": 325,
+    "photo": "photos/gun-glock-g42-g43.jpg",
+    "condition": "ask",
+    "notes": "Single-stack subcompact pistol.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-springfield-xdm-40",
+    "name": "Springfield Armory XD(M) .40 S&W",
+    "category": "Guns",
+    "brand": "Springfield",
+    "caliber": ".40 S&W",
+    "price": 275,
+    "photo": "photos/gun-springfield-xdm-40.jpg",
+    "condition": "ask",
+    "notes": ".40 S&W pistol.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-hi-point-c9",
+    "name": "Hi-Point C9 9mm",
+    "category": "Guns",
+    "brand": "Hi-Point",
+    "caliber": "9mm",
+    "price": 80,
+    "photo": "photos/gun-hi-point-c9.jpg",
+    "condition": "ask",
+    "notes": "9mm pistol.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-kimber-ultra-cdp",
+    "name": "Kimber Ultra CDP",
+    "category": "Guns",
+    "brand": "Kimber",
+    "caliber": "",
+    "price": 650,
+    "photo": "photos/gun-kimber-ultra-cdp.jpg",
+    "condition": "ask",
+    "notes": "Compact 1911-style pistol.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-glock-19x",
+    "name": "Glock 19X 9mm with light",
+    "category": "Guns",
+    "brand": "Glock",
+    "caliber": "9mm",
+    "price": 475,
+    "photo": "photos/gun-glock-19x.jpg",
+    "condition": "ask",
+    "notes": "9mm pistol in coyote, with a light.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-hk-p30-40",
+    "name": "H&K P30 .40 S&W",
+    "category": "Guns",
+    "brand": "H&K",
+    "caliber": ".40 S&W",
+    "price": 550,
+    "photo": "photos/gun-hk-p30-40.jpg",
+    "condition": "ask",
+    "notes": ".40 S&W pistol.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-sw-shield-ez",
+    "name": "Smith & Wesson M&P9 Shield EZ with TLR-8G",
+    "category": "Guns",
+    "brand": "Smith & Wesson",
+    "caliber": "9mm",
+    "price": 325,
+    "photo": "photos/gun-sw-shield-ez.jpg",
+    "condition": "ask",
+    "notes": "9mm pistol with a Streamlight TLR-8G light and laser.",
     "status": "available",
     "example": false
   }

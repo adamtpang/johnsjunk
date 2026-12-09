@@ -6,8 +6,8 @@
     "Purses"
   ],
   "paypal": {
-    "type": "paypalme",
-    "value": ""
+    "type": "email",
+    "value": "angeguam@yahoo.com"
   },
   "gunsContact": "",
   "categoryNotes": {

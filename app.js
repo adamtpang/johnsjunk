@@ -126,6 +126,100 @@
     return card;
   }
 
+
+  // Simple client-side filter bar for the guns: brand, caliber, sort, text search, count.
+  function buildGunFilters(guns, grid) {
+    var bar = el('div', 'filters');
+    bar.setAttribute('role', 'search');
+
+    function uniq(key) {
+      var seen = {};
+      guns.forEach(function (g) { var v = g[key] && String(g[key]).trim(); if (v) seen[v] = true; });
+      return Object.keys(seen).sort(function (a, b) { return a.localeCompare(b); });
+    }
+
+    function select(labelText, options) {
+      var wrap = el('label', 'filter');
+      wrap.appendChild(el('span', 'filter-label', labelText));
+      var sel = document.createElement('select');
+      options.forEach(function (o) {
+        var op = document.createElement('option');
+        op.value = o[0];
+        op.textContent = o[1];
+        sel.appendChild(op);
+      });
+      wrap.appendChild(sel);
+      bar.appendChild(wrap);
+      return sel;
+    }
+
+    var brandSel = select('Brand', [['', 'All']].concat(uniq('brand').map(function (b) { return [b, b]; })));
+    var calSel = select('Caliber', [['', 'All']].concat(uniq('caliber').map(function (c) { return [c, c]; })));
+    var sortSel = select('Sort', [['newest', 'Newest'], ['low', 'Price low to high'], ['high', 'Price high to low']]);
+
+    var sw = el('label', 'filter search');
+    sw.appendChild(el('span', 'filter-label', 'Search'));
+    var search = document.createElement('input');
+    search.type = 'search';
+    search.placeholder = 'Model name';
+    search.setAttribute('aria-label', 'Search guns by model name');
+    sw.appendChild(search);
+    bar.appendChild(sw);
+
+    var count = el('p', 'filter-count');
+    count.setAttribute('aria-live', 'polite');
+    bar.appendChild(count);
+
+    var cards = Array.prototype.slice.call(grid.children);
+    var order = {};
+    guns.forEach(function (g, i) { order[i] = i; });
+
+    function priceOf(g) {
+      var n = Number(g.price);
+      return g.price == null || g.price === '' || !isFinite(n) ? null : n;
+    }
+
+    function apply() {
+      var b = brandSel.value, c = calSel.value, q = search.value.trim().toLowerCase(), srt = sortSel.value;
+      var idx = guns.map(function (g, i) { return i; });
+      idx = idx.filter(function (i) {
+        var g = guns[i];
+        if (b && g.brand !== b) return false;
+        if (c && g.caliber !== c) return false;
+        if (q && String(g.name || '').toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+      if (srt === 'low' || srt === 'high') {
+        idx.sort(function (a, z) {
+          var pa = priceOf(guns[a]), pz = priceOf(guns[z]);
+          if (pa == null && pz == null) return a - z;
+          if (pa == null) return 1; // "Price: ask" goes last
+          if (pz == null) return -1;
+          return srt === 'low' ? pa - pz || a - z : pz - pa || a - z;
+        });
+      } else {
+        idx.sort(function (a, z) { return z - a; }); // newest first: latest added is last in items.json
+      }
+      cards.forEach(function (card) { card.hidden = true; });
+      idx.forEach(function (i) {
+        cards[i].hidden = false;
+        grid.appendChild(cards[i]);
+      });
+      count.textContent = idx.length + (idx.length === 1 ? ' gun' : ' guns');
+      if (!idx.length) {
+        if (!grid.querySelector('.no-results')) grid.appendChild(el('p', 'no-results', 'No guns match. Try clearing a filter.'));
+      } else {
+        var nr = grid.querySelector('.no-results');
+        if (nr) nr.remove();
+      }
+    }
+
+    [brandSel, calSel, sortSel].forEach(function (x) { x.addEventListener('change', apply); });
+    search.addEventListener('input', apply);
+    apply();
+    return bar;
+  }
+
   function renderCategory(name, items, config) {
     var id = slug(name);
     var sec = el('section', 'cat');
@@ -144,9 +238,22 @@
     var noteText = config.categoryNotes && config.categoryNotes[name];
     if (noteText) sec.appendChild(el('p', 'coming-soon', noteText));
 
+    // Purses: show the PayPal address (one config value). Never shown for guns.
+    if (name === 'Purses' && config.paypal && config.paypal.value && config.paypal.type === 'email') {
+      var pp = el('p', 'purse-paypal');
+      pp.appendChild(document.createTextNode('Pay with PayPal: '));
+      var pa = el('a', null, String(config.paypal.value).trim());
+      pa.href = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=' + encodeURIComponent(String(config.paypal.value).trim()) + '&currency_code=USD&no_shipping=1';
+      pa.target = '_blank';
+      pa.rel = 'noopener';
+      pp.appendChild(pa);
+      sec.appendChild(pp);
+    }
+
     if (items.length) {
       var grid = el('div', 'grid');
       items.forEach(function (it) { grid.appendChild(renderItem(it, config)); });
+      if (name === 'Guns') sec.appendChild(buildGunFilters(items, grid));
       sec.appendChild(grid);
     }
     return sec;
