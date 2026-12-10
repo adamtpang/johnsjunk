@@ -5,26 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>John's Junk</title>
     <meta name="description" content="Family items for sale in New Braunfels, Texas. Guns are cash only, in person." />
-    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="theme-color" content="#09090b" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body data-shop="guns">
     <a class="skip" href="#menu">Skip to items</a>
     <header class="top">
       <div class="wrap topin">
-        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">J</span><span class="brand-name">John's Junk</span></a>
-        <nav class="cats" id="catnav" aria-label="Categories"></nav>
+        <a class="brand" href="#guns"><span class="brand-mark" aria-hidden="true">J</span><span class="brand-name">John's Junk</span></a>
+        <nav class="cats" id="catnav" aria-label="Shops"></nav>
       </div>
     </header>
 
     <main class="wrap" id="top">
-      <section class="hero">
-        <h1 id="title">John's Junk</h1>
-        <p class="sub" id="tagline">Family items for sale.</p>
-        <p class="hero-meta" id="hero-meta"></p>
-        <p class="example-banner" id="example-banner" hidden>Some photos and prices are placeholders until real ones are added.</p>
-      </section>
+      <p class="example-banner" id="example-banner" hidden>Some photos and prices are placeholders until real ones are added.</p>
 
       <div id="menu" tabindex="-1"></div>
 
@@ -34,7 +32,6 @@
     <footer class="foot">
       <div class="wrap">
         <p class="foot-thanks">Thanks for looking.</p>
-        <div id="foot-howto"></div>
         <p id="example-footer">Some photos and prices are placeholders until real ones are added.</p>
       </div>
     </footer>

@@ -360,7 +360,7 @@
     sec.id = id;
     sec.setAttribute('aria-labelledby', id + '-h');
     var head = el('div', 'cat-head');
-    var h = el('h2', null, name);
+    var h = el('h1', 'shop-title', name);
     h.id = id + '-h';
     head.appendChild(h);
     // Summary line from the data, for example "16 guns, $100 to $850". The filter bar puts
@@ -612,11 +612,46 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
+  /* ---------- Shops: Guns and Purses are two pages with their own look ---------- */
+
+  var shops = [];      // slugs in config order, for example ['guns', 'purses']
+  var currentShop = null;
+  var THEME_COLOR = { guns: '#09090b', purses: '#fbf7f4' };
+
+  function setShop(name, scroll) {
+    if (shops.indexOf(name) === -1) name = shops[0];
+    if (!name) return;
+    var changed = name !== currentShop;
+    currentShop = name;
+    document.body.dataset.shop = name;
+    shops.forEach(function (s) {
+      var sec = document.getElementById(s);
+      if (sec) sec.hidden = s !== name;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#catnav a'), function (a) {
+      if (a.dataset.shop === name) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', THEME_COLOR[name] || '#ffffff');
+    if (changed && scroll) window.scrollTo(0, 0);
+  }
+
   function routeHash(initial) {
     var id = decodeURIComponent(location.hash.slice(1));
     if (id && itemsById[id]) {
+      setShop(slug(itemsById[id].category), false);
       if (!dlg.open) openedInPage = !initial;
       showDetail(id);
+      return;
+    }
+    if (shops.indexOf(id) !== -1 || !id) {
+      if (dlg.open) {
+        openedInPage = false;
+        hideDetail();
+      }
+      // Closing an item keeps its shop; a bare address opens the first shop.
+      if (id || !currentShop) setShop(id || shops[0], !initial);
       return;
     }
     if (dlg.open) {
@@ -646,9 +681,7 @@
     if (config.siteName) {
       document.title = config.siteName;
       document.querySelector('.brand-name').textContent = config.siteName;
-      document.getElementById('title').textContent = config.siteName;
     }
-    if (config.tagline) document.getElementById('tagline').textContent = config.tagline;
     // Placeholder note at the top and in the footer: only if a visible item is a placeholder.
     var visibleExample = items.some(function (i) { return i.example && !i.hidden; });
     document.getElementById('example-banner').hidden = !visibleExample;
@@ -660,49 +693,21 @@
 
     var menu = document.getElementById('menu');
     var nav = document.getElementById('catnav');
-    var hasGuns = false;
-    var gunCount = 0;
     listed.forEach(function (cat) {
       var list = items.filter(function (i) { return i.category === cat && !i.hidden; });
       var hasNote = config.categoryNotes && config.categoryNotes[cat];
       if (!list.length && !hasNote) return;
-      if (cat === 'Guns' && list.length) {
-        hasGuns = true;
-        gunCount = list.length;
-      }
       list.forEach(function (i) { if (i.id) itemsById[i.id] = i; });
       var a = el('a', null, cat);
       a.href = '#' + slug(cat);
+      a.dataset.shop = slug(cat);
       nav.appendChild(a);
+      shops.push(slug(cat));
       menu.appendChild(renderCategory(cat, list));
     });
 
-    // Subtitle says what is actually for sale, from the data: "16 guns for sale in New Braunfels, Texas."
-    if (gunCount) {
-      document.getElementById('tagline').textContent =
-        gunCount + (gunCount === 1 ? ' gun' : ' guns') + ' for sale in ' + LOCATION + '.';
-    }
-
-    // Hero line: location, and the guns rule when guns are listed.
-    var meta = document.getElementById('hero-meta');
-    // The subtitle already names the place when guns are listed, so the pin chip only shows otherwise.
-    if (!gunCount) {
-      var loc = el('span', 'hchip');
-      loc.appendChild(icon('pin'));
-      loc.appendChild(document.createTextNode(LOCATION));
-      meta.appendChild(loc);
-    }
-    if (hasGuns) {
-      var cash = el('span', 'hchip strong');
-      cash.appendChild(icon('cash'));
-      cash.appendChild(document.createTextNode('Guns: cash only, in person'));
-      meta.appendChild(cash);
-    }
-
-    // Footer: the how-to-buy basics again.
-    if (hasGuns) document.getElementById('foot-howto').appendChild(howToBuy(true));
-
     routeHash(true);
+    if (!currentShop) setShop(shops[0], false);
   }).catch(function (err) {
     document.getElementById('menu').appendChild(el('p', 'meta', err.message));
   });

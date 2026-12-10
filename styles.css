@@ -1,23 +1,35 @@
 :root {
-  --bg: #f5f5f7;
+  /* shadcn zinc (light) as the base. Each shop overrides these below. */
+  --bg: #ffffff;
   --card: #ffffff;
-  --ink: #1d1d1f;
-  --ink-2: #424245;
-  --muted: #6e6e73;
-  --faint: #a1a1a6;
-  --line: rgba(0, 0, 0, 0.08);
-  --line-2: rgba(0, 0, 0, 0.12);
-  --accent: #0071e3;
-  --accent-hover: #0077ed;
-  --photo: #e8e8ed;
-  --r-card: 22px;
-  --r-photo: 16px;
-  --r-panel: 16px;
+  --ink: #09090b;
+  --ink-2: #3f3f46;
+  --muted: #71717a;
+  --faint: #a1a1aa;
+  --line: #e4e4e7;
+  --line-2: #d4d4d8;
+  --accent: #18181b;
+  --accent-hover: #27272a;
+  --accent-soft: rgba(24, 24, 27, 0.06);
+  --on-accent: #fafafa;
+  --on-ink: #fafafa;
+  --photo: #f4f4f5;
+  --chrome: rgba(255, 255, 255, 0.86);
+  --track: #f4f4f5;
+  --selection: rgba(24, 24, 27, 0.12);
+  --link: #18181b;
+  --focus: #a1a1aa;
+  --r-card: 12px;
+  --r-photo: 0px;
+  --r-panel: 12px;
+  --r-ctl: 8px;
   --dur-1: 150ms;
   --dur-2: 250ms;
-  --top-h: 52px;
+  --top-h: 56px;
   --gutter: 16px;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --spec: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 1px var(--line);
   --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.04), 0 18px 40px rgba(0, 0, 0, 0.10), 0 0 0 1px var(--line);
@@ -27,9 +39,9 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--top-h) + 12px); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 html.modal-open { overflow: hidden; }
-::selection { background: rgba(0, 113, 227, 0.18); }
+::selection { background: var(--selection); }
 h1, h2, h3, .name, .dname { text-wrap: balance; }
-body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { background-color: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
@@ -39,58 +51,45 @@ img { display: block; max-width: 100%; }
 .wrap { width: min(1120px, 100% - 2 * var(--gutter)); margin-inline: auto; }
 @media (min-width: 960px) { :root { --gutter: 40px; } }
 
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--ink); color: #fff; padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 12px; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--ink); color: var(--on-ink); padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: var(--r-ctl); font-weight: 600; }
 .skip:focus { top: 8px; }
-.link { color: var(--accent); }
-.link:hover { text-decoration: underline; }
+.link { color: var(--link); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.link:hover { text-decoration-color: currentColor; }
 
 /* Small line icons used in the hero, the how-to-buy box and buttons. */
 .ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Header ---------- */
-.top { position: sticky; top: 0; z-index: 20; height: var(--top-h); background: rgba(245, 245, 247, 0.8); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 20; height: var(--top-h); background: var(--chrome); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
 .topin { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 100%; }
 .brand { font-weight: 700; font-size: 17px; letter-spacing: -0.022em; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
-.brand-mark { width: 24px; height: 24px; border-radius: 8px; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 700; letter-spacing: 0; }
-.cats { display: flex; gap: 2px; }
-.cats a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; color: var(--muted); padding: 0 12px; border-radius: 999px; white-space: nowrap; transition: color var(--dur-1) var(--ease); }
+.brand-mark { width: 24px; height: 24px; border-radius: 8px; background: var(--ink); color: var(--on-ink); display: grid; place-items: center; font-size: 14px; font-weight: 700; letter-spacing: 0; }
+.cats { display: flex; gap: 0; background: var(--track); border-radius: var(--r-ctl); }
+.cats a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; color: var(--muted); padding: 0 16px; border-radius: var(--r-ctl); white-space: nowrap; transition: color var(--dur-1) var(--ease), background var(--dur-1) var(--ease); }
+.cats a[aria-current="page"] { color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 4px var(--track), inset 0 0 0 5px var(--line); font-weight: 600; }
 .cats a:hover { color: var(--ink); }
 
-/* ---------- Hero ---------- */
-.hero { padding: 28px 0 0; }
-h1 { font-size: 38px; letter-spacing: -0.04em; line-height: 1.04; font-weight: 700; }
-.sub { color: var(--muted); font-size: 17px; line-height: 1.35; margin-top: 8px; max-width: 36ch; }
-.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 14px; font-size: 14px; color: var(--ink-2); }
-.hero-meta:empty { display: none; }
-/* On phones the Guns how-to-buy box sits right below and says the same, so the hero
-   stays short and the first gun photo shows on the first screen. */
-@media (max-width: 639px) { .hero-meta { display: none; } }
-.hchip { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
-.hchip .ico { width: 16px; height: 16px; color: var(--muted); }
-.hchip.strong { font-weight: 600; color: var(--ink); }
 .example-banner { display: inline-block; margin-top: 14px; font-size: 13px; color: #7a5000; background: #fff4d6; border: 1px solid #f1d48a; border-radius: 12px; padding: 8px 12px; }
-@media (min-width: 960px) {
-  .hero { padding: 72px 0 8px; }
-  h1 { font-size: 64px; letter-spacing: -0.045em; }
-  .sub { font-size: 22px; margin-top: 12px; }
-  .hero-meta { margin-top: 22px; font-size: 15px; }
-}
 
 /* ---------- Sections ---------- */
 #menu:empty { min-height: 100vh; }
 #menu:focus { outline: none; }
-.cat { padding: 28px 0 8px; }
+.cat { padding: 16px 0 8px; }
 .cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
-.cat h2 { font-size: 28px; letter-spacing: -0.03em; font-weight: 700; line-height: 1.1; }
-@media (min-width: 960px) { .cat { padding-top: 64px; } .cat h2 { font-size: 40px; } .cat-sub { font-size: 15px; } }
+.shop-title { font-size: 28px; letter-spacing: -0.035em; font-weight: 700; line-height: 1.1; }
+@media (min-width: 960px) { .cat { padding-top: 32px; } .shop-title { font-size: 36px; } .cat-sub { font-size: 15px; } }
 .coming-soon { margin-top: 10px; color: var(--ink-2); font-size: 17px; }
 .purse-paypal { margin-top: 4px; color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
 .cat-panel { margin-top: 14px; background: var(--card); border-radius: var(--r-panel); box-shadow: var(--shadow-card); padding: 18px 20px; }
 .cat-panel .coming-soon { margin-top: 0; font-weight: 600; color: var(--ink); }
 
 /* ---------- How to buy ---------- */
-.howto { margin-top: 14px; background: var(--card); border-radius: var(--r-panel); box-shadow: var(--shadow-card); padding: 14px 16px; }
+.howto { margin-top: 10px; background: var(--card); border-radius: var(--r-panel); box-shadow: var(--shadow-card); padding: 10px 14px; }
+.howto.compact .howto-list { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.howto.compact .howto-list li { font-size: 14px; gap: 7px; }
+.howto.compact .howto-list li .ico { width: 16px; height: 16px; }
+.howto.compact .basics { margin-top: 6px; padding-top: 6px; }
 .howto-list { list-style: none; display: grid; gap: 6px; }
 .howto-list li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink-2); }
 .howto-list li .ico { color: var(--muted); }
@@ -110,59 +109,60 @@ h1 { font-size: 38px; letter-spacing: -0.04em; line-height: 1.04; font-weight: 7
 /* ---------- Filter bar ---------- */
 /* One row: search, then Brand, Caliber and Sort. The live count and Clear sit under the
    Guns heading, so the sticky bar stays one control tall on phones. */
-.filters { position: sticky; top: var(--top-h); z-index: 10; margin: 12px calc(-1 * var(--gutter)) 0; padding: 8px var(--gutter); display: flex; align-items: center; gap: 6px; background: rgba(245, 245, 247, 0.86); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); transition: box-shadow var(--dur-2) var(--ease); }
+.filters { position: sticky; top: var(--top-h); z-index: 10; margin: 4px calc(-1 * var(--gutter)) 0; padding: 8px var(--gutter); display: flex; align-items: center; gap: 6px; background: var(--chrome); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); transition: box-shadow var(--dur-2) var(--ease); }
 .filters.stuck { box-shadow: 0 1px 0 var(--line); }
 .chips { display: flex; flex: 1 1 auto; min-width: 0; gap: 6px; }
 /* On phones search is a round button until it has focus; then it takes the row. */
-.searchbox { flex: 0 0 44px; width: 44px; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 0; height: 44px; padding: 0; background: var(--card); border-radius: 999px; box-shadow: 0 0 0 1px var(--line-2); cursor: pointer; transition: box-shadow var(--dur-1) var(--ease), background var(--dur-1) var(--ease), transform var(--dur-1) var(--ease); }
+.searchbox { flex: 0 0 44px; width: 44px; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 0; height: 44px; padding: 0; background: var(--card); border-radius: var(--r-ctl); box-shadow: 0 0 0 1px var(--line-2); cursor: pointer; transition: box-shadow var(--dur-1) var(--ease), background var(--dur-1) var(--ease), transform var(--dur-1) var(--ease); }
 .searchbox svg { width: 17px; height: 17px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; flex: none; }
 .searchbox input { flex: 0 0 0; width: 0; min-width: 0; height: 100%; border: 0; background: transparent; font-size: 16px; outline: none; opacity: 0; }
 .searchbox input::placeholder { color: var(--muted); }
-.searchbox:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+.searchbox:focus-within { box-shadow: 0 0 0 2px var(--focus); }
 .searchbox.on { background: var(--ink); box-shadow: none; }
-.searchbox.on svg { stroke: #fff; }
+.searchbox.on svg { stroke: var(--on-ink); }
 .filters.searching .searchbox { flex: 1 1 auto; width: auto; justify-content: flex-start; gap: 8px; padding: 0 14px; background: var(--card); cursor: text; }
 .filters.searching .searchbox svg { stroke: var(--muted); }
 .filters.searching .searchbox input { flex: 1 1 auto; width: auto; opacity: 1; }
 .filters.searching .chips { display: none; }
 .cat-sub { display: flex; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .filter-count { font-weight: 600; white-space: nowrap; }
-.clear { flex: none; min-height: 44px; padding: 0 12px; border-radius: 999px; color: var(--accent); font-size: 14px; font-weight: 600; transition: background var(--dur-1) var(--ease), transform var(--dur-1) var(--ease); }
+.clear { flex: none; min-height: 44px; padding: 0 12px; border-radius: var(--r-ctl); color: var(--link); font-size: 14px; font-weight: 600; transition: background var(--dur-1) var(--ease), transform var(--dur-1) var(--ease); }
 .cat-sub .clear { margin: -12px -12px -12px 4px; }
-.clear:hover { background: rgba(0, 113, 227, 0.08); }
-.chip { position: relative; flex: 1 1 0; min-width: 0; height: 44px; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 10px; background: var(--card); border-radius: 999px; box-shadow: 0 0 0 1px var(--line-2); font-size: 14px; font-weight: 500; transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease), transform var(--dur-1) var(--ease); }
+.clear:hover { background: var(--accent-soft); }
+.chip { position: relative; flex: 1 1 0; min-width: 0; height: 44px; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 10px; background: var(--card); border-radius: var(--r-ctl); box-shadow: 0 0 0 1px var(--line-2); font-size: 14px; font-weight: 500; transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease), transform var(--dur-1) var(--ease); }
 .chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chip .chev { flex: none; display: inline-flex; }
 .chip .chev svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.6; }
 .chip select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; -webkit-appearance: none; appearance: none; }
-.chip:focus-within { box-shadow: 0 0 0 2px var(--accent); }
-.chip.on { background: var(--ink); box-shadow: none; color: #fff; }
+.chip:focus-within { box-shadow: 0 0 0 2px var(--focus); }
+.chip.on { background: var(--ink); box-shadow: none; color: var(--on-ink); }
 /* Very narrow phones: keep all three labels whole. */
 @media (max-width: 359px) {
   .filters, .chips { gap: 4px; }
   .chip { padding: 0 6px; gap: 3px; font-size: 13px; }
 }
 @media (min-width: 640px) {
-  .filters { margin-inline: 0; padding: 12px 0; gap: 8px; }
+  .filters { margin-inline: 0; padding: 10px 0; gap: 8px; }
   .chips { flex: none; order: 1; }
   .chip { flex: none; min-width: 100px; max-width: 200px; padding: 0 12px; }
   /* Wide screens have room for the full search field all the time. */
   .searchbox, .filters.searching .searchbox { order: 2; flex: 0 1 300px; width: auto; margin-left: auto; justify-content: flex-start; gap: 8px; padding: 0 14px; background: var(--card); box-shadow: 0 0 0 1px var(--line-2); cursor: text; }
-  .searchbox:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+  .searchbox:focus-within { box-shadow: 0 0 0 2px var(--focus); }
   .searchbox svg, .searchbox.on svg { stroke: var(--muted); }
   .searchbox input { flex: 1 1 auto; width: auto; opacity: 1; }
   .filters.searching .chips { display: flex; }
 }
 
 /* ---------- Grid and cards ---------- */
-.grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 8px; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 4px; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
-@media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+@media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+@media (min-width: 1200px) { .grid { grid-template-columns: repeat(4, 1fr); } }
 
-.item { background: var(--card); border-radius: var(--r-card); padding: 8px; display: flex; flex-direction: column; box-shadow: var(--shadow-card); transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); -webkit-tap-highlight-color: transparent; }
+.item { background: var(--card); border-radius: var(--r-card); padding: 0; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-card); transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); -webkit-tap-highlight-color: transparent; }
 .item:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .item:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+  .item:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
   .item:hover .photo img { transform: scale(1.025); }
 }
 @media (prefers-reduced-motion: no-preference) { .item:active { transform: scale(0.985); } }
@@ -170,14 +170,14 @@ h1 { font-size: 38px; letter-spacing: -0.04em; line-height: 1.04; font-weight: 7
 .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-2) var(--ease); }
 .photo svg { width: 34%; height: 34%; }
 /* A soft inner edge so busy photo backgrounds sit calmly inside the card. */
-.photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); pointer-events: none; }
+.photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -1px 0 var(--line); pointer-events: none; }
 .badge { position: absolute; top: 10px; left: 10px; z-index: 2; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 999px; padding: 4px 9px; }
 .badge.example { background: #fff4d6; color: #7a5000; }
-.badge.sold { background: var(--ink); color: #fff; }
+.badge.sold { background: var(--ink); color: var(--on-ink); }
 .badge.count { left: auto; right: 10px; top: auto; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; background: rgba(29, 29, 31, 0.62); color: #fff; text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 12px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .badge.count .ico { width: 13px; height: 13px; stroke-width: 2; }
 .badge.inline { position: static; display: inline-block; margin-bottom: 8px; }
-.body { padding: 12px 8px 4px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .name { font-size: 17px; font-weight: 600; letter-spacing: -0.018em; line-height: 1.25; }
 @media (min-width: 960px) { .name { font-size: 18px; } }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -202,14 +202,14 @@ h1 { font-size: 38px; letter-spacing: -0.04em; line-height: 1.04; font-weight: 7
 .no-results { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 48px 16px; background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-card); }
 .no-results .clear { margin-top: 8px; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: 999px; padding: 0 20px; font-size: 15px; font-weight: 600; background: var(--accent); color: #fff; white-space: nowrap; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: var(--r-ctl); padding: 0 20px; font-size: 15px; font-weight: 600; background: var(--accent); color: var(--on-accent); white-space: nowrap; margin-top: 18px; }
 .btn:hover { background: var(--accent-hover); }
-.btn.ghost { background: var(--bg); color: var(--ink); }
-.btn.ghost:hover { background: #ebebef; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.btn.ghost:hover { background: var(--line); }
 .btn .ico { width: 17px; height: 17px; }
 
 /* ---------- Footer ---------- */
-.foot { margin-top: 72px; border-top: 1px solid var(--line); padding: 32px 0 calc(36px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 13px; }
+.foot { margin-top: 48px; border-top: 1px solid var(--line); padding: 32px 0 calc(36px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 13px; }
 .foot-thanks { font-size: 15px; color: var(--ink); font-weight: 600; }
 .foot .howto { background: transparent; box-shadow: none; padding: 0; margin-top: 10px; display: block; }
 .foot .howto-list { display: grid; gap: 6px; }
@@ -218,7 +218,7 @@ h1 { font-size: 38px; letter-spacing: -0.04em; line-height: 1.04; font-weight: 7
 #example-footer { margin-top: 12px; }
 
 /* ---------- Detail sheet ---------- */
-.sheet { border: 0; padding: 0; background: var(--card); color: var(--ink); overflow: hidden; width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; inset: 0; }
+.sheet { border: 0; padding: 0; background: var(--card); color-scheme: inherit; color: var(--ink); overflow: hidden; width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; inset: 0; }
 .sheet:not([open]) { display: none; }
 .sheet::backdrop { background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .sheet-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: env(safe-area-inset-bottom); }
@@ -235,7 +235,7 @@ h1 { font-size: 38px; letter-spacing: -0.04em; line-height: 1.04; font-weight: 7
 .gthumb { width: 68px; height: 51px; padding: 0; border-radius: 8px; overflow: hidden; background: var(--photo); box-shadow: 0 0 0 1px var(--line); opacity: 0.55; transition: opacity var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease); }
 .gthumb img { width: 100%; height: 100%; object-fit: cover; }
 .gthumb:hover { opacity: 0.85; }
-.gthumb.active { opacity: 1; box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ink); }
+.gthumb.active { opacity: 1; box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--ink); }
 .sheet-info { padding: 22px 20px 36px; }
 .dname { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 10px; }
 .dprice { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; margin-top: 16px; font-variant-numeric: tabular-nums; }
@@ -251,10 +251,10 @@ h1 { font-size: 38px; letter-spacing: -0.04em; line-height: 1.04; font-weight: 7
 .close.light svg { stroke: #fff; }
 
 @media (min-width: 960px) {
-  .sheet { width: min(1060px, 100% - 80px); height: fit-content; max-height: calc(100% - 80px); margin: auto; border-radius: 28px; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.35); }
+  .sheet { width: min(1060px, 100% - 80px); height: fit-content; max-height: calc(100% - 80px); margin: auto; border-radius: var(--r-panel); box-shadow: 0 40px 100px rgba(0, 0, 0, 0.35); }
   .sheet-scroll { display: grid; grid-template-columns: 3fr 2fr; height: auto; max-height: calc(100vh - 80px); overflow: hidden; }
   .sheet-media { display: flex; flex-direction: column; justify-content: center; background: var(--card); padding: 12px 0 12px 12px; }
-  .gallery { background: var(--photo); border-radius: 16px; }
+  .gallery { background: var(--photo); border-radius: var(--r-ctl); }
   .gthumbs { padding: 12px 0 0; }
   .sheet-info { overflow-y: auto; padding: 48px 36px 36px; }
   .dname { font-size: 30px; padding-right: 36px; }
@@ -280,6 +280,106 @@ h1 { font-size: 38px; letter-spacing: -0.04em; line-height: 1.04; font-weight: 7
 .lb-scroll img.zoomed { max-width: none; max-height: none; width: 200%; cursor: zoom-out; }
 @media (min-width: 960px) { .lb-scroll img.zoomed { width: 160%; } }
 .lb-hint { color: rgba(255, 255, 255, 0.6); font-size: 13px; text-align: center; padding: 10px 0 calc(14px + env(safe-area-inset-bottom)); }
+
+/* =====================================================================
+   Two shops, two looks. The page switches body[data-shop] between
+   "guns" and "purses"; every color, corner and font below comes from
+   the tokens set here.
+   ===================================================================== */
+
+/* ---------- Guns: shadcn dark zinc, compact spec sheet ---------- */
+body[data-shop="guns"] {
+  --bg: #09090b;
+  --card: #111113;
+  --ink: #fafafa;
+  --ink-2: #d4d4d8;
+  --muted: #a1a1aa;
+  --faint: #52525b;
+  --line: #27272a;
+  --line-2: #3f3f46;
+  --accent: #fafafa;
+  --accent-hover: #e4e4e7;
+  --accent-soft: rgba(250, 250, 250, 0.08);
+  --on-accent: #18181b;
+  --on-ink: #18181b;
+  --photo: #18181b;
+  --chrome: rgba(9, 9, 11, 0.86);
+  --track: #18181b;
+  --selection: rgba(212, 162, 76, 0.35);
+  --brass: #d4a24c;
+  --link: #fafafa;
+  --focus: #d4d4d8;
+  --shadow-card: 0 0 0 1px var(--line);
+  --shadow-lift: 0 0 0 1px var(--line-2), 0 16px 40px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+body[data-shop="guns"] .item .tags { font-family: var(--spec); text-transform: uppercase; letter-spacing: 0.04em; }
+body[data-shop="guns"] .item .tag { font-size: 11.5px; font-weight: 500; }
+body[data-shop="guns"] .item .pill,
+body[data-shop="guns"] .howto-list li.lead,
+body[data-shop="guns"] .howto-list li.lead .ico { color: var(--brass); }
+body[data-shop="guns"] .badge.count { background: rgba(9, 9, 11, 0.72); }
+body[data-shop="guns"] .close { background: rgba(24, 24, 27, 0.86); box-shadow: 0 0 0 1px var(--line); }
+body[data-shop="guns"] .close svg { stroke: var(--ink); }
+body[data-shop="guns"] .close.light { background: rgba(255, 255, 255, 0.15); box-shadow: none; }
+body[data-shop="guns"] .example-banner { background: #2a2110; color: #f0d58f; border-color: #4a3a17; }
+
+/* ---------- Purses: ivory and blush, serif display, soft and luxe ---------- */
+body[data-shop="purses"] {
+  --bg: #fbf7f4;
+  --card: #ffffff;
+  --ink: #2b1d20;
+  --ink-2: #5a4447;
+  --muted: #8c7376;
+  --faint: #c9b3b0;
+  --line: #efe2de;
+  --line-2: #e4d0cb;
+  --accent: #b5596d;
+  --accent-hover: #a24d60;
+  --accent-soft: rgba(181, 89, 109, 0.08);
+  --on-accent: #ffffff;
+  --on-ink: #ffffff;
+  --photo: #f5ebe7;
+  --chrome: rgba(251, 247, 244, 0.86);
+  --track: #f3e7e3;
+  --selection: rgba(181, 89, 109, 0.18);
+  --link: #b5596d;
+  --focus: #b5596d;
+  --r-card: 20px;
+  --r-photo: 14px;
+  --r-panel: 24px;
+  --r-ctl: 999px;
+  --shadow-card: 0 1px 2px rgba(91, 52, 58, 0.04), 0 0 0 1px var(--line);
+  --shadow-lift: 0 2px 6px rgba(91, 52, 58, 0.06), 0 20px 44px rgba(91, 52, 58, 0.12), 0 0 0 1px var(--line);
+  background-image: radial-gradient(120% 60% at 50% 0%, #f7e6e2 0%, rgba(251, 247, 244, 0) 70%);
+  background-repeat: no-repeat;
+}
+body[data-shop="purses"] .brand-mark { background: var(--accent); border-radius: 50%; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 16px; }
+body[data-shop="purses"] .brand-name { font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: 0; }
+body[data-shop="purses"] .cats a[aria-current="page"] { color: var(--accent); }
+body[data-shop="purses"] .shop-title { font-family: var(--display); font-style: italic; font-weight: 500; letter-spacing: -0.01em; font-size: 46px; line-height: 1; }
+body[data-shop="purses"] .cat { padding-top: 28px; }
+body[data-shop="purses"] .cat-head { justify-content: center; text-align: center; }
+body[data-shop="purses"] .cat-panel { margin: 18px auto 0; max-width: 520px; text-align: center; padding: 40px 28px 36px; border-radius: var(--r-panel); background: var(--card); box-shadow: var(--shadow-card); }
+/* A thin rose rule with a small diamond, drawn in CSS. */
+body[data-shop="purses"] .cat-panel::before { content: "\25C6"; display: block; width: 132px; margin: 0 auto 20px; font-size: 9px; line-height: 9px; color: var(--accent); text-align: center; background: linear-gradient(var(--faint), var(--faint)) left center / 54px 1px no-repeat, linear-gradient(var(--faint), var(--faint)) right center / 54px 1px no-repeat; }
+body[data-shop="purses"] .cat-panel .coming-soon { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 30px; line-height: 1.15; color: var(--ink); }
+body[data-shop="purses"] .purse-paypal { margin-top: 14px; font-size: 14px; color: var(--muted); }
+body[data-shop="purses"] .purse-paypal .link { font-weight: 500; }
+body[data-shop="purses"] .name,
+body[data-shop="purses"] .dname { font-family: var(--display); font-weight: 600; letter-spacing: 0; }
+body[data-shop="purses"] .name { font-size: 21px; }
+body[data-shop="purses"] .price,
+body[data-shop="purses"] .dprice { color: var(--accent); font-weight: 600; }
+body[data-shop="purses"] .foot-thanks { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 20px; }
+@media (min-width: 960px) {
+  body[data-shop="purses"] .cat { padding-top: 64px; }
+  body[data-shop="purses"] .shop-title { font-size: 72px; }
+  body[data-shop="purses"] .cat-panel { padding: 52px 40px 44px; }
+  body[data-shop="purses"] .cat-panel .coming-soon { font-size: 36px; }
+}
+body[data-shop="purses"] .item { padding: 8px; }
+body[data-shop="purses"] .body { padding: 12px 8px 6px; }
 
 /* ---------- Press feedback ---------- */
 .chip:active, .btn:active, .clear:active, .close:active, .searchbox:active, .gthumb:active { transform: scale(0.97); }
