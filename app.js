@@ -623,7 +623,13 @@
     if (!name) return;
     var changed = name !== currentShop;
     currentShop = name;
+    // Switch colors at once: no transition while the theme changes.
+    var root = document.documentElement;
+    root.classList.add('theme-swap');
     document.body.dataset.shop = name;
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () { root.classList.remove('theme-swap'); });
+    });
     shops.forEach(function (s) {
       var sec = document.getElementById(s);
       if (sec) sec.hidden = s !== name;
