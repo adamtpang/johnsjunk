@@ -63,6 +63,10 @@
 
   function isGun(item) { return item.category === 'Guns'; }
 
+  // Shown names keep model codes like "TLR-8G" on one line (non-breaking hyphen).
+  // Display only: search, alt text and the data still use the plain name.
+  function displayName(s) { return String(s).replace(/-/g, String.fromCharCode(0x2011)); }
+
   function photosOf(item) {
     var list = [];
     if (item.photo) list.push(item.photo);
@@ -165,7 +169,7 @@
     card.appendChild(photo);
 
     var body = el('div', 'body');
-    body.appendChild(el('h3', 'name', item.name || 'Untitled item'));
+    body.appendChild(el('h3', 'name', displayName(item.name || 'Untitled item')));
     var t = tags(item);
     if (t) body.appendChild(t);
     var cond = realCondition(item);
@@ -184,14 +188,14 @@
   }
 
   // Filter bar for the guns: brand, caliber, sort, text search, count, clear.
-  function buildGunFilters(guns, grid, section) {
+  // The bar is one row: search, then the three pickers. The live count and Clear sit in the
+  // line under the Guns heading (summary), so the sticky bar stays short on phones.
+  function buildGunFilters(guns, grid, section, summary) {
     var bar = el('div', 'filters');
     bar.setAttribute('role', 'search');
     bar.setAttribute('aria-label', 'Filter guns');
-    var row1 = el('div', 'frow');
-    var row2 = el('div', 'frow chips');
-    bar.appendChild(row1);
-    bar.appendChild(row2);
+    var row1 = bar;
+    var row2 = el('div', 'chips');
 
     function uniq(key) {
       var seen = {};
@@ -240,10 +244,17 @@
     search.setAttribute('aria-label', 'Search guns by model name');
     sw.appendChild(search);
     row1.appendChild(sw);
+    row1.appendChild(row2);
 
-    var count = el('p', 'filter-count');
+    // On phones the search box is a round button until it is used; while it has focus it
+    // takes the whole row. With text in it and focus elsewhere it stays dark to show it is on.
+    search.addEventListener('focus', function () { bar.classList.add('searching'); });
+    search.addEventListener('blur', function () { bar.classList.remove('searching'); });
+
+    var count = el('span', 'filter-count');
     count.setAttribute('aria-live', 'polite');
-    row1.appendChild(count);
+    var range = summary.querySelector('.range');
+    summary.insertBefore(count, summary.firstChild);
 
     var brandSel = select('Brand', [['', 'All']].concat(uniq('brand').map(function (b) { return [b, b]; })), '');
     var calSel = select('Caliber', [['', 'All']].concat(uniq('caliber').map(function (c) { return [c, c]; })), '');
@@ -253,7 +264,7 @@
     clear.type = 'button';
     clear.hidden = true;
     clear.setAttribute('aria-label', 'Clear filters');
-    row1.appendChild(clear);
+    summary.appendChild(clear);
 
     var cards = Array.prototype.slice.call(grid.children);
     var empty = el('div', 'no-results');
@@ -298,6 +309,9 @@
       empty.hidden = idx.length > 0;
       [brandSel, calSel, sortSel].forEach(function (s) { s._sync(); });
       clear.hidden = !(b || c || q || srt !== sortSel._default);
+      // The overall price range only describes the full list.
+      if (range) range.hidden = idx.length !== guns.length;
+      sw.classList.toggle('on', !!q);
 
       // If the bar is stuck and the list got shorter, bring the top of the list into view.
       if (fromUser) {
@@ -349,12 +363,14 @@
     var h = el('h2', null, name);
     h.id = id + '-h';
     head.appendChild(h);
-    // Summary line from the data, for example "16 guns, $100 to $850".
+    // Summary line from the data, for example "16 guns, $100 to $850". The filter bar puts
+    // the live count and the Clear button in it.
+    var summary = null;
     if (name === 'Guns' && items.length) {
       var prices = items.map(function (i) { return Number(i.price); }).filter(function (n) { return isFinite(n) && n > 0; });
-      var sum = items.length + (items.length === 1 ? ' gun' : ' guns');
-      if (prices.length > 1) sum += ', ' + money(Math.min.apply(null, prices)) + ' to ' + money(Math.max.apply(null, prices));
-      head.appendChild(el('p', 'cat-sub', sum));
+      summary = el('p', 'cat-sub');
+      if (prices.length > 1) summary.appendChild(el('span', 'range', ', ' + money(Math.min.apply(null, prices)) + ' to ' + money(Math.max.apply(null, prices))));
+      head.appendChild(summary);
     }
     sec.appendChild(head);
 
@@ -382,7 +398,7 @@
       var grid = el('div', 'grid');
       items.forEach(function (it) { grid.appendChild(renderItem(it)); });
       if (name === 'Guns') {
-        sec.appendChild(buildGunFilters(items, grid, sec));
+        sec.appendChild(buildGunFilters(items, grid, sec, summary));
       } else {
         var first = grid.querySelector('img');
         if (first) first.loading = 'eager';
@@ -441,7 +457,7 @@
 
     info.innerHTML = '';
     if (item.example) info.appendChild(el('span', 'badge example inline', 'Placeholder'));
-    var h = el('h2', 'dname', name);
+    var h = el('h2', 'dname', displayName(name));
     h.id = 'detail-name';
     info.appendChild(h);
     var t = tags(item);
@@ -645,11 +661,15 @@
     var menu = document.getElementById('menu');
     var nav = document.getElementById('catnav');
     var hasGuns = false;
+    var gunCount = 0;
     listed.forEach(function (cat) {
       var list = items.filter(function (i) { return i.category === cat && !i.hidden; });
       var hasNote = config.categoryNotes && config.categoryNotes[cat];
       if (!list.length && !hasNote) return;
-      if (cat === 'Guns' && list.length) hasGuns = true;
+      if (cat === 'Guns' && list.length) {
+        hasGuns = true;
+        gunCount = list.length;
+      }
       list.forEach(function (i) { if (i.id) itemsById[i.id] = i; });
       var a = el('a', null, cat);
       a.href = '#' + slug(cat);
@@ -657,12 +677,21 @@
       menu.appendChild(renderCategory(cat, list));
     });
 
+    // Subtitle says what is actually for sale, from the data: "16 guns for sale in New Braunfels, Texas."
+    if (gunCount) {
+      document.getElementById('tagline').textContent =
+        gunCount + (gunCount === 1 ? ' gun' : ' guns') + ' for sale in ' + LOCATION + '.';
+    }
+
     // Hero line: location, and the guns rule when guns are listed.
     var meta = document.getElementById('hero-meta');
-    var loc = el('span', 'hchip');
-    loc.appendChild(icon('pin'));
-    loc.appendChild(document.createTextNode(LOCATION));
-    meta.appendChild(loc);
+    // The subtitle already names the place when guns are listed, so the pin chip only shows otherwise.
+    if (!gunCount) {
+      var loc = el('span', 'hchip');
+      loc.appendChild(icon('pin'));
+      loc.appendChild(document.createTextNode(LOCATION));
+      meta.appendChild(loc);
+    }
     if (hasGuns) {
       var cash = el('span', 'hchip strong');
       cash.appendChild(icon('cash'));
