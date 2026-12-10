@@ -13,6 +13,23 @@
     '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-5 3.5 3.5L15 13l5 5"/></svg>';
   var CHEVRON = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>';
 
+  // Small line icons. Decorative only, the text next to them says the same thing.
+  var ICONS = {
+    cash: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
+    pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+    phone: '<path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/>',
+    photos: '<rect x="3" y="6" width="18" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.2"/><path d="M8.5 6l1.4-2h4.2l1.4 2"/>',
+    share: '<path d="M12 15V3.5M8 7.5l4-4 4 4"/><path d="M6 11H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 11h-1"/>'
+  };
+  function icon(name) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('class', 'ico');
+    s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = ICONS[name];
+    return s;
+  }
+
   var config = {};
   var itemsById = {};
 
@@ -81,13 +98,20 @@
   // The how-to-buy box: cash only, location, contact, Texas basics.
   function howToBuy(compact) {
     var box = el('div', 'howto' + (compact ? ' compact' : ''));
-    var lead = el('p', 'howto-lead');
-    lead.appendChild(el('strong', null, 'Cash only, in person.'));
-    lead.appendChild(document.createTextNode(' In ' + LOCATION + '.'));
-    box.appendChild(lead);
+    var list = el('ul', 'howto-list');
+    list.setAttribute('aria-label', 'How to buy');
+    function line(ic, cls) {
+      var li = el('li', cls || null);
+      li.appendChild(icon(ic));
+      list.appendChild(li);
+      return li;
+    }
+    line('cash', 'lead').appendChild(document.createTextNode('Cash only, in person.'));
+    line('pin').appendChild(document.createTextNode('In ' + LOCATION + '.'));
+    box.appendChild(list);
 
     var contact = config.gunsContact && String(config.gunsContact).trim();
-    var cp = el('p', 'howto-contact');
+    var cp = line('phone', 'howto-contact');
     if (contact) {
       var digits = contact.replace(/[^0-9+]/g, '');
       cp.appendChild(document.createTextNode('Contact: '));
@@ -99,9 +123,8 @@
       cp.appendChild(document.createTextNode(' or '));
       cp.appendChild(text);
     } else {
-      cp.textContent = 'Contact: coming soon';
+      cp.appendChild(document.createTextNode('Contact: coming soon'));
     }
-    box.appendChild(cp);
 
     var ul = el('ul', 'basics');
     ul.setAttribute('aria-label', 'Texas private-sale basics');
@@ -133,7 +156,12 @@
     else photo.innerHTML = PLACEHOLDER_ICON;
     if (sold) photo.appendChild(el('span', 'badge sold', 'Sold'));
     else if (item.example) photo.appendChild(el('span', 'badge example', 'Placeholder'));
-    if (photosOf(item).length > 1) photo.appendChild(el('span', 'badge count', photosOf(item).length + ' photos'));
+    if (photosOf(item).length > 1) {
+      var cb = el('span', 'badge count');
+      cb.appendChild(icon('photos'));
+      cb.appendChild(document.createTextNode(photosOf(item).length + ' photos'));
+      photo.appendChild(cb);
+    }
     card.appendChild(photo);
 
     var body = el('div', 'body');
@@ -295,8 +323,14 @@
     emptyBtn.addEventListener('click', function () { reset(); search.focus(); });
     apply(false);
 
-    // The first two cards in display order load right away; the rest are lazy.
-    cards.filter(function (c) { return !c.hidden; }).slice(0, 2).forEach(function (c, i) {
+    // Hairline under the bar only while it is stuck to the top.
+    function syncStuck() {
+      bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= parseFloat(getComputedStyle(bar).top) + 0.5);
+    }
+    window.addEventListener('scroll', function () { window.requestAnimationFrame(syncStuck); }, { passive: true });
+
+    // The first two cards in display order (newest first) load right away; the rest are lazy.
+    Array.prototype.slice.call(grid.querySelectorAll('.item:not([hidden])'), 0, 2).forEach(function (c, i) {
       var img = c.querySelector('img');
       if (img) {
         img.loading = 'eager';
@@ -311,14 +345,25 @@
     var sec = el('section', 'cat');
     sec.id = id;
     sec.setAttribute('aria-labelledby', id + '-h');
+    var head = el('div', 'cat-head');
     var h = el('h2', null, name);
     h.id = id + '-h';
-    sec.appendChild(h);
+    head.appendChild(h);
+    // Summary line from the data, for example "16 guns, $100 to $850".
+    if (name === 'Guns' && items.length) {
+      var prices = items.map(function (i) { return Number(i.price); }).filter(function (n) { return isFinite(n) && n > 0; });
+      var sum = items.length + (items.length === 1 ? ' gun' : ' guns');
+      if (prices.length > 1) sum += ', ' + money(Math.min.apply(null, prices)) + ' to ' + money(Math.max.apply(null, prices));
+      head.appendChild(el('p', 'cat-sub', sum));
+    }
+    sec.appendChild(head);
 
     if (name === 'Guns') sec.appendChild(howToBuy(true));
 
+    // With no items to show (Purses for now), the note and PayPal line sit in one calm panel.
+    var holder = items.length ? sec : el('div', 'cat-panel');
     var noteText = config.categoryNotes && config.categoryNotes[name];
-    if (noteText) sec.appendChild(el('p', 'coming-soon', noteText));
+    if (noteText) holder.appendChild(el('p', 'coming-soon', noteText));
 
     // Purses: show the PayPal address (one config value). Never shown for guns.
     if (name === 'Purses' && config.paypal && config.paypal.value && config.paypal.type === 'email') {
@@ -329,8 +374,9 @@
       pa.target = '_blank';
       pa.rel = 'noopener';
       pp.appendChild(pa);
-      sec.appendChild(pp);
+      holder.appendChild(pp);
     }
+    if (holder !== sec && holder.children.length) sec.appendChild(holder);
 
     if (items.length) {
       var grid = el('div', 'grid');
@@ -405,6 +451,26 @@
     var cond = realCondition(item);
     if (cond) info.appendChild(el('p', 'meta', 'Condition: ' + cond));
     if (item.notes) info.appendChild(el('p', 'dnotes', item.notes));
+
+    // Share this one item: the phone share sheet when there is one, otherwise copy the link.
+    var shareRow = el('div', 'share-row');
+    var shareBtn = el('button', 'btn ghost');
+    shareBtn.type = 'button';
+    shareBtn.appendChild(icon('share'));
+    shareBtn.appendChild(document.createTextNode('Share'));
+    var shareDone = el('span', 'share-done');
+    shareDone.setAttribute('aria-live', 'polite');
+    shareBtn.addEventListener('click', function () {
+      var url = location.origin + location.pathname + '#' + encodeURIComponent(item.id);
+      if (navigator.share) {
+        navigator.share({ title: name, url: url }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { shareDone.textContent = 'Link copied'; }, function () {});
+      }
+    });
+    shareRow.appendChild(shareBtn);
+    shareRow.appendChild(shareDone);
+    info.appendChild(shareRow);
 
     if (item.status === 'sold') {
       info.appendChild(el('p', 'pill muted big', 'Sold'));
@@ -563,7 +629,7 @@
 
     if (config.siteName) {
       document.title = config.siteName;
-      document.querySelector('.brand').textContent = config.siteName;
+      document.querySelector('.brand-name').textContent = config.siteName;
       document.getElementById('title').textContent = config.siteName;
     }
     if (config.tagline) document.getElementById('tagline').textContent = config.tagline;
@@ -593,8 +659,16 @@
 
     // Hero line: location, and the guns rule when guns are listed.
     var meta = document.getElementById('hero-meta');
-    meta.appendChild(el('span', 'hchip', LOCATION));
-    if (hasGuns) meta.appendChild(el('span', 'hchip', 'Guns: cash only, in person'));
+    var loc = el('span', 'hchip');
+    loc.appendChild(icon('pin'));
+    loc.appendChild(document.createTextNode(LOCATION));
+    meta.appendChild(loc);
+    if (hasGuns) {
+      var cash = el('span', 'hchip strong');
+      cash.appendChild(icon('cash'));
+      cash.appendChild(document.createTextNode('Guns: cash only, in person'));
+      meta.appendChild(cash);
+    }
 
     // Footer: the how-to-buy basics again.
     if (hasGuns) document.getElementById('foot-howto').appendChild(howToBuy(true));
