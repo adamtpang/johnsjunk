@@ -4,37 +4,62 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>John's Junk</title>
-    <meta name="description" content="Family items for sale: purses and guns." />
+    <meta name="description" content="Family items for sale in New Braunfels, Texas. Guns are cash only, in person." />
     <meta name="theme-color" content="#f5f5f7" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip" href="#menu">Skip to items</a>
     <header class="top">
       <div class="wrap topin">
-        <a class="brand" href="#top" id="top">John's Junk</a>
+        <a class="brand" href="#top">John's Junk</a>
         <nav class="cats" id="catnav" aria-label="Categories"></nav>
       </div>
     </header>
 
-    <main class="wrap">
+    <main class="wrap" id="top">
       <section class="hero">
         <h1 id="title">John's Junk</h1>
         <p class="sub" id="tagline">Family items for sale.</p>
+        <p class="hero-meta" id="hero-meta"></p>
         <p class="example-banner" id="example-banner" hidden>Some photos and prices are placeholders until real ones are added.</p>
       </section>
 
-      <div id="menu"></div>
+      <div id="menu" tabindex="-1"></div>
 
       <noscript><p>Turn on JavaScript to see the item list.</p></noscript>
     </main>
 
     <footer class="foot">
       <div class="wrap">
+        <p class="foot-thanks">Thanks for looking.</p>
+        <div id="foot-howto"></div>
         <p id="example-footer">Some photos and prices are placeholders until real ones are added.</p>
-        <p>Thanks for looking.</p>
       </div>
     </footer>
+
+    <dialog class="sheet" id="detail" aria-labelledby="detail-name">
+      <button class="close" type="button" id="detail-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <div class="sheet-scroll">
+        <div class="sheet-media">
+          <div class="gallery" id="detail-gallery"></div>
+          <div class="gthumbs" id="detail-thumbs"></div>
+        </div>
+        <div class="sheet-info" id="detail-info"></div>
+      </div>
+      <div class="lightbox" id="lightbox" hidden>
+        <button class="close light" type="button" id="lightbox-close" aria-label="Close zoomed photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <div class="lb-scroll" id="lightbox-scroll">
+          <img id="lightbox-img" alt="" />
+        </div>
+        <p class="lb-hint">Tap the photo to zoom</p>
+      </div>
+    </dialog>
 
     <script src="app.js" defer></script>
   </body>
