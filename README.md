@@ -121,3 +121,15 @@ Any non-gun category gets the PayPal button automatically. Only the `Guns` categ
 ```
 
 A category with no visible items still shows if it has a note here. Remove the entry to remove the note.
+
+## Project context docs
+
+Background on the project, written for review: [docs/README.md](docs/README.md).
+
+- [docs/PROJECT.md](docs/PROJECT.md): goal, people, timeline, decisions and commit history.
+- [docs/PRICING.md](docs/PRICING.md): price comps, the full price table with sources, and open pricing questions.
+- [docs/PHOTOS.md](docs/PHOTOS.md): photo rules and the serial number masking process.
+- [docs/SELLING.md](docs/SELLING.md): how a sale works and the Texas private-sale basics.
+- [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md): what is still open.
+- [HANDOFF.md](HANDOFF.md): design handoff for Fable.
+- [REDESIGN.md](REDESIGN.md): redesign plan.

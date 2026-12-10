@@ -1,0 +1,68 @@
+# John's Junk: project context
+
+Last updated: December 9, 2026. Times below are Central Time (CT).
+
+## Goal
+
+A menu site so Adam's Uncle John can sell items. Guns come first, purses later.
+
+- Live site: https://johnsjunk.vercel.app
+- Repo: https://github.com/adamtpang/johnsjunk
+- Local copy on Adam's PC: C:\Users\adamp\Aether\johnsjunk
+- Location of the items: New Braunfels, Texas.
+
+## People
+
+| Who | Role |
+| --- | --- |
+| Uncle John | The seller. He owns the guns. |
+| Auntie Ange | Handles the purses. Purses are paid by PayPal to her. She flagged that the gun prices looked too low. |
+| Adam | Owns the site and approves prices, content and deploys. |
+| Flipping | Adam's flipping bot. It did the price comps. |
+
+## Timeline
+
+All of this happened on December 8 and 9, 2026.
+
+- **Dec 8, 4:39 PM (23a7b17):** the menu site was created with example items and the PayPal and guns rules.
+- **Dec 8, 4:42 PM (b2e68cf):** placeholder items, descriptions, prices and category images were added.
+- **Dec 8, 4:43 PM (4695835):** only Purses and Guns are shown, and the category list moved into config.json.
+- **Dec 8, 5:02 PM (59cc0ea):** real gun photos and 5 gun items replaced the placeholder guns.
+- **Dec 8, 5:10 PM (e816d22):** asking prices were set on those 5 guns, Guns was put first, and the placeholder purses were hidden with a "coming soon" note.
+- **Dec 9, 3:10 PM (7825c28):** 11 more guns were added with approved prices and display photos, the gun filter bar was added, and the purse PayPal was shown in the Purses section. That made 16 guns.
+- **Pricing location mix-up:** Flipping first priced the guns for Guam (about $4,520 for 11 guns). Adam corrected the location to New Braunfels, Texas, and Flipping repriced for Texas (about $4,055).
+- **Family feedback:** Auntie Ange said the gun pricing was way too low, based on what she saw on the gun market.
+- **Dec 9, 5:57 PM (4570989):** Flipping re-checked all 16 guns against new retail, used asking and used sold prices. Adam approved its opening prices, and the site was updated. The total went from $6,235 to $6,850.
+- **Dec 9, 6:12 PM (7e5527f):** Uncle John's photos confirmed some details. The Glock is a 43 in 9mm (price $375), the Kimber is an Ultra CDP .45 ACP, the H&K is a full-size P30 .40, and the Ruger 22/45 Lite is a Mark IV. The 16 gun total is now $6,875.
+- **Dec 9, 6:16 PM (c535b21):** a design handoff for Fable was added (HANDOFF.md).
+- **Dec 9, 6:16 PM (b10f322):** a redesign plan for Fable was added (REDESIGN.md).
+
+## Decisions (December 9, 2026)
+
+1. **Guns are cash only, in person.** No PayPal for guns.
+2. **The purse PayPal is for purses only.** Adam approved publishing it for purses only. The address is in config.json.
+3. **Pushes to main for site content.** Adam approved pushing site content to main. Vercel is linked to GitHub, so a push to main goes live.
+4. **Filter bar.** A filter bar was added for the guns: Brand, Caliber, Sort, model name search and a count.
+5. **Repricing.** After the family said prices were too low, Flipping re-checked against new retail, used asking and used sold prices. Adam approved Flipping's opening prices. See docs/PRICING.md.
+6. **Confirmed models from Uncle John's photos:**
+   - Glock: a Glock 43 in 9mm, priced at $375.
+   - Kimber: an Ultra CDP .45 ACP.
+   - H&K: the full-size P30 .40.
+   - Ruger 22/45 Lite: a Mark IV.
+
+## Commit history on main
+
+| Commit | Date and time (CT) | What changed |
+| --- | --- | --- |
+| e816d22 | Dec 8, 5:10 PM | Set gun asking prices, put Guns first, hide placeholder purses with a coming soon note |
+| 7825c28 | Dec 9, 3:10 PM | Add 11 guns with approved prices and display photos, add gun filter bar, show purse PayPal |
+| 4570989 | Dec 9, 5:57 PM | Update gun prices to TX market comps |
+| 7e5527f | Dec 9, 6:12 PM | Glock is a 43 in 9mm, update price; name Kimber Ultra CDP .45 ACP and Ruger Mark IV 22/45 Lite |
+| c535b21 | Dec 9, 6:16 PM | Add design handoff for restyle |
+| b10f322 | Dec 9, 6:16 PM | Add redesign plan for Fable |
+
+There is also a branch, redesign-fable (c2564c3, Dec 9, 6:28 PM), with a restyle: sticky pill filters, cleaner cards, and a detail view with a gallery and shareable links. It is not on main.
+
+## Where to read more
+
+See docs/README.md for the index of all project docs.
