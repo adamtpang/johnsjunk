@@ -383,13 +383,15 @@
 
     // Purses: show the PayPal address (one config value). Never shown for guns.
     if (name === 'Purses' && config.paypal && config.paypal.value && config.paypal.type === 'email') {
-      var pp = el('p', 'purse-paypal');
-      pp.appendChild(document.createTextNode('Pay with PayPal: '));
-      var pa = el('a', 'link', String(config.paypal.value).trim());
-      pa.href = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=' + encodeURIComponent(String(config.paypal.value).trim()) + '&currency_code=USD&no_shipping=1';
+      // A rose button, with the PayPal address in small text underneath so buyers can check it.
+      var ppEmail = String(config.paypal.value).trim();
+      var pp = el('div', 'purse-paypal');
+      var pa = el('a', 'btn pay', 'Pay with PayPal');
+      pa.href = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=' + encodeURIComponent(ppEmail) + '&currency_code=USD&no_shipping=1';
       pa.target = '_blank';
       pa.rel = 'noopener';
       pp.appendChild(pa);
+      pp.appendChild(el('p', 'pay-to', 'PayPal: ' + ppEmail));
       holder.appendChild(pp);
     }
     if (holder !== sec && holder.children.length) sec.appendChild(holder);
