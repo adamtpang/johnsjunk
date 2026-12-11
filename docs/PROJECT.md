@@ -1,6 +1,6 @@
 # John's Junk: project context
 
-Last updated: December 10, 2026. Times below are Central Time (CT).
+Last updated: December 11, 2026. Times below are Central Time (CT).
 
 ## Goal
 
@@ -37,12 +37,16 @@ All of this happened on December 8 and 9, 2026.
 - **Dec 9, 6:16 PM (c535b21):** a design handoff for Fable was added (HANDOFF.md).
 - **Dec 9, 6:16 PM (b10f322):** a redesign plan for Fable was added (REDESIGN.md).
 
-## Long guns branch (December 10, 2026)
+## After December 9, 2026
 
-- The `long-guns` branch holds the new guns and is not merged to main.
-- 21 long guns were added (commits 1073211 and df0ba21).
-- 5 more handguns were added: Desert Eagle .50 AE ($1,950), FN FNX-45 Tactical with red dot ($1,050), SIG Sauer P320 ($375), Staccato C2 ($2,050) and custom SIG P320 with ROMEO red dot and compensator ($950). That makes 42 guns listed, adding up to $36,605.
+- **Dec 9, 7:02 PM (e1aa3cc):** the Fable redesign was merged: sticky filters, detail view with a gallery, and shareable links.
+- **Dec 9, 7:25 PM to 8:26 PM (8613360, 806599a, 5e5bf5a):** Guns and Purses became two shops (dark Guns page, light Purses page), with polish and a rose "Pay with PayPal" button for purses.
+- **Dec 10, 6:08 PM and 6:15 PM (1073211, df0ba21):** 21 long guns were added on the `long-guns` branch, and the Aero Precision X15 caliber was set to .223 Wylde.
+- **Dec 10, 8:36 PM (621f999):** 5 more handguns were added: Desert Eagle .50 AE ($1,950), FN FNX-45 Tactical with red dot ($1,050), SIG Sauer P320 ($375), Staccato C2 ($2,050) and custom SIG P320 with ROMEO red dot and compensator ($950). That made 42 guns listed, adding up to $36,605.
+- **Dec 11:** Adam fixed Vercel billing and said to merge. The site had returned an error while the Vercel account was blocked.
+- **Dec 11, 1:20 PM (b8a1965):** PR #1 merged `long-guns` into main, and all 42 guns went live on https://johnsjunk.vercel.app.
 - The FN Five-seveN and FN 509 are still not listed, because they have no photos yet.
+- The next step is to get Uncle John's answers (docs/OPEN-QUESTIONS.md) and give Fable the prompt in docs/FABLE-PROMPT.md to make the site complete and comprehensive.
 
 ## Decisions (December 9, 2026)
 
@@ -67,8 +71,20 @@ All of this happened on December 8 and 9, 2026.
 | 7e5527f | Dec 9, 6:12 PM | Glock is a 43 in 9mm, update price; name Kimber Ultra CDP .45 ACP and Ruger Mark IV 22/45 Lite |
 | c535b21 | Dec 9, 6:16 PM | Add design handoff for restyle |
 | b10f322 | Dec 9, 6:16 PM | Add redesign plan for Fable |
+| c2564c3 | Dec 9, 6:28 PM | Restyle on the redesign-fable branch |
+| 0150d15 | Dec 9, 6:37 PM | Add project context docs |
+| 27937e6 | Dec 9, 6:57 PM | Mask a second marking on the Springfield XD-S display photo |
+| e1aa3cc | Dec 9, 7:02 PM | Merge redesign-fable |
+| 4a09364 | Dec 9, 7:16 PM | Shapeable fixes: one-row filter bar, quieter cards, motion and detail polish |
+| 8613360 | Dec 9, 7:25 PM | Two shops: compact dark Guns page and a luxury Purses page |
+| 806599a | Dec 9, 7:53 PM | Shop polish |
+| 5e5bf5a | Dec 9, 8:26 PM | Purses: rose "Pay with PayPal" button |
+| 1073211 | Dec 10, 6:08 PM | Add 21 long guns with display photos (long-guns branch) |
+| df0ba21 | Dec 10, 6:15 PM | Set Aero Precision X15 caliber to .223 Wylde (long-guns branch) |
+| 621f999 | Dec 10, 8:36 PM | Add 5 handguns with display photos (long-guns branch) |
+| b8a1965 | Dec 11, 1:20 PM | Merge pull request #1 from adamtpang/long-guns: all 42 guns live |
 
-There is also a branch, redesign-fable (c2564c3, Dec 9, 6:28 PM), with a restyle: sticky pill filters, cleaner cards, and a detail view with a gallery and shareable links. It is not on main.
+The redesign-fable branch (c2564c3, Dec 9, 6:28 PM) had the restyle: sticky pill filters, cleaner cards, and a detail view with a gallery and shareable links. It was merged on Dec 9, 7:02 PM (e1aa3cc).
 
 ## Where to read more
 

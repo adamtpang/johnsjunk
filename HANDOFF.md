@@ -1,25 +1,26 @@
-# Design handoff for Fable: restyle johnsjunk
+# Handoff for Fable: John's Junk
 
-Read this first, then read REDESIGN.md. HANDOFF.md is the rules and how the site works. REDESIGN.md is the design plan to build.
+Last updated: December 11, 2026.
+
+This file describes how the site works today and the rules for changing it. For the next build, start with **docs/FABLE-PROMPT.md**. It is the copy-paste prompt for making the site complete and comprehensive once Uncle John answers the open questions.
 
 ## What the site is
 
-John's Junk is Uncle John's family sale menu, at https://johnsjunk.vercel.app.
+John's Junk is Uncle John's family sale menu, at https://johnsjunk.vercel.app. The items are in New Braunfels, Texas.
 
-- Guns come first. There are 16 guns listed right now.
-- Purses come second and say "Purses coming soon".
-- The items are in New Braunfels, Texas.
+- **42 guns are live**, adding up to $36,605: 21 handguns ($13,250) and 21 long guns ($23,355).
+- **Purses** are a second shop that says "Purses coming soon". The 4 example purses are in items.json with `"hidden": true`.
+- Guns and Purses are two separate pages behind a Guns / Purses switch in the header. The Guns page is dark and compact. The Purses page is light, with a rose "Pay with PayPal" button.
+- Prices are $100 to $4,275.
 
-## Goal for Fable
+## Current features on main
 
-Make it more beautiful.
-
-- Clean, minimal and Apple-like.
-- Mobile-first. Most visitors open it on a phone from a shared link or text.
-- Photos are the hero.
-- Keep the copy minimal. Show only what a buyer needs.
-
-This is a restyle. Change the look and the layout, not the data.
+- A sticky filter bar on the Guns page: search by model name, Brand, Caliber and Sort (Newest, Price low to high, Price high to low), plus a live count (for example "42 guns") and a Clear button.
+- Gun cards with photo, name, brand and caliber tags, price and a "Cash only" label. Sold items get a "Sold" badge.
+- A detail view for each item, opened by tapping a card: photo gallery with thumbnails when there is a second photo, tap to zoom in a lightbox, name, tags, price, notes, a Share button, and the how-to-buy box.
+- Shareable links: each item opens at `#<item id>`, for example `#gun-glock-19x`. The phone back button closes the detail view.
+- The how-to-buy box: "Cash only, in person.", "In New Braunfels, Texas.", "Contact: coming soon" (while `gunsContact` is blank), and the Texas basics (buyers 18 or older, Texas residents, use a bill of sale).
+- Not built yet: a price range filter, a Handgun / Long gun filter, a pre-filled text or call inquiry for one gun, a way to ask about several guns at once, included extras (box, magazines, optics) on each gun, and a separate FAQ section.
 
 ## How it works
 
@@ -27,58 +28,43 @@ It is a plain static site. There is no build step and no framework.
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The page shell: header, hero, an empty `#menu` div, footer. |
-| `styles.css` | All the styling. |
+| `index.html` | The page shell: header with the shop switch, an empty `#menu` div, footer, and the detail view dialog. |
+| `styles.css` | All the styling, including the dark Guns theme and the light Purses theme. |
 | `app.js` | Loads the JSON files and builds the page in the browser. |
-| `config.json` | Site name, tagline, category order, the purse PayPal value, the guns contact, category notes. |
-| `items.json` | Every item: name, category, price, photo, brand, caliber, condition, notes, status. |
-| `photos/` | Item photos. Some guns also have a second display photo (`photoDetail`). |
+| `config.json` | Site name, tagline, category order, the purse PayPal value, the guns contact (`gunsContact`, blank now), category notes. |
+| `items.json` | Every item: name, category, price, photo, optional `photoDetail`, brand, caliber, condition, notes, status, hidden. |
+| `photos/` | Display photos. 5 guns also have a second display photo (`photoDetail`). |
 | `favicon.svg` | Browser tab icon. |
+| `vercel.json` | Turns on clean URLs. |
 
 Data rules:
 
 - All items and prices come from `items.json`. Do not hardcode item names, prices, brands or calibers in HTML or JavaScript.
 - Site-wide text like the PayPal value and the guns contact comes from `config.json`.
-- The 4 placeholder purses have `"hidden": true`, so they stay in `items.json` but do not show. Keep it that way.
-- Guns have `brand` and `caliber` fields. The filter dropdowns are built from those values.
-
-### The filter bar
-
-The Guns section has a filter bar built in `app.js` (`buildGunFilters`). It has:
-
-- **Brand** dropdown: All, plus each brand found in `items.json`.
-- **Caliber** dropdown: All, plus each caliber found in `items.json` (.22 LR, .357 Magnum, .40 S&W, .45 ACP, 9mm).
-- **Sort** dropdown: Newest, Price low to high, Price high to low.
-- **Search** box: searches the model name.
-- **Count**: for example "16 guns", updated as filters change, announced to screen readers.
-
-It must keep working exactly as it does now. You may restyle it and move it, but do not remove any control and do not break the filtering, sorting or count.
-
-### Other behavior to keep
-
-- Sold items get a "Sold" badge.
-- Guns show "Cash only" on the card. They never get a PayPal button.
-- The Guns section shows "Contact: coming soon" while `gunsContact` in `config.json` is blank.
-- The Purses section shows "Purses coming soon" and the purse PayPal address.
+- The 4 example purses have `"hidden": true`. Keep it that way until Auntie Ange sends real purse photos and prices.
+- Guns have `brand` and `caliber` fields. The filter options are built from those values. Three guns have no `caliber` yet: the plain SIG Sauer P320, the Staccato C2 and the custom SIG P320.
+- Every gun has `"condition": "ask"`, which is hidden on the page.
 
 ## Hard rules
 
-1. Guns are cash only, in person. No PayPal, checkout or online payment for guns.
-2. The purse PayPal shows only in the Purses section. Never show it on a gun.
+1. Guns are cash only, in person, in New Braunfels, Texas. No PayPal, checkout or online payment for guns.
+2. The purse PayPal is for purses only, paid to Auntie Ange. Never show it on a gun.
 3. Never show serial numbers anywhere: not on the page, in text, file names, alt text, commits or docs. The display photos are already masked.
 4. Never add or replace photos without masking the serial numbers first. Do not commit original, unedited gun photos.
-5. Close-up photos are not published. Only the display photos in `photos/` go on the site.
-6. Do not change prices or item data in `items.json` or `config.json`.
-7. "Contact: coming soon" stays until there is a contact number.
-8. Do not publish a private street address.
-9. No em dashes in anything you write.
+5. Only zoomed-out, upright display photos go on the site. Close-up photos are never published.
+6. Scopes and optics stay with their guns.
+7. Do not change prices or item data unless Adam approved the change.
+8. "Contact: coming soon" stays until there is a contact number.
+9. Do not publish a private street address.
+10. No em dashes in anything you write.
+11. Keep the copy minimal, clean and Apple-like.
 
 ## Deploy
 
 - The Vercel project is linked to the GitHub repo (github.com/adamtpang/johnsjunk).
 - A push to `main` goes straight to production at johnsjunk.vercel.app.
-- Work on a new branch and push the branch. Vercel makes a preview for each branch.
-- Adam decides when it goes to main. Do not push to main and do not merge.
+- Work on a new branch and open a pull request. Vercel makes a preview for each branch.
+- Adam decides when it goes to main. Do not push to main and do not merge without Adam's yes.
 
 To run it locally:
 
@@ -90,7 +76,15 @@ Then open http://localhost:3000. Opening `index.html` directly from the folder d
 
 ## Current state
 
-- Latest commit on main: `7e5527f` ("Glock is a 43 in 9mm, update price; name Kimber Ultra CDP .45 ACP and Ruger Mark IV 22/45 Lite").
-- 16 guns listed, all available.
-- 4 placeholder purses, all hidden.
-- The Glock is a Glock 43 in 9mm. The Kimber is the Ultra CDP in .45 ACP. The Ruger 22/45 Lite is a Mark IV.
+- Latest commit on main: `b8a1965`, "Merge pull request #1 from adamtpang/long-guns" (December 11, 2026, 1:20 PM CT).
+- PR #1 is merged. The `long-guns` branch is fully on main.
+- 42 guns listed, all available, adding up to $36,605.
+- 4 example purses, all hidden.
+- The redesign from the `redesign-fable` branch was merged on December 9, 2026 (e1aa3cc), followed by the two-shop layout and polish.
+
+## Where to read more
+
+- docs/FABLE-PROMPT.md: the prompt for the next build.
+- docs/OPEN-QUESTIONS.md: the questions for Uncle John and Auntie Ange.
+- docs/PROJECT.md, docs/PRICING.md, docs/PHOTOS.md, docs/SELLING.md: project context.
+- REDESIGN.md: the December 9 redesign plan. It describes the 16-gun site of that day, so its counts are out of date. The rules in this file win.

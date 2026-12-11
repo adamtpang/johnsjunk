@@ -1,3 +1,5 @@
+> Status note (December 11, 2026): this plan was written on December 9 for the 16-gun site, and the redesign was merged that evening. The site now lists 42 guns in a two-shop layout. For the current state and the next build, see HANDOFF.md and docs/FABLE-PROMPT.md.
+
 # Redesign plan: the ideal design for John's Junk
 
 This is the design and UI/UX plan for the restyle. Read HANDOFF.md first for the hard rules. Everything on the page stays data-driven from `items.json` and `config.json`.

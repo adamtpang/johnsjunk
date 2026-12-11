@@ -1,22 +1,27 @@
 # John's Junk: photo rules and process
 
+Last updated: December 11, 2026.
+
 ## Rules
 
 1. **Serial numbers are masked on every published photo.**
 2. **Serial numbers never appear in text, file names, alt text, commit messages or docs.**
 3. **Zoomed-out photos are for display.** These are the photos on the site.
 4. **Close-up photos are for comps only.** They help identify the model and price it. They are never published.
-5. **Original, unedited gun photos are never committed to the repo.**
-6. **Never add or replace a photo without masking it first.**
+5. **Display photos are upright,** with the gun right side up.
+6. **Original, unedited gun photos are never committed to the repo.**
+7. **Never add or replace a photo without masking it first.**
 
 ## Where the source photos live
 
-The original photos from Uncle John are kept outside the repo, on Adam's PC (bubba):
+The original photos are kept outside the repo, on Adam's PC (bubba) and in Adam's iCloud shared album. Earlier batches on bubba:
 
 - C:\Users\adamp\Aether\.deploy\johnsjunk-batch3-src\ (26 .jpg files, the later batch of 11 guns)
 - C:\Users\adamp\Aether\.deploy\johnsjunk-gunphotos-src\ (10 .jpeg files, the earlier batch of 5 guns)
 
-Do not commit these folders. Only the masked display copies go into the repo's `photos/` folder.
+The long guns and the 5 handguns added on December 10, 2026 came from Adam's iCloud shared album and chat photos. Working copies of those were kept on the agents' box, outside the repo.
+
+Do not commit source photos. Only the masked display copies go into the repo's `photos/` folder.
 
 ## Masking process
 
@@ -33,13 +38,22 @@ This is how the display photos on the site were made, using Python and Pillow.
 
 ## What is on the site now
 
-- 16 guns, each with a masked display photo in `photos/`.
-- 5 of the guns also have a second display photo (`photoDetail`), shown as a small thumbnail under the main photo.
-- The purse photos have not been added yet. The placeholder purses are hidden.
+- 42 guns are live, and every one has a display photo in `photos/`.
+- 5 of the original handguns also have a second display photo (`photoDetail`): Taurus G2C, Springfield XD-S, Ruger Mark II, Ruger Mark IV 22/45 Lite and Ruger GP100. That makes 47 gun photos on the site.
+- The display photos are 4:3. Sizes on main: 26 at 1400x1050, 11 at 1600x1200 and 10 at 1024x768.
+- On December 11, 2026, a contact-sheet review of all 47 gun photos on main found every one upright, with solid patches visible where serial numbers are covered. The patches were checked zoomed in when each photo was made.
+- The purse photos have not been added yet. The 4 example purses use `photos/placeholder-purses.svg` and are hidden.
+
+## Still needed
+
+- A zoomed-out display photo of the FN Five-seveN, if Uncle John still has it.
+- A zoomed-out display photo of the FN 509, only if Uncle John says it is a separate gun from the FN FNX-45 Tactical.
+- Purse photos from Auntie Ange.
 
 ## Checklist before publishing a new gun photo
 
 - [ ] It is a zoomed-out display photo, not a close-up.
+- [ ] It is upright, with the gun right side up.
 - [ ] Every serial number is covered with a solid patch.
 - [ ] The masked spots were checked zoomed in.
 - [ ] The file name has no serial number.
