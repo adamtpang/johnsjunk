@@ -1,12 +1,15 @@
 # John's Junk: pricing
 
-Last updated: December 9, 2026. All prices are in US dollars.
+Last updated: December 10, 2026. All prices are in US dollars.
 
 ## Where the prices stand
 
-- 16 guns are listed.
-- Before the repricing, the 16 list prices added up to **$6,235**.
-- After Adam approved Flipping's opening prices, they add up to **$6,875**.
+- 42 guns are listed on the `long-guns` branch: the 16 handguns below, 21 long guns, and 5 more handguns added on December 10, 2026.
+- Before the repricing, the 16 handgun list prices added up to **$6,235**.
+- After Adam approved Flipping's opening prices, the 16 handguns add up to **$6,875**.
+- The 21 long guns add up to **$23,355**.
+- The 5 handguns added on December 10 add up to **$6,375** (Desert Eagle $1,950, FN FNX-45 Tactical $1,050, SIG P320 $375, Staccato C2 $2,050, custom P320 $950).
+- All 42 listed guns add up to **$36,605**.
 - Expect sales to close 8 to 10% under the opening prices.
 
 ## How the comps were found
@@ -69,16 +72,26 @@ Notes on the table:
 - The option offered to Adam: list it at **$950** and expect to close around **$750**.
 - This is pending Adam's decision. The site still shows $750.
 
-## Seven more guns, not listed yet
+## Five more handguns, added December 10, 2026
 
-These are waiting on photos. Texas asking prices from Flipping:
+These were waiting on photos. The photos arrived, and they are now listed on the `long-guns` branch at Flipping's Texas asking prices, which Adam approved.
+
+| Gun | Price |
+| --- | --- |
+| Desert Eagle .50 AE, bright finish | $1,950 |
+| FN FNX-45 Tactical, FDE, with red dot | $1,050 |
+| SIG Sauer P320, plain black | $375 |
+| Staccato C2 | $2,050 |
+| Custom SIG P320 with ROMEO red dot, gold trigger and compensator | $950 |
+| **Total** | **$6,375** |
+
+- The custom P320 is priced at $950 as a factory Spectre Comp. It would be $600 if it is an owner build. This is pending owner confirmation.
+
+## Two more guns, not listed yet
+
+These are still waiting on photos. Texas asking prices from Flipping:
 
 | Gun | Texas ask |
 | --- | --- |
-| FN FNX-45 | $1,050 |
-| SIG P320 | $375 |
 | FN Five-seveN | $850 |
 | FN 509 | $525 ($475 if not a Tactical) |
-| Desert Eagle | $1,950 |
-| Staccato C2 | $2,050 |
-| Custom P320 | $950 if a Spectre Comp, $600 if an owner build |
