@@ -1,6 +1,6 @@
 # John's Junk: project context
 
-Last updated: December 9, 2026. Times below are Central Time (CT).
+Last updated: December 10, 2026. Times below are Central Time (CT).
 
 ## Goal
 
@@ -36,6 +36,13 @@ All of this happened on December 8 and 9, 2026.
 - **Dec 9, 6:12 PM (7e5527f):** Uncle John's photos confirmed some details. The Glock is a 43 in 9mm (price $375), the Kimber is an Ultra CDP .45 ACP, the H&K is a full-size P30 .40, and the Ruger 22/45 Lite is a Mark IV. The 16 gun total is now $6,875.
 - **Dec 9, 6:16 PM (c535b21):** a design handoff for Fable was added (HANDOFF.md).
 - **Dec 9, 6:16 PM (b10f322):** a redesign plan for Fable was added (REDESIGN.md).
+
+## Long guns branch (December 10, 2026)
+
+- The `long-guns` branch holds the new guns and is not merged to main.
+- 21 long guns were added (commits 1073211 and df0ba21).
+- 5 more handguns were added: Desert Eagle .50 AE ($1,950), FN FNX-45 Tactical with red dot ($1,050), SIG Sauer P320 ($375), Staccato C2 ($2,050) and custom SIG P320 with ROMEO red dot and compensator ($950). That makes 42 guns listed, adding up to $36,605.
+- The FN Five-seveN and FN 509 are still not listed, because they have no photos yet.
 
 ## Decisions (December 9, 2026)
 

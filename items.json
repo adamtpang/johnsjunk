@@ -261,6 +261,68 @@
     "example": false
   },
   {
+    "id": "gun-desert-eagle",
+    "name": "Desert Eagle .50 AE",
+    "category": "Guns",
+    "brand": "Desert Eagle",
+    "caliber": ".50 AE",
+    "price": 1950,
+    "photo": "photos/gun-desert-eagle.jpg",
+    "condition": "ask",
+    "notes": ".50 AE semi-automatic pistol. Bright finish.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-fn-fnx45-tactical",
+    "name": "FN FNX-45 Tactical .45 ACP with red dot",
+    "category": "Guns",
+    "brand": "FN",
+    "caliber": ".45 ACP",
+    "price": 1050,
+    "photo": "photos/gun-fn-fnx45-tactical.jpg",
+    "condition": "ask",
+    "notes": ".45 ACP pistol in FDE, with a red dot sight and threaded barrel.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-sig-p320",
+    "name": "SIG Sauer P320",
+    "category": "Guns",
+    "brand": "SIG Sauer",
+    "price": 375,
+    "photo": "photos/gun-sig-p320.jpg",
+    "condition": "ask",
+    "notes": "Semi-automatic pistol. Black.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-staccato-c2",
+    "name": "Staccato C2",
+    "category": "Guns",
+    "brand": "Staccato",
+    "price": 2050,
+    "photo": "photos/gun-staccato-c2.jpg",
+    "condition": "ask",
+    "notes": "Compact double-stack 1911-style pistol, with a red dot sight.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-sig-p320-custom",
+    "name": "SIG Sauer P320 Custom with ROMEO red dot and compensator",
+    "category": "Guns",
+    "brand": "SIG Sauer",
+    "price": 950,
+    "photo": "photos/gun-sig-p320-custom.jpg",
+    "condition": "ask",
+    "notes": "P320 with a ROMEO red dot sight, gold trigger and compensator. Factory Spectre Comp pricing; price pending owner confirmation.",
+    "status": "available",
+    "example": false
+  },
+  {
     "id": "gun-ruger-1022",
     "name": "Ruger 10/22 .22 LR with CenterPoint scope",
     "category": "Guns",
