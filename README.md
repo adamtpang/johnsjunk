@@ -4,16 +4,16 @@ A simple menu of family items for sale, at [johnsjunk.vercel.app](https://johnsj
 
 Categories for now, in page order: Guns and Purses. Electronics and Comic Books are paused and can be added back later (see below).
 
-Purses get a **Buy with PayPal** button. Guns are cash only, in person, with no online payment.
+Purses get a **Pay with PayPal** button. Guns are cash only, in person, with no online payment.
 
-It is a plain static site: HTML, CSS and JavaScript, no build step. The Guns section has real photos of 5 guns, with serial numbers covered. The Purses section shows a "Purses coming soon" note. The placeholder purse items are still in `items.json`, marked `"hidden": true`.
+It is a plain static site: HTML, CSS and JavaScript, no build step. As of December 11, 2026, the Guns shop lists 42 guns, adding up to $36,605, each with a real photo with serial numbers covered. The Purses section shows a "Purses coming soon" note. The placeholder purse items are still in `items.json`, marked `"hidden": true`.
 
 ## Files
 
 | File | What it does |
 | --- | --- |
 | `index.html` | The page. |
-| `styles.css` | The look: light, minimal, mobile first. |
+| `styles.css` | The look: a dark Guns shop and a light Purses shop, minimal, mobile first. |
 | `app.js` | Loads the data and draws the menu and PayPal links. |
 | `config.json` | Site name, tagline, the list of categories to show, the one PayPal value, and the guns contact. |
 | `items.json` | The list of items. |
@@ -131,5 +131,6 @@ Background on the project, written for review: [docs/README.md](docs/README.md).
 - [docs/PHOTOS.md](docs/PHOTOS.md): photo rules and the serial number masking process.
 - [docs/SELLING.md](docs/SELLING.md): how a sale works and the Texas private-sale basics.
 - [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md): what is still open.
-- [HANDOFF.md](HANDOFF.md): design handoff for Fable.
+- [HANDOFF.md](HANDOFF.md): handoff for Fable, with how the site works and the rules.
+- [docs/FABLE-PROMPT.md](docs/FABLE-PROMPT.md): prompt for Fable to make the site complete and comprehensive.
 - [REDESIGN.md](REDESIGN.md): redesign plan.

@@ -1,10 +1,10 @@
 # John's Junk: pricing
 
-Last updated: December 10, 2026. All prices are in US dollars.
+Last updated: December 11, 2026. All prices are in US dollars.
 
 ## Where the prices stand
 
-- 42 guns are listed on the `long-guns` branch: the 16 handguns below, 21 long guns, and 5 more handguns added on December 10, 2026.
+- 42 guns are live on https://johnsjunk.vercel.app (main at `b8a1965`, after PR #1 merged on December 11, 2026): the 16 handguns below, 21 long guns, and 5 more handguns added on December 10, 2026.
 - Before the repricing, the 16 handgun list prices added up to **$6,235**.
 - After Adam approved Flipping's opening prices, the 16 handguns add up to **$6,875**.
 - The 21 long guns add up to **$23,355**.
@@ -74,7 +74,7 @@ Notes on the table:
 
 ## Five more handguns, added December 10, 2026
 
-These were waiting on photos. The photos arrived, and they are now listed on the `long-guns` branch at Flipping's Texas asking prices, which Adam approved.
+These were waiting on photos. The photos arrived, and they are now live on the site at Flipping's Texas asking prices, which Adam approved.
 
 | Gun | Price |
 | --- | --- |
@@ -88,6 +88,8 @@ These were waiting on photos. The photos arrived, and they are now listed on the
 - The custom P320 is priced at $950 as a factory Spectre Comp. It would be $600 if it is an owner build. This is pending owner confirmation.
 
 ## Two more guns, not listed yet
+
+Uncle John estimated the whole sale at about $45,000. The 42 listed guns add up to $36,605, a gap of $8,395 (about $8.4k). Guns that are not listed yet, like the two below, are one possible reason. See docs/OPEN-QUESTIONS.md.
 
 These are still waiting on photos. Texas asking prices from Flipping:
 
