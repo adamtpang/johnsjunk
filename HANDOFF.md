@@ -35,6 +35,7 @@ It is a plain static site. There is no build step and no framework.
 | `items.json` | Every item: name, category, price, photo, optional `photoDetail`, type, brand, caliber, condition, notes, status, hidden. |
 | `photos/` | Display photos. 5 guns also have a second display photo (`photoDetail`). |
 | `photos/cards/` | 640 px wide copies of each item's `photo`, loaded by the cards. Made by `tools/make-card-photos.py`; rerun it after adding or changing a display photo. |
+| `og.png` | The picture shown when the site link is texted or posted: a plain dark card with the site name, no gun photo. Made by `tools/make-link-preview.py`. The preview tags are in the `<head>` of `index.html`. |
 | `favicon.svg` | Browser tab icon. |
 | `vercel.json` | Turns on clean URLs. |
 
