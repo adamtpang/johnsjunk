@@ -303,7 +303,8 @@
     if (typeSel) bar.classList.add('has-type');
     var brandSel = select('Brand', [['', 'All']].concat(uniq('brand').map(function (b) { return [b, b]; })), '');
     var calSel = select('Caliber', [['', 'All']].concat(uniq('caliber').map(function (c) { return [c, c]; })), '');
-    var sortSel = select('Sort', [['newest', 'Newest'], ['low', 'Price low to high', 'Price low'], ['high', 'Price high to low', 'Price high']], 'newest');
+    // The default order puts handguns first, then rifles, then shotguns, newest first within each.
+    var sortSel = select('Sort', [['type', 'Handguns first', 'Sort'], ['newest', 'Newest'], ['low', 'Price low to high', 'Price low'], ['high', 'Price high to low', 'Price high']], 'type');
 
     var pickers = [typeSel, brandSel, calSel, sortSel].filter(Boolean);
 
@@ -354,8 +355,15 @@
           if (pz == null) return -1;
           return srt === 'low' ? pa - pz || a - z : pz - pa || a - z;
         });
-      } else {
+      } else if (srt === 'newest') {
         idx.sort(function (a, z) { return z - a; }); // newest first: latest added is last in items.json
+      } else {
+        // Handguns, then rifles, then shotguns; a gun with no known type goes last.
+        var rank = function (i) {
+          var r = TYPE_ORDER.indexOf(String(guns[i].type || '').trim());
+          return r === -1 ? TYPE_ORDER.length : r;
+        };
+        idx.sort(function (a, z) { return rank(a) - rank(z) || z - a; });
       }
       cards.forEach(function (card) { card.hidden = true; });
       idx.forEach(function (i) {
@@ -444,7 +452,10 @@
     if (noteText) holder.appendChild(el('p', 'coming-soon', noteText));
 
     // Purses: show the PayPal address (one config value). Never shown for guns.
-    if (name === 'Purses' && config.paypal && config.paypal.value && config.paypal.type === 'email') {
+    // With no purse listed there is nothing to pay for, so the pay button waits for the first one.
+    if (name === 'Purses' && !items.length && config.paypal && config.paypal.value) {
+      holder.appendChild(el('p', 'pay-later', 'Purses will be paid by PayPal.'));
+    } else if (name === 'Purses' && config.paypal && config.paypal.value && config.paypal.type === 'email') {
       // A rose button, with the PayPal address in small text underneath so buyers can check it.
       var ppEmail = String(config.paypal.value).trim();
       var pp = el('div', 'purse-paypal');

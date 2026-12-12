@@ -15,7 +15,7 @@ John's Junk is Uncle John's family sale menu, at https://johnsjunk.vercel.app. T
 
 ## Current features on main
 
-- A sticky filter bar on the Guns page: search by model name, Brand, Caliber and Sort (Newest, Price low to high, Price high to low), plus a live count (for example "42 guns") and a Clear button.
+- A sticky filter bar on the Guns page: search by model name, Brand, Caliber and Sort (Handguns first by default, Newest, Price low to high, Price high to low), plus a live count (for example "42 guns") and a Clear button.
 - Gun cards with photo, name, brand and caliber tags, price and a "Cash only" label. Sold items get a "Sold" badge.
 - A detail view for each item, opened by tapping a card: photo gallery with thumbnails when there is a second photo, tap to zoom in a lightbox, name, tags, price, notes, a Share button, and the how-to-buy box.
 - Shareable links: each item opens at `#<item id>`, for example `#gun-glock-19x`. The phone back button closes the detail view.
