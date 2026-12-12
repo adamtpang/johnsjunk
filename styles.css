@@ -181,7 +181,7 @@ main.wrap { flex: 1 0 auto; }
 @media (min-width: 360px) and (max-width: 639px) {
   body[data-shop="guns"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   body[data-shop="guns"] .item .body { padding: 10px 10px 12px; gap: 3px; }
-  body[data-shop="guns"] .item .name { font-size: 14.5px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  body[data-shop="guns"] .item .name { font-size: 14.5px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
   body[data-shop="guns"] .item .tags { display: block; }
   body[data-shop="guns"] .item .tag { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body[data-shop="guns"] .item .tag + .tag::before { content: none; }
