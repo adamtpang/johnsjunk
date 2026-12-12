@@ -188,7 +188,7 @@ main.wrap { flex: 1 0 auto; }
   body[data-shop="guns"] .item .row { padding-top: 6px; }
   body[data-shop="guns"] .item .price { font-size: 18px; }
   body[data-shop="guns"] .item .row .pill:not(.muted) { display: none; }
-  body[data-shop="guns"] .item .badge.count { right: 6px; bottom: 6px; font-size: 11px; padding: 3px 7px; }
+  body[data-shop="guns"] .item .badge.count { right: 6px; bottom: 6px; font-size: 12px; padding: 3px 7px; }
 }
 
 .item { background: var(--card); border-radius: var(--r-card); padding: 0; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-card); transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); -webkit-tap-highlight-color: transparent; }

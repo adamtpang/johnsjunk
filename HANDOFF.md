@@ -34,6 +34,7 @@ It is a plain static site. There is no build step and no framework.
 | `config.json` | Site name, tagline, category order, the purse PayPal value, the guns contact (`gunsContact`, blank now), category notes. |
 | `items.json` | Every item: name, category, price, photo, optional `photoDetail`, type, brand, caliber, condition, notes, status, hidden. |
 | `photos/` | Display photos. 5 guns also have a second display photo (`photoDetail`). |
+| `photos/cards/` | 640 px wide copies of each item's `photo`, loaded by the cards. Made by `tools/make-card-photos.py`; rerun it after adding or changing a display photo. |
 | `favicon.svg` | Browser tab icon. |
 | `vercel.json` | Turns on clean URLs. |
 

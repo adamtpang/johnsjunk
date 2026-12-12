@@ -35,11 +35,13 @@ This is how the display photos on the site were made, using Python and Pillow.
 6. **Save as JPEG.** Save at quality 80, optimized. Saving this way drops the photo's metadata, including any GPS location.
 7. **Check the result.** Zoom in on each masked spot in the finished photo and compare it with the source to confirm the patch fully covers the serial number.
 8. **Name and publish.** Give the file a short name with the gun model only, for example `photos/gun-sig-p365.jpg`, and point the item's `photo` field in `items.json` at it.
+9. **Make the card copy.** Run `python tools/make-card-photos.py` from the repo root. It writes a 640 px wide copy of every item's `photo` into `photos/cards/`, under the same file name. The cards on the page load these small copies so a phone does not download a full-size photo per card; the detail view loads the full-size photo. A copy is a plain downscale of the masked display photo, so the patches stay in place. Commit the copy together with the photo.
 
 ## What is on the site now
 
 - 42 guns are live, and every one has a display photo in `photos/`.
 - 5 of the original handguns also have a second display photo (`photoDetail`): Taurus G2C, Springfield XD-S, Ruger Mark II, Ruger Mark IV 22/45 Lite and Ruger GP100. That makes 47 gun photos on the site.
+- Each of the 42 main photos has a 640x480 card copy in `photos/cards/` (about 2.7 MB in all, against about 14 MB for the full-size photos). If a copy is missing, the card falls back to the full-size photo.
 - The display photos are 4:3. Sizes on main: 26 at 1400x1050, 11 at 1600x1200 and 10 at 1024x768.
 - On December 11, 2026, a contact-sheet review of all 47 gun photos on main found every one upright, with solid patches visible where serial numbers are covered. The patches were checked zoomed in when each photo was made.
 - The purse photos have not been added yet. The 4 example purses use `photos/placeholder-purses.svg` and are hidden.

@@ -149,6 +149,23 @@
     return img;
   }
 
+  // Cards show a small copy of the display photo from photos/cards/ (made by
+  // tools/make-card-photos.py), so a phone does not download a full-size photo per card.
+  // If a photo has no small copy yet, the full-size one loads in its place.
+  function cardPhotoImg(src, alt) {
+    var m = /^photos\/([^\/]+\.jpe?g)$/i.exec(src);
+    var img = photoImg(m ? 'photos/cards/' + m[1] : src, alt, false);
+    if (m) {
+      img.width = 640;
+      img.height = 480;
+      img.addEventListener('error', function onErr() {
+        img.removeEventListener('error', onErr);
+        img.src = src;
+      });
+    }
+    return img;
+  }
+
   function renderItem(item) {
     var sold = item.status === 'sold';
     var card = el('a', 'item' + (sold ? ' sold' : ''));
@@ -156,7 +173,7 @@
     card.dataset.id = item.id;
 
     var photo = el('div', 'photo');
-    if (item.photo) photo.appendChild(photoImg(item.photo, item.name || '', false));
+    if (item.photo) photo.appendChild(cardPhotoImg(item.photo, item.name || ''));
     else photo.innerHTML = PLACEHOLDER_ICON;
     if (sold) photo.appendChild(el('span', 'badge sold', 'Sold'));
     else if (item.example) photo.appendChild(el('span', 'badge example', 'Placeholder'));
@@ -197,9 +214,11 @@
     var row1 = bar;
     var row2 = el('div', 'chips');
 
-    function uniq(key) {
+    // The distinct values of one field, optionally only among guns of one type.
+    function uniq(key, type) {
       var seen = {};
-      guns.forEach(function (g) { var v = g[key] && String(g[key]).trim(); if (v) seen[v] = true; });
+      guns.forEach(function (g) {
+        if (type && String(g.type || '').trim() !== type) return; var v = g[key] && String(g[key]).trim(); if (v) seen[v] = true; });
       return Object.keys(seen).sort(function (a, b) { return a.localeCompare(b); });
     }
 
@@ -234,6 +253,17 @@
       };
       sel._sync();
       sel._default = defaultValue;
+      sel._setOptions = function (list) {
+        var keep = sel.value;
+        while (sel.firstChild) sel.removeChild(sel.firstChild);
+        list.forEach(function (o) {
+          var op = document.createElement('option');
+          op.value = o[0];
+          op.textContent = o[1];
+          sel.appendChild(op);
+        });
+        sel.value = list.some(function (o) { return o[0] === keep; }) ? keep : defaultValue;
+      };
       row2.appendChild(wrap);
       return sel;
     }
@@ -297,6 +327,14 @@
       return g.price == null || g.price === '' || !isFinite(n) ? null : n;
     }
 
+    // With a type chosen, Brand and Caliber only offer what that type has, so a buyer cannot
+    // pick their way to an empty list. A choice the new type does not have goes back to All.
+    function narrowToType() {
+      var t = typeSel ? typeSel.value : '';
+      brandSel._setOptions([['', 'All']].concat(uniq('brand', t).map(function (b) { return [b, b]; })));
+      calSel._setOptions([['', 'All']].concat(uniq('caliber', t).map(function (c) { return [c, c]; })));
+    }
+
     function apply(fromUser) {
       var t = typeSel ? typeSel.value : '';
       var b = brandSel.value, c = calSel.value, q = search.value.trim().toLowerCase(), srt = sortSel.value;
@@ -344,6 +382,7 @@
 
     function reset() {
       if (typeSel) typeSel.value = '';
+      narrowToType();
       brandSel.value = '';
       calSel.value = '';
       sortSel.value = sortSel._default;
@@ -351,6 +390,7 @@
       apply(true);
     }
 
+    if (typeSel) typeSel.addEventListener('change', narrowToType);
     pickers.forEach(function (x) { x.addEventListener('change', function () { apply(true); }); });
     search.addEventListener('input', function () { apply(true); });
     clear.addEventListener('click', function () { reset(); search.focus(); });
