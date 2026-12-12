@@ -44,6 +44,7 @@ This is how the display photos on the site were made, using Python and Pillow.
 - Each of the 42 main photos has a 640x480 card copy in `photos/cards/` (about 2.7 MB in all, against about 14 MB for the full-size photos). If a copy is missing, the card falls back to the full-size photo.
 - The display photos are 4:3. Sizes on main: 26 at 1400x1050, 11 at 1600x1200 and 10 at 1024x768.
 - On December 11, 2026, a contact-sheet review of all 47 gun photos on main found every one upright, with solid patches visible where serial numbers are covered. The patches were checked zoomed in when each photo was made.
+- On December 11, 2026, at Adam's request, 23 main photos were mirrored left to right so every gun on the cards points right: the 20 long guns other than the FN SCAR 17S, plus the SIG P320, the Staccato C2 and the custom SIG P320. A mirrored photo shows any lettering backwards and puts the controls, bolt handle and ejection port on the opposite side from the real gun. The 5 second photos (close-ups with readable lettering) were not mirrored. To undo, mirror the same 23 files again and rerun `python tools/make-card-photos.py`.
 - The purse photos have not been added yet. The 4 example purses use `photos/placeholder-purses.svg` and are hidden.
 
 ## Still needed
