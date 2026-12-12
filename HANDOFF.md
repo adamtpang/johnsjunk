@@ -8,7 +8,7 @@ This file describes how the site works today and the rules for changing it. For 
 
 John's Junk is Uncle John's family sale menu, at https://johnsjunk.vercel.app. The items are in New Braunfels, Texas.
 
-- **42 guns are live**, adding up to $36,805: 21 handguns ($13,450) and 21 long guns ($23,355).
+- **42 guns are live**, adding up to $37,055: 21 handguns ($13,700) and 21 long guns ($23,355).
 - **Purses** are a second shop that says "Purses coming soon". The 4 example purses are in items.json with `"hidden": true`.
 - Guns and Purses are two separate pages behind a Guns / Purses switch in the header. The Guns page is dark and compact. The Purses page is light, with a rose "Pay with PayPal" button.
 - Prices are $100 to $4,275.
@@ -79,7 +79,7 @@ Then open http://localhost:3000. Opening `index.html` directly from the folder d
 
 - Latest commit on main: `b8a1965`, "Merge pull request #1 from adamtpang/long-guns" (December 11, 2026, 1:20 PM CT).
 - PR #1 is merged. The `long-guns` branch is fully on main.
-- 42 guns listed, all available, adding up to $36,805.
+- 42 guns listed, all available, adding up to $37,055.
 - 4 example purses, all hidden.
 - The redesign from the `redesign-fable` branch was merged on December 9, 2026 (e1aa3cc), followed by the two-shop layout and polish.
 

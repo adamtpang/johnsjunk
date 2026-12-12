@@ -46,7 +46,8 @@ All of this happened on December 8 and 9, 2026.
 - **Dec 11:** Adam fixed Vercel billing and said to merge. The site had returned an error while the Vercel account was blocked.
 - **Dec 11, 1:20 PM (b8a1965):** PR #1 merged `long-guns` into main, and all 42 guns went live on https://johnsjunk.vercel.app.
 - **Dec 11, 8:07 PM (0f9b4b6):** the FN SCAR 17S and Springfield M1A photos were upside down and were rotated upright.
-- **Dec 11, evening:** Uncle John set two prices himself: Taurus G2C from $175 to $300, and Springfield Armory XD-S 9mm from $275 to $350. The 42 guns now add up to $36,805. All 47 gun photos were checked again on contact sheets and every one is upright.
+- **Dec 11, evening:** Uncle John set two prices himself: Taurus G2C from $175 to $300, and Springfield Armory XD-S 9mm from $275 to $350. The 42 guns then added up to $36,805. All 47 gun photos were checked again on contact sheets and every one is upright.
+- **Dec 11, about 9 PM:** Uncle John asked for the Kimber Ultra CDP .45 ACP to move from $750 to $1,000. The 42 guns now add up to $37,055. This also answers the open Kimber pricing question.
 - The FN Five-seveN and FN 509 are still not listed, because they have no photos yet.
 - The next step is to get Uncle John's answers (docs/OPEN-QUESTIONS.md) and give Fable the prompt in docs/FABLE-PROMPT.md to make the site complete and comprehensive.
 

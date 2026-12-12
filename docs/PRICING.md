@@ -7,10 +7,11 @@ Last updated: December 11, 2026. All prices are in US dollars.
 - 42 guns are live on https://johnsjunk.vercel.app (main at `b8a1965`, after PR #1 merged on December 11, 2026): the 16 handguns below, 21 long guns, and 5 more handguns added on December 10, 2026.
 - Before the repricing, the 16 handgun list prices added up to **$6,235**.
 - After Adam approved Flipping's opening prices, the 16 handguns added up to **$6,875**.
-- On December 11, 2026, Uncle John set two prices himself: Taurus G2C from $175 to $300, and Springfield XD-S from $275 to $350. The 16 handguns now add up to **$7,075**.
+- On December 11, 2026, Uncle John set two prices himself: Taurus G2C from $175 to $300, and Springfield XD-S from $275 to $350. The 16 handguns then added up to **$7,075**.
+- Later on December 11, 2026, Uncle John set the Kimber Ultra CDP from $750 to $1,000. The 16 handguns now add up to **$7,325**.
 - The 21 long guns add up to **$23,355**.
 - The 5 handguns added on December 10 add up to **$6,375** (Desert Eagle $1,950, FN FNX-45 Tactical $1,050, SIG P320 $375, Staccato C2 $2,050, custom P320 $950).
-- All 42 listed guns add up to **$36,805**.
+- All 42 listed guns add up to **$37,055**.
 - Expect sales to close 8 to 10% under the opening prices.
 
 ## How the comps were found
@@ -49,11 +50,11 @@ The family said the earlier prices looked too low, based on the gun market. The 
 | 10 | Glock 43 9mm | $325 | $448.99 ([PSA](https://palmettostatearmory.com/glock-pistol-43-usa-9mm-ui4350201.html)) | Unknown for the 43 | G43 $251 to $359 | $375 |
 | 11 | Springfield XD(M) 3.8 .40 | $275 | Discontinued. MSRP $624.99 ([Triggers Firearms](https://triggers-firearms.com/product/springfield-xd-m-3-8-compact-40sw)) | Dallas listings ask $400 to $475, but for the full-size 4.5 inch model | $205 to $265 | $300 |
 | 12 | Hi-Point C9 | $80 | $165.99; MSRP $209 ([PSA](https://palmettostatearmory.com/hi-point-916-9mm-3-5-pistol-black-916.html)) | Unknown | $60 to $89 | $100 |
-| 13 | Kimber Ultra CDP .45 ACP | $650 | MSRP $1,622; dealers from $1,368, for the Ultra CDP II ([Rifle Supply](https://riflesupply.com/kimber-ultra-cdp-ii-handgun-3-barrel-45-acp-8-rounds-stainless-black-3200057ca/)) | College Station private seller asks $1,000 ([Armslist](https://www.armslist.com/posts/15340726/college-station-texas-handguns-for-sale--kimber-ultra-cdp)) | $600 and $650 in Plano, TX; up to $785 | $750 |
+| 13 | Kimber Ultra CDP .45 ACP | $650 | MSRP $1,622; dealers from $1,368, for the Ultra CDP II ([Rifle Supply](https://riflesupply.com/kimber-ultra-cdp-ii-handgun-3-barrel-45-acp-8-rounds-stainless-black-3200057ca/)) | College Station private seller asks $1,000 ([Armslist](https://www.armslist.com/posts/15340726/college-station-texas-handguns-for-sale--kimber-ultra-cdp)) | $600 and $650 in Plano, TX; up to $785 | $1,000 (set by Uncle John on Dec 11, 2026; was $750) |
 | 14 | Glock 19X with light | $475 | Current 19X V is $499.99 new ([PSA](https://palmettostatearmory.com/glock-19x-v-4-02-9mm-4-02-gns-17rd-19rd-pistol-fde-uv1950703x.html)) | Dury's asks $599.99 ([Dury's](https://durysguns.com/product/glock-19x-9mm-3/)); an Austin private seller asks $650 | $430 to $525 | $525 |
 | 15 | H&K P30 .40 | $550 | MSRP $869 ([Lipsey's](https://www.lipseys.com/itemdetail?itemno=HK81000187)) | Unknown | $455 to $505; $699 with the box | $600 |
 | 16 | S&W Shield EZ with TLR-8G | $325 | MSRP $539 ([S&W](https://www.smith-wesson.com/product/m-p-9-shield-ez-manual-thumb-safety)) | Dury's asks $399.99 ([Dury's](https://durysguns.com/product/smith-wesson-mp-9-shield-ez-9mm/)) | $195 to $280 | $375 |
-| | **Total** | **$6,235** | | | | **$7,075** |
+| | **Total** | **$6,235** | | | | **$7,325** |
 
 Notes on the table:
 
@@ -66,12 +67,12 @@ Notes on the table:
 - A used Crimson Trace CTS-1500 red dot runs $65 to $75.
 - No sourced value was found for the P22 laser, the 22/45 optic or the Kimber grips, so nothing was added for those.
 
-## Open pricing question: the Kimber
+## Kimber pricing question: answered
 
 - Uncle John paid $1,100 or more for the Kimber.
 - Its slide says "Ultra CDP", not "CDP II", so it is likely an older model. It has the Custom Shop stamp.
 - The option offered to Adam: list it at **$950** and expect to close around **$750**.
-- This is pending Adam's decision. The site still shows $750.
+- Answered: on December 11, 2026, Uncle John asked for the Kimber to be listed at **$1,000**. It is no longer an open question.
 
 ## Five more handguns, added December 10, 2026
 
@@ -90,7 +91,7 @@ These were waiting on photos. The photos arrived, and they are now live on the s
 
 ## Two more guns, not listed yet
 
-Uncle John estimated the whole sale at about $45,000. The 42 listed guns add up to $36,805, a gap of $8,195 (about $8.2k). Guns that are not listed yet, like the two below, are one possible reason. See docs/OPEN-QUESTIONS.md.
+Uncle John estimated the whole sale at about $45,000. The 42 listed guns add up to $37,055, a gap of $7,945 (about $7.9k). Guns that are not listed yet, like the two below, are one possible reason. See docs/OPEN-QUESTIONS.md.
 
 These are still waiting on photos. Texas asking prices from Flipping:
 

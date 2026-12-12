@@ -2,7 +2,7 @@
 
 Last updated: December 11, 2026. Times are Central Time (CT).
 
-Current state: all 42 guns are live on https://johnsjunk.vercel.app (main at `b8a1965`, after PR #1 merged on December 11, 2026 at 1:20 PM CT). They add up to $36,805. The 4 example purses are hidden and say "Purses coming soon".
+Current state: all 42 guns are live on https://johnsjunk.vercel.app (main at `b8a1965`, after PR #1 merged on December 11, 2026 at 1:20 PM CT). They add up to $37,055. The 4 example purses are hidden and say "Purses coming soon".
 
 The questions below are the power-law ones: the few answers that change the site or the sale the most. Most are for Uncle John, to go through when he is home. Paste his answers into the [UNCLE JOHN ANSWERS] slot in docs/FABLE-PROMPT.md.
 
@@ -19,7 +19,7 @@ The questions below are the power-law ones: the few answers that change the site
 
 ### 2. The gap to your estimate, and the guns not listed
 
-Uncle John estimated the whole sale at about $45,000. The 42 listed guns add up to $36,805, a gap of $8,195 (about $8.2k).
+Uncle John estimated the whole sale at about $45,000. The 42 listed guns add up to $37,055, a gap of $7,945 (about $7.9k).
 
 7. Do you still have the FN Five-seveN? It is not listed because it has no photo. If yes, we need one zoomed-out photo to list it. Flipping's Texas asking price for it is $850.
 8. Is the FN 509 FDE with TLR-4 a separate gun, or was it the FN FNX-45 Tactical counted twice? No FN 509 shows up in any of the photos. Flipping's Texas asking price for an FN 509 is $525 ($475 if not a Tactical).
@@ -32,11 +32,11 @@ Uncle John estimated the whole sale at about $45,000. The 42 listed guns add up 
 
 ### 4. Kimber Ultra CDP .45 ACP price
 
-12. The Kimber is listed at $750. Since you paid $1,100 or more for it, do you want it listed at $950 with room to negotiate down to about $750, or kept at $750?
+12. Answered on December 11, 2026: Uncle John asked for the Kimber to be listed at $1,000, and it is. See "Already answered".
 
 ### 5. Price floors and bundles
 
-13. Is there a lowest price you would accept for any gun, especially the 9 guns listed at $1,000 or more? (Floors stay private. They are not shown on the site.)
+13. Is there a lowest price you would accept for any gun, especially the 10 guns listed at $1,000 or more? (Floors stay private. They are not shown on the site.)
 14. Are there any listed prices you want changed? Price changes need Adam's yes.
 15. Would you give a discount to a buyer who takes more than one gun? If yes, how much?
 
@@ -86,7 +86,7 @@ These 3 are the only listed guns with no `caliber` in items.json, so they do not
 ## Already answered
 
 - The Glock is a Glock 43 in 9mm ($375).
-- The Kimber is an Ultra CDP .45 ACP. Its price is still open (question 12).
+- The Kimber is an Ultra CDP .45 ACP. Uncle John set its price at $1,000 on December 11, 2026 (question 12).
 - The H&K is the full-size P30 .40.
 - The Ruger 22/45 Lite is a Mark IV.
 - The Aero Precision X15 is .223 Wylde.

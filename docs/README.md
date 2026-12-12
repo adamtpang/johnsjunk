@@ -5,7 +5,7 @@ Project context for John's Junk, written so it can be reviewed. Start here.
 | Doc | What it covers |
 | --- | --- |
 | [PROJECT.md](PROJECT.md) | Goal, people, timeline, decisions and commit history. |
-| [PRICING.md](PRICING.md) | How the comps were found, the full price table with sources, the Kimber pricing question, the 5 handguns added on December 10, and the 2 guns not listed yet. |
+| [PRICING.md](PRICING.md) | How the comps were found, the full price table with sources, the Kimber pricing question (answered: $1,000), the 5 handguns added on December 10, and the 2 guns not listed yet. |
 | [PHOTOS.md](PHOTOS.md) | Photo rules (serial numbers masked, close-ups never published), the masking process, and where the source photos live. |
 | [SELLING.md](SELLING.md) | How a sale works: cash in person for guns, PayPal for purses, and the Texas private-sale basics. |
 | [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | What is still open, and whether better photos or only Uncle John can answer it. |
