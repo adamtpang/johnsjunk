@@ -42,9 +42,11 @@ All of this happened on December 8 and 9, 2026.
 - **Dec 9, 7:02 PM (e1aa3cc):** the Fable redesign was merged: sticky filters, detail view with a gallery, and shareable links.
 - **Dec 9, 7:25 PM to 8:26 PM (8613360, 806599a, 5e5bf5a):** Guns and Purses became two shops (dark Guns page, light Purses page), with polish and a rose "Pay with PayPal" button for purses.
 - **Dec 10, 6:08 PM and 6:15 PM (1073211, df0ba21):** 21 long guns were added on the `long-guns` branch, and the Aero Precision X15 caliber was set to .223 Wylde.
-- **Dec 10, 8:36 PM (621f999):** 5 more handguns were added: Desert Eagle .50 AE ($1,950), FN FNX-45 Tactical with red dot ($1,050), SIG Sauer P320 ($375), Staccato C2 ($2,050) and custom SIG P320 with ROMEO red dot and compensator ($950). That made 42 guns listed, adding up to $36,605.
+- **Dec 10, 8:36 PM (621f999):** 5 more handguns were added: Desert Eagle .50 AE ($1,950), FN FNX-45 Tactical with red dot ($1,050), SIG Sauer P320 ($375), Staccato C2 ($2,050) and custom SIG P320 with ROMEO red dot and compensator ($950). That made 42 guns listed, adding up to $36,605 at the time.
 - **Dec 11:** Adam fixed Vercel billing and said to merge. The site had returned an error while the Vercel account was blocked.
 - **Dec 11, 1:20 PM (b8a1965):** PR #1 merged `long-guns` into main, and all 42 guns went live on https://johnsjunk.vercel.app.
+- **Dec 11, 8:07 PM (0f9b4b6):** the FN SCAR 17S and Springfield M1A photos were upside down and were rotated upright.
+- **Dec 11, evening:** Uncle John set two prices himself: Taurus G2C from $175 to $300, and Springfield Armory XD-S 9mm from $275 to $350. The 42 guns now add up to $36,805. All 47 gun photos were checked again on contact sheets and every one is upright.
 - The FN Five-seveN and FN 509 are still not listed, because they have no photos yet.
 - The next step is to get Uncle John's answers (docs/OPEN-QUESTIONS.md) and give Fable the prompt in docs/FABLE-PROMPT.md to make the site complete and comprehensive.
 

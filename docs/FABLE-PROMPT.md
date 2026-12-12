@@ -49,7 +49,7 @@ Price floors, if Uncle John gives them, are private. Never put them on the site 
 
 ## Where things stand today
 
-- `main` is at `b8a1965` (PR #1 merged on December 11, 2026). 42 guns are live, all available, adding up to $36,605: 21 handguns ($13,250) and 21 long guns ($23,355). Prices run from $100 to $4,275.
+- `main` is at `b8a1965` (PR #1 merged on December 11, 2026). 42 guns are live, all available, adding up to $36,805: 21 handguns ($13,450) and 21 long guns ($23,355). Prices run from $100 to $4,275.
 - The 4 example purses are hidden (`"hidden": true`), and the Purses shop says "Purses coming soon".
 - Guns and Purses are two shops behind a switch in the header: a dark, compact Guns page and a light Purses page.
 - The Guns page has a sticky filter bar (search by model, Brand, Caliber, Sort, live count, Clear) and a detail view per item (gallery, zoom, Share, shareable `#<item id>` links, how-to-buy box).

@@ -6,10 +6,11 @@ Last updated: December 11, 2026. All prices are in US dollars.
 
 - 42 guns are live on https://johnsjunk.vercel.app (main at `b8a1965`, after PR #1 merged on December 11, 2026): the 16 handguns below, 21 long guns, and 5 more handguns added on December 10, 2026.
 - Before the repricing, the 16 handgun list prices added up to **$6,235**.
-- After Adam approved Flipping's opening prices, the 16 handguns add up to **$6,875**.
+- After Adam approved Flipping's opening prices, the 16 handguns added up to **$6,875**.
+- On December 11, 2026, Uncle John set two prices himself: Taurus G2C from $175 to $300, and Springfield XD-S from $275 to $350. The 16 handguns now add up to **$7,075**.
 - The 21 long guns add up to **$23,355**.
 - The 5 handguns added on December 10 add up to **$6,375** (Desert Eagle $1,950, FN FNX-45 Tactical $1,050, SIG P320 $375, Staccato C2 $2,050, custom P320 $950).
-- All 42 listed guns add up to **$36,605**.
+- All 42 listed guns add up to **$36,805**.
 - Expect sales to close 8 to 10% under the opening prices.
 
 ## How the comps were found
@@ -36,8 +37,8 @@ The family said the earlier prices looked too low, based on the gun market. The 
 
 | # | Gun | Previous | New | Used asking | Used sold | Current |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Taurus G2C | $200 | $229.99 on sale, $349.99 regular ([PSA](https://palmettostatearmory.com/taurus-g2c-9mm-pistol-black-1-g2c931-12.html)) | Unknown | $100 to $180; $106 in San Antonio on 12/7 | $175 |
-| 2 | Springfield XD-S | $285 | Unknown; only the Mod.2 is sold new now, at $440 | Unknown | $207 to $275 | $275 |
+| 1 | Taurus G2C | $200 | $229.99 on sale, $349.99 regular ([PSA](https://palmettostatearmory.com/taurus-g2c-9mm-pistol-black-1-g2c931-12.html)) | Unknown | $100 to $180; $106 in San Antonio on 12/7 | $300 (set by Uncle John on Dec 11, 2026; was $175) |
+| 2 | Springfield XD-S | $285 | Unknown; only the Mod.2 is sold new now, at $440 | Unknown | $207 to $275 | $350 (set by Uncle John on Dec 11, 2026; was $275) |
 | 3 | Ruger Mark II | $395 | Discontinued around 2005. Current Mark IV 22/45 is $449 MSRP ([Ruger](https://www.ruger.com/products/markIV2245/models.html)) | Dury's asks $349.99 for a Mark IV 22/45 ([Dury's used](https://durysguns.com/product-category/used/)) | $230 to $302; $400 to $425 for 7 to 10 inch target models | $350 |
 | 4 | Ruger Mark IV 22/45 Lite | $550 | $599.99 to $649.99 ([Sportsman's](https://www.sportsmans.com/shooting-gear-gun-supplies/handguns/ruger-mark-iv-2245-lite-22-long-rifle-44in-red-pistol-101-rounds/p/1503807)) | Dallas dealer asks $540 ([Armslist](https://www.armslist.com/posts/15544106/dallas-texas-handguns-for-sale--ruger-mark-iv-22-45-lite-blue---see-link-)) | $449 to $620, including $549.95 on 12/7 | $575 |
 | 5 | Ruger GP100 | $725 | Discontinued 10/13/2026. MSRP $1,109; last new street price $773 to $860 ([Guns Warehouse](https://gunswarehousellc.com/product/ruger-gp100-357mag-4-2-barrel-ss-finish-fiber-optic-front-sight-adjustable-rear-sight-7rd/)) | Fort Worth private seller asks $1,000 ([Armslist](https://www.armslist.com/posts/16293191/ft-worth-texas-handguns-for-sale--ruger-gp100--357-mag)) | $715 on 12/7 and $810 on 12/9 | $850 |
@@ -52,7 +53,7 @@ The family said the earlier prices looked too low, based on the gun market. The 
 | 14 | Glock 19X with light | $475 | Current 19X V is $499.99 new ([PSA](https://palmettostatearmory.com/glock-19x-v-4-02-9mm-4-02-gns-17rd-19rd-pistol-fde-uv1950703x.html)) | Dury's asks $599.99 ([Dury's](https://durysguns.com/product/glock-19x-9mm-3/)); an Austin private seller asks $650 | $430 to $525 | $525 |
 | 15 | H&K P30 .40 | $550 | MSRP $869 ([Lipsey's](https://www.lipseys.com/itemdetail?itemno=HK81000187)) | Unknown | $455 to $505; $699 with the box | $600 |
 | 16 | S&W Shield EZ with TLR-8G | $325 | MSRP $539 ([S&W](https://www.smith-wesson.com/product/m-p-9-shield-ez-manual-thumb-safety)) | Dury's asks $399.99 ([Dury's](https://durysguns.com/product/smith-wesson-mp-9-shield-ez-9mm/)) | $195 to $280 | $375 |
-| | **Total** | **$6,235** | | | | **$6,875** |
+| | **Total** | **$6,235** | | | | **$7,075** |
 
 Notes on the table:
 
@@ -89,7 +90,7 @@ These were waiting on photos. The photos arrived, and they are now live on the s
 
 ## Two more guns, not listed yet
 
-Uncle John estimated the whole sale at about $45,000. The 42 listed guns add up to $36,605, a gap of $8,395 (about $8.4k). Guns that are not listed yet, like the two below, are one possible reason. See docs/OPEN-QUESTIONS.md.
+Uncle John estimated the whole sale at about $45,000. The 42 listed guns add up to $36,805, a gap of $8,195 (about $8.2k). Guns that are not listed yet, like the two below, are one possible reason. See docs/OPEN-QUESTIONS.md.
 
 These are still waiting on photos. Texas asking prices from Flipping:
 
