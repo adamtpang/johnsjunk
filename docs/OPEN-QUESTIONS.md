@@ -2,7 +2,7 @@
 
 Last updated: December 11, 2026. Times are Central Time (CT).
 
-Current state: all 42 guns are live on https://johnsjunk.vercel.app (main at `b8a1965`, after PR #1 merged on December 11, 2026 at 1:20 PM CT). They add up to $36,605. The 4 example purses are hidden and say "Purses coming soon".
+Current state: all 42 guns are live on https://johnsjunk.vercel.app (main at `b8a1965`, after PR #1 merged on December 11, 2026 at 1:20 PM CT). They add up to $36,805. The 4 example purses are hidden and say "Purses coming soon".
 
 The questions below are the power-law ones: the few answers that change the site or the sale the most. Most are for Uncle John, to go through when he is home. Paste his answers into the [UNCLE JOHN ANSWERS] slot in docs/FABLE-PROMPT.md.
 
@@ -19,7 +19,7 @@ The questions below are the power-law ones: the few answers that change the site
 
 ### 2. The gap to your estimate, and the guns not listed
 
-Uncle John estimated the whole sale at about $45,000. The 42 listed guns add up to $36,605, a gap of $8,395 (about $8.4k).
+Uncle John estimated the whole sale at about $45,000. The 42 listed guns add up to $36,805, a gap of $8,195 (about $8.2k).
 
 7. Do you still have the FN Five-seveN? It is not listed because it has no photo. If yes, we need one zoomed-out photo to list it. Flipping's Texas asking price for it is $850.
 8. Is the FN 509 FDE with TLR-4 a separate gun, or was it the FN FNX-45 Tactical counted twice? No FN 509 shows up in any of the photos. Flipping's Texas asking price for an FN 509 is $525 ($475 if not a Tactical).

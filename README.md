@@ -6,7 +6,7 @@ Categories for now, in page order: Guns and Purses. Electronics and Comic Books 
 
 Purses get a **Pay with PayPal** button. Guns are cash only, in person, with no online payment.
 
-It is a plain static site: HTML, CSS and JavaScript, no build step. As of December 11, 2026, the Guns shop lists 42 guns, adding up to $36,605, each with a real photo with serial numbers covered. The Purses section shows a "Purses coming soon" note. The placeholder purse items are still in `items.json`, marked `"hidden": true`.
+It is a plain static site: HTML, CSS and JavaScript, no build step. As of December 11, 2026, the Guns shop lists 42 guns, adding up to $36,805, each with a real photo with serial numbers covered. The Purses section shows a "Purses coming soon" note. The placeholder purse items are still in `items.json`, marked `"hidden": true`.
 
 ## Files
 
