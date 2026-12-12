@@ -187,8 +187,8 @@
     return card;
   }
 
-  // Filter bar for the guns: brand, caliber, sort, text search, count, clear.
-  // The bar is one row: search, then the three pickers. The live count and Clear sit in the
+  // Filter bar for the guns: type, brand, caliber, sort, text search, count, clear.
+  // The bar is one row: search, then the pickers. The live count and Clear sit in the
   // line under the Guns heading (summary), so the sticky bar stays short on phones.
   function buildGunFilters(guns, grid, section, summary) {
     var bar = el('div', 'filters');
@@ -204,9 +204,11 @@
     }
 
     // A pill-shaped select. The real <select> sits on top of the pill, so it keeps the
-    // native picker on phones, and the pill shows the label or the chosen value.
+    // native picker on phones, and the pill shows the label or the chosen value. An option can
+    // carry a third, shorter text for the pill, so a long choice does not crowd a phone.
     function select(labelText, options, defaultValue) {
       var wrap = el('label', 'chip');
+      wrap.dataset.pick = labelText.toLowerCase();
       var lab = el('span', 'sr-only', labelText);
       var shown = el('span', 'chip-text');
       var sel = document.createElement('select');
@@ -214,6 +216,7 @@
         var op = document.createElement('option');
         op.value = o[0];
         op.textContent = o[1];
+        if (o[2]) op.dataset.short = o[2];
         sel.appendChild(op);
       });
       sel.value = defaultValue;
@@ -226,7 +229,7 @@
       sel._sync = function () {
         var opt = sel.options[sel.selectedIndex];
         var active = sel.value !== defaultValue;
-        shown.textContent = active || labelText === 'Sort' ? opt.textContent : labelText;
+        shown.textContent = active || labelText === 'Sort' ? opt.dataset.short || opt.textContent : labelText;
         wrap.classList.toggle('on', active);
       };
       sel._sync();
@@ -256,9 +259,23 @@
     var range = summary.querySelector('.range');
     summary.insertBefore(count, summary.firstChild);
 
+    // Type is the broadest cut, so it comes first. It reads the optional `type` field on each
+    // gun (Handgun, Rifle, Shotgun) and only shows when the list has more than one type.
+    var TYPE_ORDER = ['Handgun', 'Rifle', 'Shotgun'];
+    var TYPE_PLURAL = { Handgun: 'Handguns', Rifle: 'Rifles', Shotgun: 'Shotguns' };
+    var types = uniq('type').sort(function (x, y) {
+      var ix = TYPE_ORDER.indexOf(x), iy = TYPE_ORDER.indexOf(y);
+      return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy) || x.localeCompare(y);
+    });
+    var typeSel = types.length > 1
+      ? select('Type', [['', 'All']].concat(types.map(function (t) { return [t, TYPE_PLURAL[t] || t]; })), '')
+      : null;
+    if (typeSel) bar.classList.add('has-type');
     var brandSel = select('Brand', [['', 'All']].concat(uniq('brand').map(function (b) { return [b, b]; })), '');
     var calSel = select('Caliber', [['', 'All']].concat(uniq('caliber').map(function (c) { return [c, c]; })), '');
-    var sortSel = select('Sort', [['newest', 'Newest'], ['low', 'Price low to high'], ['high', 'Price high to low']], 'newest');
+    var sortSel = select('Sort', [['newest', 'Newest'], ['low', 'Price low to high', 'Price low'], ['high', 'Price high to low', 'Price high']], 'newest');
+
+    var pickers = [typeSel, brandSel, calSel, sortSel].filter(Boolean);
 
     var clear = el('button', 'clear', 'Clear');
     clear.type = 'button';
@@ -281,9 +298,11 @@
     }
 
     function apply(fromUser) {
+      var t = typeSel ? typeSel.value : '';
       var b = brandSel.value, c = calSel.value, q = search.value.trim().toLowerCase(), srt = sortSel.value;
       var idx = guns.map(function (g, i) { return i; }).filter(function (i) {
         var g = guns[i];
+        if (t && String(g.type || '').trim() !== t) return false;
         if (b && g.brand !== b) return false;
         if (c && g.caliber !== c) return false;
         if (q && String(g.name || '').toLowerCase().indexOf(q) === -1) return false;
@@ -307,8 +326,8 @@
       });
       count.textContent = idx.length + (idx.length === 1 ? ' gun' : ' guns');
       empty.hidden = idx.length > 0;
-      [brandSel, calSel, sortSel].forEach(function (s) { s._sync(); });
-      clear.hidden = !(b || c || q || srt !== sortSel._default);
+      pickers.forEach(function (s) { s._sync(); });
+      clear.hidden = !(t || b || c || q || srt !== sortSel._default);
       // The overall price range only describes the full list.
       if (range) range.hidden = idx.length !== guns.length;
       sw.classList.toggle('on', !!q);
@@ -324,6 +343,7 @@
     }
 
     function reset() {
+      if (typeSel) typeSel.value = '';
       brandSel.value = '';
       calSel.value = '';
       sortSel.value = sortSel._default;
@@ -331,7 +351,7 @@
       apply(true);
     }
 
-    [brandSel, calSel, sortSel].forEach(function (x) { x.addEventListener('change', function () { apply(true); }); });
+    pickers.forEach(function (x) { x.addEventListener('change', function () { apply(true); }); });
     search.addEventListener('input', function () { apply(true); });
     clear.addEventListener('click', function () { reset(); search.focus(); });
     emptyBtn.addEventListener('click', function () { reset(); search.focus(); });
@@ -343,8 +363,10 @@
     }
     window.addEventListener('scroll', function () { window.requestAnimationFrame(syncStuck); }, { passive: true });
 
-    // The first two cards in display order (newest first) load right away; the rest are lazy.
-    Array.prototype.slice.call(grid.querySelectorAll('.item:not([hidden])'), 0, 2).forEach(function (c, i) {
+    // The cards on the first screen, in display order (newest first), load right away; the rest
+    // are lazy. That is two rows of the grid: 4 cards at two columns, 6 at three, 8 at four.
+    var firstScreen = window.matchMedia('(min-width: 1200px)').matches ? 8 : window.matchMedia('(min-width: 960px)').matches ? 6 : 4;
+    Array.prototype.slice.call(grid.querySelectorAll('.item:not([hidden])'), 0, firstScreen).forEach(function (c, i) {
       var img = c.querySelector('img');
       if (img) {
         img.loading = 'eager';

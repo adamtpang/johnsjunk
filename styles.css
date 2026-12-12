@@ -116,7 +116,7 @@ main.wrap { flex: 1 0 auto; }
 .howto:not(.compact) .basics { flex-direction: column; gap: 6px; }
 
 /* ---------- Filter bar ---------- */
-/* One row: search, then Brand, Caliber and Sort. The live count and Clear sit under the
+/* One row: search, then Type, Brand, Caliber and Sort. The live count and Clear sit under the
    Guns heading, so the sticky bar stays one control tall on phones. */
 .filters { position: sticky; top: var(--top-h); z-index: 10; margin: 4px calc(-1 * var(--gutter)) 0; padding: 8px var(--gutter); display: flex; align-items: center; gap: 6px; background: var(--chrome); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); transition: box-shadow var(--dur-2) var(--ease); }
 .filters.stuck { box-shadow: 0 1px 0 var(--line); }
@@ -146,6 +146,14 @@ main.wrap { flex: 1 0 auto; }
 .chip:focus-within { box-shadow: 0 0 0 2px var(--focus); }
 .chip.on { background: var(--ink); box-shadow: none; color: var(--on-ink); }
 /* Very narrow phones: keep all three labels whole. */
+/* Four pickers on a phone: each takes the width its label needs, with no arrows, so the four
+   labels fit. Only Brand and Caliber can show a long chosen value, so they are the ones that
+   shorten. */
+@media (max-width: 639px) {
+  .filters.has-type .chip { flex: 1 0 auto; min-width: 44px; padding: 0 6px; }
+  .filters.has-type .chip.on[data-pick="brand"], .filters.has-type .chip.on[data-pick="caliber"] { flex-shrink: 1; }
+  .filters.has-type .chip .chev { display: none; }
+}
 @media (max-width: 359px) {
   .filters, .chips { gap: 4px; }
   .chip { padding: 0 6px; gap: 3px; font-size: 13px; }
@@ -167,6 +175,21 @@ main.wrap { flex: 1 0 auto; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
 @media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
 @media (min-width: 1200px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+/* Phones show the guns two across, so a long list is half the scroll. The cards keep the
+   essentials: photo, name, brand, caliber and price. "Cash only" stays in the box above the
+   list and in the detail view. Very narrow phones (under 360px) stay one across. */
+@media (min-width: 360px) and (max-width: 639px) {
+  body[data-shop="guns"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  body[data-shop="guns"] .item .body { padding: 10px 10px 12px; gap: 3px; }
+  body[data-shop="guns"] .item .name { font-size: 14.5px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  body[data-shop="guns"] .item .tags { display: block; }
+  body[data-shop="guns"] .item .tag { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body[data-shop="guns"] .item .tag + .tag::before { content: none; }
+  body[data-shop="guns"] .item .row { padding-top: 6px; }
+  body[data-shop="guns"] .item .price { font-size: 18px; }
+  body[data-shop="guns"] .item .row .pill:not(.muted) { display: none; }
+  body[data-shop="guns"] .item .badge.count { right: 6px; bottom: 6px; font-size: 11px; padding: 3px 7px; }
+}
 
 .item { background: var(--card); border-radius: var(--r-card); padding: 0; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-card); transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); -webkit-tap-highlight-color: transparent; }
 .item:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

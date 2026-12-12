@@ -32,7 +32,7 @@ It is a plain static site. There is no build step and no framework.
 | `styles.css` | All the styling, including the dark Guns theme and the light Purses theme. |
 | `app.js` | Loads the JSON files and builds the page in the browser. |
 | `config.json` | Site name, tagline, category order, the purse PayPal value, the guns contact (`gunsContact`, blank now), category notes. |
-| `items.json` | Every item: name, category, price, photo, optional `photoDetail`, brand, caliber, condition, notes, status, hidden. |
+| `items.json` | Every item: name, category, price, photo, optional `photoDetail`, type, brand, caliber, condition, notes, status, hidden. |
 | `photos/` | Display photos. 5 guns also have a second display photo (`photoDetail`). |
 | `favicon.svg` | Browser tab icon. |
 | `vercel.json` | Turns on clean URLs. |
@@ -42,7 +42,7 @@ Data rules:
 - All items and prices come from `items.json`. Do not hardcode item names, prices, brands or calibers in HTML or JavaScript.
 - Site-wide text like the PayPal value and the guns contact comes from `config.json`.
 - The 4 example purses have `"hidden": true`. Keep it that way until Auntie Ange sends real purse photos and prices.
-- Guns have `brand` and `caliber` fields. The filter options are built from those values. Three guns have no `caliber` yet: the plain SIG Sauer P320, the Staccato C2 and the custom SIG P320.
+- Guns have `type`, `brand` and `caliber` fields. The filter options are built from those values. `type` is `Handgun`, `Rifle` or `Shotgun`; give every new gun one, or it will not show up when a buyer filters by type. Three guns have no `caliber` yet: the plain SIG Sauer P320, the Staccato C2 and the custom SIG P320.
 - Every gun has `"condition": "ask"`, which is hidden on the page.
 
 ## Hard rules
