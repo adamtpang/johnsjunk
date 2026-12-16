@@ -54,6 +54,7 @@ All of this happened on December 8 and 9, 2026.
 - **Dec 16 (branch `purse-cutouts`):** All 12 purse photos now sit on plain grey (223, 225, 227) with a soft shadow, in place of the dotted cloth. Only the background and a thin edge strip changed; stains and wear still show. The earlier photos are in git history at `f546685`.
 - **Dec 16 (branch `gun-cutouts`):** All 49 gun photos now sit on the same plain grey (223, 225, 227) with a soft shadow. Only the background, a thin edge strip and the solid cover patches changed. Each shop also got its own address, `/guns` and `/purses`, through rewrites in `vercel.json`. Older `#` links still work. Prices and item data did not change.
 - **Dec 16 (branch `catalog-polish`):** Smoother gun outlines, handguns at a matching size, `/guns` and `/purses` as their own files with their own titles and link previews (`tools/make-pages.py`, `og-purses.png`), light boxes while photos load, one SOLD mark per card, and a hover underline on purses. Prices and item data did not change.
+- **Dec 16 (branch `contact-details`):** Guns now show a number to call or text, with Text and Call buttons on each gun still for sale. Purses say pickup in New Braunfels, Texas, or drop-off case by case. Prices and item data did not change.
 - The next step is to get Uncle John's answers (docs/OPEN-QUESTIONS.md) and give Fable the prompt in docs/FABLE-PROMPT.md to make the site complete and comprehensive.
 
 ## Decisions (December 9, 2026)

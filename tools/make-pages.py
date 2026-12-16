@@ -26,7 +26,7 @@ PAGES = {
     },
     "purses": {
         "title": "Purses | John's Junk",
-        "desc": "Pre-owned purses and wallets for sale. Pay with PayPal.",
+        "desc": "Pre-owned purses and wallets for sale. Pay with PayPal, pick up in New Braunfels, Texas.",
         "image": "og-purses.png",
         "alt": "Purses at John's Junk. Pre-owned purses and wallets.",
         "color": "#e9eaeb",

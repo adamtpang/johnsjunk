@@ -10,8 +10,8 @@ The questions below are the power-law ones: the few answers that change the site
 
 ### 1. Contact and pickup rules
 
-1. What phone number or contact should buyers use? The site says "Contact: coming soon" while `gunsContact` in config.json is blank.
-2. Should buyers call, text, or both?
+1. Answered December 16, 2026: buyers use the number in `gunsContact` in config.json.
+2. Answered December 16, 2026: both call and text.
 3. Where do buyers meet you? (City or area only, for example "New Braunfels, Texas". Never a private street address.)
 4. What days and times work for pickup?
 5. Is cash the only payment for guns, paid in person? (This is the current rule.)
@@ -80,7 +80,7 @@ These 3 are the only listed guns with no `caliber` in items.json, so they do not
 24. Please confirm each purse's name and size, above all the Neverfull (PM, MM or GM), the Thames (PM or GM), the red GO-14, the Alma and the travel bag.
     - Condition: is there anything to mention on each one, besides the water stains on the travel bag?
     - What stays with each purse: dust bag, strap, lock and key, the scarf on the blue Soufflot, a Neverfull pouch? These stay in the same listing.
-    - Local pickup only, or will you ship?
+    - Answered December 16, 2026: pickup in New Braunfels, Texas, or drop-off case by case. How should a purse buyer reach you to arrange it?
     - Are the listed prices okay with you?
     - Are more purses coming later?
 

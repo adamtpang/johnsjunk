@@ -71,10 +71,10 @@
   function nameHeading(tag, cls, item) {
     var name = item.name || 'Untitled item';
     var made = !isGun(item) && MAKERS.exec(name);
-    if (!made) return el(tag, cls, displayName(name));
+    if (isGun(item)) return el(tag, cls, displayName(name));
     var h = el(tag, cls);
-    h.appendChild(el('span', 'maker', made[1] + ' '));
-    h.appendChild(document.createTextNode(displayName(made[2])));
+    if (made) h.appendChild(el('span', 'maker', made[1] + ' '));
+    h.appendChild(el('span', 'name-text', displayName(made ? made[2] : name)));
     return h;
   }
 
@@ -115,6 +115,12 @@
     return wrap.children.length ? wrap : null;
   }
 
+  // "210-487-0622" becomes "+12104870622", which also works for buyers calling from other area codes.
+  function phoneDigits(value) {
+    var d = String(value).replace(/[^0-9]/g, '');
+    return '+' + (d.length === 10 ? '1' + d : d);
+  }
+
   // The how-to-buy box: cash only, location, contact, Texas basics.
   function howToBuy(compact) {
     var box = el('div', 'howto' + (compact ? ' compact' : ''));
@@ -133,15 +139,16 @@
     var contact = config.gunsContact && String(config.gunsContact).trim();
     var cp = line('phone', 'howto-contact');
     if (contact) {
-      var digits = contact.replace(/[^0-9+]/g, '');
-      cp.appendChild(document.createTextNode('Contact: '));
+      // One span, so the words keep their normal spaces inside the icon row.
+      var how = el('span');
       var call = el('a', 'link', 'Call ' + contact);
-      call.href = 'tel:' + digits;
-      var text = el('a', 'link', 'Text');
-      text.href = 'sms:' + digits;
-      cp.appendChild(call);
-      cp.appendChild(document.createTextNode(' or '));
-      cp.appendChild(text);
+      call.href = 'tel:' + phoneDigits(contact);
+      var text = el('a', 'link', 'text');
+      text.href = 'sms:' + phoneDigits(contact);
+      how.appendChild(call);
+      how.appendChild(document.createTextNode(' or '));
+      how.appendChild(text);
+      cp.appendChild(how);
     } else {
       cp.appendChild(document.createTextNode('Contact: coming soon'));
     }
@@ -491,6 +498,7 @@
       var line = open.length + (open.length === 1 ? ' piece' : ' pieces') + ', pre-owned';
       if (asks.length > 1) line += ', ' + money(Math.min.apply(null, asks)) + ' to ' + money(Math.max.apply(null, asks));
       head.appendChild(el('p', 'cat-sub', line));
+      if (config.pursesPickup) head.appendChild(el('p', 'pickup', config.pursesPickup));
     }
     sec.appendChild(head);
 
@@ -626,6 +634,18 @@
     shareRow.appendChild(shareDone);
     info.appendChild(shareRow);
 
+    // A gun still for sale: text or call about it. The text starts with the gun's name.
+    var gunPhone = config.gunsContact && String(config.gunsContact).trim();
+    if (gunPhone && isGun(item) && !isSold(item)) {
+      var ask = el('a', 'btn', 'Text');
+      ask.setAttribute('aria-label', 'Text about this gun');
+      ask.href = 'sms:' + phoneDigits(gunPhone) + '?&body=' + encodeURIComponent('Hi, is the ' + name + ' still available?');
+      var ring = el('a', 'btn ghost', 'Call');
+      ring.href = 'tel:' + phoneDigits(gunPhone);
+      shareRow.insertBefore(ring, shareBtn);
+      shareRow.insertBefore(ask, ring);
+    }
+
     if (isSold(item)) {
       info.appendChild(el('p', 'pill muted big', 'Sold'));
     } else if (isGun(item)) {
@@ -639,6 +659,7 @@
         a.rel = 'noopener';
         info.insertBefore(a, shareRow);
       }
+      if (config.pursesPickup) info.appendChild(el('p', 'pickup', config.pursesPickup));
     }
     gallery.scrollLeft = 0;
   }

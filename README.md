@@ -81,7 +81,8 @@ While `value` is empty, non-gun items show a gray "PayPal soon" button. Only add
 - Guns are **cash only, in person**. The Guns section says so at the top.
 - Guns never get a PayPal button or any other online payment link, even when PayPal is set up. This is built into `app.js` by category.
 - The Guns section also shows: "Local, in person only. Contact to arrange. Buyer must be legally allowed to buy and the sale has to follow local law."
-- The guns contact is `"gunsContact"` in `config.json`. It is blank for now, so the site shows "Contact: coming soon".
+- The guns contact is `"gunsContact"` in `config.json`. It shows as call and text links, and each gun has Text and Call buttons. If it is blank, the site shows "Contact: coming soon".
+- The purse pickup line is `"pursesPickup"` in `config.json`.
 
 ## Preview on your computer
 
