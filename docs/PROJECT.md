@@ -4,7 +4,7 @@ Last updated: December 11, 2026. Times below are Central Time (CT).
 
 ## Goal
 
-A menu site so Adam's Uncle John can sell items. Guns come first, purses later.
+A menu site so Adam's Uncle John can sell items. It has a Guns shop and a Purses shop.
 
 - Live site: https://johnsjunk.vercel.app
 - Repo: https://github.com/adamtpang/johnsjunk
@@ -48,7 +48,8 @@ All of this happened on December 8 and 9, 2026.
 - **Dec 11, 8:07 PM (0f9b4b6):** the FN SCAR 17S and Springfield M1A photos were upside down and were rotated upright.
 - **Dec 11, evening:** Uncle John set two prices himself: Taurus G2C from $175 to $300, and Springfield Armory XD-S 9mm from $275 to $350. The 42 guns then added up to $36,805. All 47 gun photos were checked again on contact sheets and every one is upright.
 - **Dec 11, about 9 PM:** Uncle John asked for the Kimber Ultra CDP .45 ACP to move from $750 to $1,000. The 42 guns now add up to $37,055. This also answers the open Kimber pricing question.
-- The FN Five-seveN and FN 509 are still not listed, because they have no photos yet.
+- **Dec 13:** Uncle John said the FN SCAR 17S, Ruger GP100 and SIG Sauer P365 had sold. Adam approved prices for the FN Five-seveN, the FN 509 Compact and Auntie Ange's first 11 purses.
+- **Dec 16 (batch 3, branch `batch-3`):** the 3 guns were marked sold, the 2 guns and 11 purses were added, and items with more than one photo got a swipeable strip. 44 guns listed, 41 available, adding up to $33,955. 11 purses, adding up to $5,060.
 - The next step is to get Uncle John's answers (docs/OPEN-QUESTIONS.md) and give Fable the prompt in docs/FABLE-PROMPT.md to make the site complete and comprehensive.
 
 ## Decisions (December 9, 2026)

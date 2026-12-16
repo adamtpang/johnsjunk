@@ -1,7 +1,7 @@
 """Make the small card-size copies of the display photos.
 
-Each photo listed as an item's `photo` in items.json gets a 640 px wide copy in
-photos/cards/, under the same file name. The cards on the page load these small
+Every photo of an item in items.json (`photo`, `photoDetail` and each entry in the
+`photos` list) gets a 640 px wide copy in photos/cards/, under the same file name. The cards on the page load these small
 copies; the detail view loads the full-size photo. A copy is a plain downscale of
 the display photo, so every serial-number patch stays exactly where it is.
 
@@ -22,9 +22,13 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     with open("items.json", encoding="utf-8") as f:
         items = json.load(f)
-    made = 0
+    sources = []
     for item in items:
-        src = item.get("photo") or ""
+        for src in [item.get("photo"), item.get("photoDetail")] + list(item.get("photos") or []):
+            if src and src not in sources:
+                sources.append(src)
+    made = 0
+    for src in sources:
         if not src.lower().endswith((".jpg", ".jpeg")):
             continue
         im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")

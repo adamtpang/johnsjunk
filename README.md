@@ -6,7 +6,7 @@ Categories for now, in page order: Guns and Purses. Electronics and Comic Books 
 
 Purses get a **Pay with PayPal** button. Guns are cash only, in person, with no online payment.
 
-It is a plain static site: HTML, CSS and JavaScript, no build step. As of December 11, 2026, the Guns shop lists 42 guns, adding up to $37,055, each with a real photo with serial numbers covered. The Purses section shows a "Purses coming soon" note. The placeholder purse items are still in `items.json`, marked `"hidden": true`.
+It is a plain static site: HTML, CSS and JavaScript, no build step. As of December 16, 2026, the Guns shop lists 44 guns: 41 available, adding up to $33,955, and 3 sold. Each has a real photo with serial numbers covered. The Purses shop lists 11 purses, adding up to $5,060. The placeholder purse items are still in `items.json`, marked `"hidden": true`.
 
 ## Files
 
@@ -40,12 +40,14 @@ Open `items.json`. Each item is one block like this:
 - `category` must match a name in the `"categories"` list in `config.json` (for now `Guns` and `Purses`). Items in any other category are hidden.
 - `price` is a number in US dollars, with no `$` sign. Use `null` if there is no price yet, and the site shows "Price on request".
 - `photo` is the path to a photo in `photos/`, or `""` for a gray placeholder.
-- `photoDetail` is optional. If set, a small thumbnail row appears under the main photo so visitors can switch between the main photo and a detail photo.
+- `photoDetail` is an optional second photo.
+- `photos` is an optional list of all photos of the item, main photo first. Use it for two or more photos, and keep `photo` set to the first one. Items with more than one photo get a swipeable strip with dots on the card and thumbnails in the detail view.
+- After adding or changing a photo, run `python tools/make-card-photos.py` to make the small card copies.
 - `priceText` is optional. If `price` is `null` and `priceText` is set (for example `"Price coming soon"`), the site shows that text instead of "Price on request".
-- `status` is `available` or `sold`. Sold items get a "Sold" badge and no buy button.
+- `status` is `available` or `sold`. Sold items get a "SOLD" badge and no buy button, come after the available items, and are left out of the gun count.
 - `example` marks a placeholder. While it is `true`, the item shows a "Placeholder" tag on its photo and next to its price. Delete the `"example": true` line, or the whole placeholder item, once real items are in.
-- If any visible item (not hidden) has `"example": true`, the note "Some photos and prices are placeholders until real ones are added." shows at the top and in the footer. It is hidden right now, because the visible guns have real photos and prices and the placeholder purses are hidden.
-- `hidden`: set `"hidden": true` on an item to keep it in `items.json` but not show it on the page. To bring the purses back, remove `"hidden": true` from the purse items and delete the Purses entry in `categoryNotes` in `config.json`.
+- If any visible item (not hidden) has `"example": true`, the note "Some photos and prices are placeholders until real ones are added." shows at the top and in the footer. It is hidden right now, because the visible guns and purses have real photos and prices and the placeholder purses are hidden.
+- `hidden`: set `"hidden": true` on an item to keep it in `items.json` but not show it on the page.
 
 Items show in the order they are listed in `items.json`, grouped by category.
 
@@ -112,7 +114,7 @@ Any non-gun category gets the PayPal button automatically. Only the `Guns` categ
 
 ## "Coming soon" note for a category
 
-`categoryNotes` in `config.json` puts a short note under a category heading:
+`categoryNotes` in `config.json` sets a short note that shows under a category heading while that category has no visible items:
 
 ```json
 "categoryNotes": {
@@ -120,7 +122,7 @@ Any non-gun category gets the PayPal button automatically. Only the `Guns` categ
 }
 ```
 
-A category with no visible items still shows if it has a note here. Remove the entry to remove the note.
+The note hides itself once the category has a visible item, so the Purses note is not showing now.
 
 ## Project context docs
 

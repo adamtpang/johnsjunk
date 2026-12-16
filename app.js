@@ -18,7 +18,6 @@
     cash: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
     pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
     phone: '<path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/>',
-    photos: '<rect x="3" y="6" width="18" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.2"/><path d="M8.5 6l1.4-2h4.2l1.4 2"/>',
     share: '<path d="M12 15V3.5M8 7.5l4-4 4 4"/><path d="M6 11H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 11h-1"/>'
   };
   function icon(name) {
@@ -67,7 +66,12 @@
   // Display only: search, alt text and the data still use the plain name.
   function displayName(s) { return String(s).replace(/-/g, String.fromCharCode(0x2011)); }
 
+  function isSold(item) { return item.status === 'sold'; }
+
+  // Every photo of an item, in order: the `photos` list if it has one, otherwise
+  // `photo` plus the optional `photoDetail`.
   function photosOf(item) {
+    if (Array.isArray(item.photos) && item.photos.length) return item.photos.slice();
     var list = [];
     if (item.photo) list.push(item.photo);
     if (item.photo && item.photoDetail) list.push(item.photoDetail);
@@ -166,23 +170,43 @@
     return img;
   }
 
+  // The photos on a card. One photo is a plain image. More than one is a strip that swipes
+  // sideways, with a dot per photo. A tap still follows the card link to the detail view.
+  function cardPhotos(photo, item) {
+    var name = item.name || '';
+    var photos = photosOf(item);
+    if (photos.length < 2) {
+      photo.appendChild(cardPhotoImg(photos[0], name));
+      return;
+    }
+    var strip = el('div', 'strip');
+    var dots = el('div', 'dots');
+    dots.setAttribute('aria-hidden', 'true');
+    photos.forEach(function (src, i) {
+      strip.appendChild(cardPhotoImg(src, i === 0 ? name : name + ', photo ' + (i + 1)));
+      dots.appendChild(el('span', i === 0 ? 'on' : null));
+    });
+    strip.addEventListener('scroll', function () {
+      window.requestAnimationFrame(function () {
+        var at = Math.round(strip.scrollLeft / (strip.clientWidth || 1));
+        Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === at); });
+      });
+    }, { passive: true });
+    photo.appendChild(strip);
+    photo.appendChild(dots);
+  }
+
   function renderItem(item) {
-    var sold = item.status === 'sold';
+    var sold = isSold(item);
     var card = el('a', 'item' + (sold ? ' sold' : ''));
     card.href = '#' + item.id;
     card.dataset.id = item.id;
 
     var photo = el('div', 'photo');
-    if (item.photo) photo.appendChild(cardPhotoImg(item.photo, item.name || ''));
+    if (photosOf(item).length) cardPhotos(photo, item);
     else photo.innerHTML = PLACEHOLDER_ICON;
-    if (sold) photo.appendChild(el('span', 'badge sold', 'Sold'));
+    if (sold) photo.appendChild(el('span', 'badge sold', 'SOLD'));
     else if (item.example) photo.appendChild(el('span', 'badge example', 'Placeholder'));
-    if (photosOf(item).length > 1) {
-      var cb = el('span', 'badge count');
-      cb.appendChild(icon('photos'));
-      cb.appendChild(document.createTextNode(photosOf(item).length + ' photos'));
-      photo.appendChild(cb);
-    }
     card.appendChild(photo);
 
     var body = el('div', 'body');
@@ -365,12 +389,18 @@
         };
         idx.sort(function (a, z) { return rank(a) - rank(z) || z - a; });
       }
+      // Whatever the sort, sold guns come after the ones a buyer can still get.
+      var available = idx.filter(function (i) { return !isSold(guns[i]); });
+      var soldShown = idx.length - available.length;
+      idx = available.concat(idx.filter(function (i) { return isSold(guns[i]); }));
       cards.forEach(function (card) { card.hidden = true; });
       idx.forEach(function (i) {
         cards[i].hidden = false;
         grid.insertBefore(cards[i], empty);
       });
-      count.textContent = idx.length + (idx.length === 1 ? ' gun' : ' guns');
+      // The count is only guns still for sale. If just sold ones match, say so.
+      count.textContent = !available.length && soldShown ? '0 available, ' + soldShown + ' sold'
+        : available.length + (available.length === 1 ? ' gun' : ' guns');
       empty.hidden = idx.length > 0;
       pickers.forEach(function (s) { s._sync(); });
       clear.hidden = !(t || b || c || q || srt !== sortSel._default);
@@ -433,11 +463,11 @@
     var h = el('h1', 'shop-title', name);
     h.id = id + '-h';
     head.appendChild(h);
-    // Summary line from the data, for example "16 guns, $100 to $850". The filter bar puts
+    // Summary line from the guns still for sale, for example "16 guns, $100 to $850". The filter bar puts
     // the live count and the Clear button in it.
     var summary = null;
     if (name === 'Guns' && items.length) {
-      var prices = items.map(function (i) { return Number(i.price); }).filter(function (n) { return isFinite(n) && n > 0; });
+      var prices = items.filter(function (i) { return !isSold(i); }).map(function (i) { return Number(i.price); }).filter(function (n) { return isFinite(n) && n > 0; });
       summary = el('p', 'cat-sub');
       if (prices.length > 1) summary.appendChild(el('span', 'range', ', ' + money(Math.min.apply(null, prices)) + ' to ' + money(Math.max.apply(null, prices))));
       head.appendChild(summary);
@@ -446,10 +476,10 @@
 
     if (name === 'Guns') sec.appendChild(howToBuy(true));
 
-    // With no items to show (Purses for now), the note and PayPal line sit in one calm panel.
+    // With no items to show, the "coming soon" note and PayPal line sit in one calm panel.
     var holder = items.length ? sec : el('div', 'cat-panel');
     var noteText = config.categoryNotes && config.categoryNotes[name];
-    if (noteText) holder.appendChild(el('p', 'coming-soon', noteText));
+    if (noteText && !items.length) holder.appendChild(el('p', 'coming-soon', noteText));
 
     // Purses: show the PayPal address (one config value). Never shown for guns.
     // With no purse listed there is nothing to pay for, so the pay button waits for the first one.
@@ -512,7 +542,7 @@
       var slide = el('button', 'slide');
       slide.type = 'button';
       slide.setAttribute('aria-label', 'Zoom photo ' + (i + 1) + ' of ' + photos.length);
-      slide.appendChild(photoImg(src, i === 0 ? name : name + ', second photo', true));
+      slide.appendChild(photoImg(src, i === 0 ? name : name + ', photo ' + (i + 1), true));
       slide.addEventListener('click', function () { openLightbox(src, name); });
       gallery.appendChild(slide);
 
@@ -528,7 +558,7 @@
         gthumbs.appendChild(tb);
       }
     });
-    if (item.status === 'sold') gallery.appendChild(el('span', 'badge sold', 'Sold'));
+    if (isSold(item)) gallery.appendChild(el('span', 'badge sold', 'SOLD'));
 
     info.innerHTML = '';
     if (item.example) info.appendChild(el('span', 'badge example inline', 'Placeholder'));
@@ -563,7 +593,7 @@
     shareRow.appendChild(shareDone);
     info.appendChild(shareRow);
 
-    if (item.status === 'sold') {
+    if (isSold(item)) {
       info.appendChild(el('p', 'pill muted big', 'Sold'));
     } else if (isGun(item)) {
       info.appendChild(howToBuy(false));

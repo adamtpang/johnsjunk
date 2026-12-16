@@ -17,8 +17,8 @@ Paste the answers here. Blank means "not answered yet": keep the current behavio
 ```
 1. Buyer contact (phone number, and call, text or both):
 2. Pickup rules (meeting area, days and times, bill of sale):
-3. FN Five-seveN: still has it? Photo available?
-4. FN 509 FDE with TLR-4: separate gun, or the FNX-45 Tactical counted twice?
+3. FN Five-seveN (listed): generation, magazines, box, wear?
+4. FN 509 Compact FDE with TLR-4 (listed): exact model, caliber, magazines, box, holster?
 5. Any other guns or accessories not on the site yet:
 6. Custom SIG P320: factory Spectre Comp ($950) or own build (about $600)?
 7. Kimber Ultra CDP: answered. Uncle John set it at $1,000 on December 11, 2026.
@@ -29,7 +29,7 @@ Paste the answers here. Blank means "not answered yet": keep the current behavio
 12. Caliber of the Staccato C2:
 13. Caliber of the custom SIG P320:
 14. Scopes and optics stay with their guns? (current rule: yes)
-15. Purses from Auntie Ange (photos and prices, or "not ready"):
+15. Purses from Auntie Ange (11 listed): names, sizes and condition confirmed, pickup or shipping?
 16. Anything else from Adam:
 ```
 
@@ -49,8 +49,8 @@ Price floors, if Uncle John gives them, are private. Never put them on the site 
 
 ## Where things stand today
 
-- `main` is at `b8a1965` (PR #1 merged on December 11, 2026). 42 guns are live, all available, adding up to $37,055: 21 handguns ($13,700) and 21 long guns ($23,355). Prices run from $100 to $4,275.
-- The 4 example purses are hidden (`"hidden": true`), and the Purses shop says "Purses coming soon".
+- 44 guns are listed: 41 available, adding up to $33,955 (21 handguns, 20 long guns), and 3 sold (FN SCAR 17S, Ruger GP100, SIG Sauer P365). Available prices run from $100 to $4,275.
+- 11 Louis Vuitton purses are listed, adding up to $5,060. The 4 example purses are hidden (`"hidden": true`).
 - Guns and Purses are two shops behind a switch in the header: a dark, compact Guns page and a light Purses page.
 - The Guns page has a sticky filter bar (search by model, Brand, Caliber, Sort, live count, Clear) and a detail view per item (gallery, zoom, Share, shareable `#<item id>` links, how-to-buy box).
 - Every gun has a zoomed-out, upright display photo with serial numbers covered. 5 handguns also have a second display photo (`photoDetail`).
@@ -100,14 +100,14 @@ Keep the current two-shop look unless Adam says otherwise. Make the site complet
    - Purses: paid by PayPal to Auntie Ange.
    - Sold items are marked "Sold".
 7. **Contact in config.** If a contact number is given, put it in `gunsContact` in `config.json` and show it as tap-to-call and tap-to-text links.
-8. **Apply the answered details.** Add calibers, condition, boxes, magazines and extras to `items.json` only as answered. If the FN Five-seveN or FN 509 is confirmed and a masked, zoomed-out, upright photo is in the repo, add it. If there is no such photo, do not add the gun, and list it in your final report as still missing.
-9. **Purses.** If Auntie Ange's purse photos and prices are ready and in the repo, replace the example purses with real ones and remove the "Purses coming soon" note. If not, keep the 4 example purses hidden and the "Purses coming soon" note as they are. Build the Purses shop so real purses drop in cleanly later, each with its own "Pay with PayPal" button.
+8. **Apply the answered details.** Add calibers, condition, boxes, magazines and extras to `items.json` only as answered. The FN Five-seveN and FN 509 Compact are already listed.
+9. **Purses.** 11 real purses are listed. Apply Auntie Ange's answers to their names, sizes and notes. Keep the 4 example purses hidden.
 10. **Accessibility.** Keep labels, visible focus, `aria-live` on the count, keyboard support in the detail view, and alt text that is only the item name.
 11. **Docs.** Update HANDOFF.md, README.md and the docs/ files so they match what you built.
 
 ## Done when
 
-- All 42 guns show (plus any confirmed new gun that has a proper photo), with prices exactly as in `items.json` unless Adam approved a change.
+- All 44 guns show, sold ones last with a SOLD badge (plus any confirmed new gun that has a proper photo), with prices exactly as in `items.json` unless Adam approved a change.
 - Search, Brand, Caliber, Handguns / Long guns, price range, Sort, count and Clear all work on a phone and on desktop.
 - Each detail view shows the full photo, known specs and extras, and the inquiry buttons when a contact exists.
 - A buyer can select several guns and send one inquiry text.

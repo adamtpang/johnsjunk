@@ -117,7 +117,7 @@
     "photoDetail": "photos/gun-ruger-gp100-detail.jpg",
     "condition": "ask",
     "notes": ".357 Magnum revolver. Stainless, rubber grip.",
-    "status": "available",
+    "status": "sold",
     "example": false,
     "brand": "Ruger",
     "caliber": ".357 Magnum"
@@ -175,7 +175,7 @@
     "photo": "photos/gun-sig-p365.jpg",
     "condition": "ask",
     "notes": "9mm subcompact pistol.",
-    "status": "available",
+    "status": "sold",
     "example": false
   },
   {
@@ -508,7 +508,7 @@
     "photo": "photos/gun-fn-scar-17s.jpg",
     "condition": "ask",
     "notes": "7.62x51, with scope and bipod.",
-    "status": "available",
+    "status": "sold",
     "example": false
   },
   {
@@ -634,6 +634,159 @@
     "photo": "photos/gun-remington-870.jpg",
     "condition": "ask",
     "notes": "12 gauge pump, wood stock.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-fn-five-seven",
+    "name": "FN Five-seveN 5.7x28",
+    "category": "Guns",
+    "type": "Handgun",
+    "brand": "FN",
+    "caliber": "5.7x28mm",
+    "price": 850,
+    "photo": "photos/gun-fn-five-seven.jpg",
+    "condition": "ask",
+    "notes": "5.7x28mm semi-automatic pistol. Black.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "gun-fn-509-compact",
+    "name": "FN 509 Compact FDE with Streamlight TLR-4",
+    "category": "Guns",
+    "type": "Handgun",
+    "brand": "FN",
+    "caliber": "9mm",
+    "price": 525,
+    "photo": "photos/gun-fn-509-compact-tlr4.jpg",
+    "condition": "ask",
+    "notes": "9mm compact pistol in flat dark earth. Includes the mounted Streamlight TLR-4 light/laser.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "purse-lv-monogram-travel-bag",
+    "name": "Louis Vuitton Monogram travel bag",
+    "category": "Purses",
+    "price": 350,
+    "photo": "photos/purse-lv-monogram-travel-bag.jpg",
+    "condition": "",
+    "notes": "Pre-owned. Monogram canvas with tan leather handles and trim. The leather trim is heavily water-stained.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "purse-lv-epi-blue-soufflot",
+    "name": "Louis Vuitton Epi Soufflot, blue (Toledo), with silk scarf",
+    "category": "Purses",
+    "price": 500,
+    "photo": "photos/purse-lv-epi-blue-soufflot.jpg",
+    "condition": "",
+    "notes": "Pre-owned. Blue Epi leather barrel bag with two handles. Includes the silk scarf tied on the handle.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "purse-lv-idylle-elegie",
+    "name": "Louis Vuitton Monogram Idylle Elegie, brown",
+    "category": "Purses",
+    "price": 575,
+    "photo": "photos/purse-lv-idylle-elegie.jpg",
+    "photos": [
+      "photos/purse-lv-idylle-elegie.jpg",
+      "photos/purse-lv-idylle-elegie-2.jpg"
+    ],
+    "condition": "",
+    "notes": "Pre-owned. Brown Idylle monogram with a push lock and a long shoulder strap.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "purse-lv-neverfull",
+    "name": "Louis Vuitton Monogram Neverfull",
+    "category": "Purses",
+    "price": 750,
+    "photo": "photos/purse-lv-neverfull.jpg",
+    "condition": "",
+    "notes": "Pre-owned. Monogram canvas tote with tan leather handles.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "purse-lv-epi-black-soufflot",
+    "name": "Louis Vuitton Epi Soufflot, black",
+    "category": "Purses",
+    "price": 525,
+    "photo": "photos/purse-lv-epi-black-soufflot.jpg",
+    "condition": "",
+    "notes": "Pre-owned. Black Epi leather barrel bag with two handles.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "purse-lv-go14-red",
+    "name": "Louis Vuitton GO-14 Malletage, red",
+    "category": "Purses",
+    "price": 750,
+    "photo": "photos/purse-lv-go14-red.jpg",
+    "condition": "",
+    "notes": "Pre-owned. Red quilted lambskin with a V clasp and a chain strap.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "purse-lv-marly-dragonne",
+    "name": "Louis Vuitton Monogram Marly Dragonne clutch",
+    "category": "Purses",
+    "price": 150,
+    "photo": "photos/purse-lv-marly-dragonne.jpg",
+    "condition": "",
+    "notes": "Pre-owned. Monogram canvas pouch with a front zip pocket and a wrist strap.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "purse-lv-multicolore-alma",
+    "name": "Louis Vuitton Multicolore Alma, white",
+    "category": "Purses",
+    "price": 650,
+    "photo": "photos/purse-lv-multicolore-alma.jpg",
+    "condition": "",
+    "notes": "Pre-owned. White Multicolore canvas with brown leather top handles.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "purse-lv-multicolore-sarah-wallet",
+    "name": "Louis Vuitton Multicolore Sarah wallet, white",
+    "category": "Purses",
+    "price": 160,
+    "photo": "photos/purse-lv-multicolore-sarah-wallet.jpg",
+    "condition": "",
+    "notes": "Pre-owned. White Multicolore long wallet with a snap button.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "purse-lv-damier-thames",
+    "name": "Louis Vuitton Damier Ebene Thames",
+    "category": "Purses",
+    "price": 575,
+    "photo": "photos/purse-lv-damier-thames.jpg",
+    "condition": "",
+    "notes": "Pre-owned. Damier Ebene canvas shoulder bag with a Louis Vuitton plate on the front.",
+    "status": "available",
+    "example": false
+  },
+  {
+    "id": "purse-lv-compact-zip-wallet",
+    "name": "Louis Vuitton Monogram Compact Zip wallet",
+    "category": "Purses",
+    "price": 75,
+    "photo": "photos/purse-lv-compact-zip-wallet.jpg",
+    "condition": "",
+    "notes": "Pre-owned. Small monogram canvas wallet with a snap tab.",
     "status": "available",
     "example": false
   }

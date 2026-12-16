@@ -1,8 +1,8 @@
 # John's Junk: open questions
 
-Last updated: December 11, 2026. Times are Central Time (CT).
+Last updated: December 16, 2026. Times are Central Time (CT).
 
-Current state: all 42 guns are live on https://johnsjunk.vercel.app (main at `b8a1965`, after PR #1 merged on December 11, 2026 at 1:20 PM CT). They add up to $37,055. The 4 example purses are hidden and say "Purses coming soon".
+Current state: 44 guns are listed, 41 available (adding up to $33,955) and 3 sold. 11 purses are listed, adding up to $5,060. The 4 example purses are hidden.
 
 The questions below are the power-law ones: the few answers that change the site or the sale the most. Most are for Uncle John, to go through when he is home. Paste his answers into the [UNCLE JOHN ANSWERS] slot in docs/FABLE-PROMPT.md.
 
@@ -17,13 +17,13 @@ The questions below are the power-law ones: the few answers that change the site
 5. Is cash the only payment for guns, paid in person? (This is the current rule.)
 6. Will you do a bill of sale for each gun?
 
-### 2. The gap to your estimate, and the guns not listed
+### 2. The gap to your estimate, and the two new guns
 
-Uncle John estimated the whole sale at about $45,000. The 42 listed guns add up to $37,055, a gap of $7,945 (about $7.9k).
+Uncle John estimated the whole sale at about $45,000. The 44 listed guns, sold ones included, add up to $38,430, a gap of $6,570.
 
-7. Do you still have the FN Five-seveN? It is not listed because it has no photo. If yes, we need one zoomed-out photo to list it. Flipping's Texas asking price for it is $850.
-8. Is the FN 509 FDE with TLR-4 a separate gun, or was it the FN FNX-45 Tactical counted twice? No FN 509 shows up in any of the photos. Flipping's Texas asking price for an FN 509 is $525 ($475 if not a Tactical).
-9. Are there any other guns, or accessories sold on their own, that are not on the site yet?
+7. FN Five-seveN: which generation is it, how many magazines, is there an original box, is there any wear to mention, and is $850 okay with you?
+8. FN 509: what is the exact model, is it 9mm, does it come with spare magazines, a box or a holster, and is $525 okay with you? Please also confirm in one line that it is a separate gun from the FN FNX-45 Tactical, and that the TLR-4 light goes with it.
+9. Is anything else still in the safe, guns or accessories, that is not on the site yet?
 10. Does your $45,000 estimate include the purses, or only the guns?
 
 ### 3. Custom SIG P320: factory Spectre Comp or your own build?
@@ -75,9 +75,14 @@ These 3 are the only listed guns with no `caliber` in items.json, so they do not
 
 23. Please confirm every scope, red dot and optic stays with the gun it is on. (This is the current rule.)
 
-## Question for Auntie Ange
+## Questions for Auntie Ange
 
-24. Purse photos and prices, whenever she is ready. Purses are paid by PayPal to Auntie Ange.
+24. Please confirm each purse's name and size, above all the Neverfull (PM, MM or GM), the Thames (PM or GM), the red GO-14, the Alma and the travel bag.
+    - Condition: is there anything to mention on each one, besides the water stains on the travel bag?
+    - What stays with each purse: dust bag, strap, lock and key, the scarf on the blue Soufflot, a Neverfull pouch? These stay in the same listing.
+    - Local pickup only, or will you ship?
+    - Are the listed prices okay with you?
+    - Are more purses coming later?
 
 ## Question for Adam
 
@@ -94,3 +99,5 @@ These 3 are the only listed guns with no `caliber` in items.json, so they do not
 - The items are in New Braunfels, Texas.
 - Guns are cash only, in person. Purses are paid by PayPal to Auntie Ange.
 - Uncle John confirmed the Desert Eagle.
+- The FN Five-seveN and the FN 509 Compact both have photos and are listed. The photos show the FN 509 is a different gun from the FNX-45 Tactical.
+- The FN SCAR 17S, Ruger GP100 and SIG Sauer P365 have sold.

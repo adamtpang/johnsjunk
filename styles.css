@@ -188,7 +188,6 @@ main.wrap { flex: 1 0 auto; }
   body[data-shop="guns"] .item .row { padding-top: 6px; }
   body[data-shop="guns"] .item .price { font-size: 18px; }
   body[data-shop="guns"] .item .row .pill:not(.muted) { display: none; }
-  body[data-shop="guns"] .item .badge.count { right: 6px; bottom: 6px; font-size: 12px; padding: 3px 7px; }
 }
 
 .item { background: var(--card); border-radius: var(--r-card); padding: 0; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-card); transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); -webkit-tap-highlight-color: transparent; }
@@ -205,9 +204,14 @@ main.wrap { flex: 1 0 auto; }
 .photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -1px 0 var(--line); pointer-events: none; }
 .badge { position: absolute; top: 10px; left: 10px; z-index: 2; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 999px; padding: 4px 9px; }
 .badge.example { background: #fff4d6; color: #7a5000; }
-.badge.sold { background: var(--ink); color: var(--on-ink); }
-.badge.count { left: auto; right: 10px; top: auto; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; background: rgba(29, 29, 31, 0.62); color: #fff; text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 12px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.badge.count .ico { width: 13px; height: 13px; stroke-width: 2; }
+.badge.sold { background: var(--ink); color: var(--on-ink); font-size: 14px; letter-spacing: 0.06em; padding: 5px 12px; }
+/* More than one photo on a card: a sideways strip with a dot per photo. */
+.strip { display: flex; width: 100%; height: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.strip img { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.dots { position: absolute; left: 50%; bottom: 8px; z-index: 2; transform: translateX(-50%); display: flex; gap: 5px; padding: 5px 7px; border-radius: 999px; background: rgba(9, 9, 11, 0.6); pointer-events: none; }
+.dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.45); }
+.dots span.on { background: #fff; }
 .badge.inline { position: static; display: inline-block; margin-bottom: 8px; }
 .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .name { font-size: 17px; font-weight: 600; letter-spacing: -0.018em; line-height: 1.25; }
@@ -350,7 +354,6 @@ body[data-shop="guns"] .item .tag { font-size: 12px; font-weight: 500; letter-sp
 body[data-shop="guns"] .item .pill,
 body[data-shop="guns"] .howto-list li.lead,
 body[data-shop="guns"] .howto-list li.lead .ico { color: var(--brass); }
-body[data-shop="guns"] .badge.count { background: rgba(9, 9, 11, 0.72); }
 body[data-shop="guns"] .close { background: rgba(24, 24, 27, 0.86); box-shadow: 0 0 0 1px var(--line); }
 body[data-shop="guns"] .close svg { stroke: var(--ink); }
 body[data-shop="guns"] .close.light { background: rgba(255, 255, 255, 0.15); box-shadow: none; }
@@ -399,6 +402,7 @@ body[data-shop="purses"] .cat-panel .coming-soon { font-family: var(--display); 
 body[data-shop="purses"] .purse-paypal { margin-top: 22px; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 10px; }
 body[data-shop="purses"] .btn.pay { margin-top: 0; min-height: 48px; padding: 0 30px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 500; letter-spacing: 0.01em; box-shadow: 0 1px 2px rgba(91, 52, 58, 0.12), 0 8px 20px rgba(181, 89, 109, 0.22); }
 body[data-shop="purses"] .btn.pay:hover { background: var(--accent-hover); }
+body[data-shop="purses"] .purse-paypal + .grid { margin-top: 26px; }
 body[data-shop="purses"] .pay-later { margin-top: 14px; font-size: 14px; color: var(--muted); }
 body[data-shop="purses"] .pay-to { font-size: 13px; color: var(--muted); }
 body[data-shop="purses"] .name,

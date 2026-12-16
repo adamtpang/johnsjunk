@@ -1,17 +1,20 @@
 # John's Junk: pricing
 
-Last updated: December 11, 2026. All prices are in US dollars.
+Last updated: December 16, 2026. All prices are in US dollars.
 
 ## Where the prices stand
 
-- 42 guns are live on https://johnsjunk.vercel.app (main at `b8a1965`, after PR #1 merged on December 11, 2026): the 16 handguns below, 21 long guns, and 5 more handguns added on December 10, 2026.
+- 44 guns are listed: 41 available and 3 sold. They are the 16 handguns below, 21 long guns, 5 handguns added on December 10, 2026, and the FN Five-seveN and FN 509 Compact added in batch 3.
 - Before the repricing, the 16 handgun list prices added up to **$6,235**.
 - After Adam approved Flipping's opening prices, the 16 handguns added up to **$6,875**.
 - On December 11, 2026, Uncle John set two prices himself: Taurus G2C from $175 to $300, and Springfield XD-S from $275 to $350. The 16 handguns then added up to **$7,075**.
 - Later on December 11, 2026, Uncle John set the Kimber Ultra CDP from $750 to $1,000. The 16 handguns now add up to **$7,325**.
 - The 21 long guns add up to **$23,355**.
 - The 5 handguns added on December 10 add up to **$6,375** (Desert Eagle $1,950, FN FNX-45 Tactical $1,050, SIG P320 $375, Staccato C2 $2,050, custom P320 $950).
-- All 42 listed guns add up to **$37,055**.
+- Those first 42 guns added up to **$37,055**.
+- On December 13, 2026, Uncle John said 3 had sold: FN SCAR 17S ($3,200), Ruger GP100 ($850) and SIG Sauer P365 ($425), **$4,475** at list price. That left 39 available, adding up to **$32,580**.
+- With the Five-seveN ($850) and the FN 509 Compact ($525), the 41 available guns add up to **$33,955**.
+- 11 purses add up to **$5,060**, counted separately. See "Purses" below.
 - Expect sales to close 8 to 10% under the opening prices.
 
 ## How the comps were found
@@ -89,13 +92,32 @@ These were waiting on photos. The photos arrived, and they are now live on the s
 
 - The custom P320 is priced at $950 as a factory Spectre Comp. It would be $600 if it is an owner build. This is pending owner confirmation.
 
-## Two more guns, not listed yet
+## Batch 3 guns
 
-Uncle John estimated the whole sale at about $45,000. The 42 listed guns add up to $37,055, a gap of $7,945 (about $7.9k). Guns that are not listed yet, like the two below, are one possible reason. See docs/OPEN-QUESTIONS.md.
+Uncle John estimated the whole sale at about $45,000. The 44 listed guns, sold ones included, add up to $38,430, a gap of $6,570. See docs/OPEN-QUESTIONS.md.
 
-These are still waiting on photos. Texas asking prices from Flipping:
+Adam approved these prices on December 13, 2026. They come from Flipping's comps and are a ballpark. The family may flag changes, and a change needs Adam's approval.
 
-| Gun | Texas ask |
+| Gun | Price |
 | --- | --- |
 | FN Five-seveN | $850 |
-| FN 509 | $525 ($475 if not a Tactical) |
+| FN 509 Compact FDE with Streamlight TLR-4 | $525 |
+
+## Purses
+
+Approved by Adam on December 13, 2026, from Flipping's comps. Same ballpark rule as the batch 3 guns.
+
+| Purse | Price |
+| --- | --- |
+| Louis Vuitton Monogram travel bag | $350 |
+| Louis Vuitton Epi Soufflot, blue (Toledo), with silk scarf | $500 |
+| Louis Vuitton Monogram Idylle Elegie, brown | $575 |
+| Louis Vuitton Monogram Neverfull | $750 |
+| Louis Vuitton Epi Soufflot, black | $525 |
+| Louis Vuitton GO-14 Malletage, red | $750 |
+| Louis Vuitton Monogram Marly Dragonne clutch | $150 |
+| Louis Vuitton Multicolore Alma, white | $650 |
+| Louis Vuitton Multicolore Sarah wallet, white | $160 |
+| Louis Vuitton Damier Ebene Thames | $575 |
+| Louis Vuitton Monogram Compact Zip wallet | $75 |
+| **Total** | **$5,060** |
