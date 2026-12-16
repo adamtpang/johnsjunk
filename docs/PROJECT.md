@@ -51,6 +51,7 @@ All of this happened on December 8 and 9, 2026.
 - **Dec 13:** Uncle John said the FN SCAR 17S, Ruger GP100 and SIG Sauer P365 had sold. Adam approved prices for the FN Five-seveN, the FN 509 Compact and Auntie Ange's first 11 purses.
 - **Dec 16 (batch 3, branch `batch-3`):** the 3 guns were marked sold, the 2 guns and 11 purses were added, and items with more than one photo got a swipeable strip. 44 guns listed, 41 available, adding up to $33,955. 11 purses, adding up to $5,060.
 - **Dec 16 (branch `purses-luxury`):** Adam picked a new look for Purses from three options: cool grey, black, Tenor Sans, square corners, photos without boxes, and the red GO-14 as the large lead bag. It replaced the blush and rose look. The Guns page did not change.
+- **Dec 16 (branch `purse-cutouts`):** All 12 purse photos now sit on plain grey (223, 225, 227) with a soft shadow, in place of the dotted cloth. Only the background and a thin edge strip changed; stains and wear still show. The earlier photos are in git history at `f546685`.
 - The next step is to get Uncle John's answers (docs/OPEN-QUESTIONS.md) and give Fable the prompt in docs/FABLE-PROMPT.md to make the site complete and comprehensive.
 
 ## Decisions (December 9, 2026)
