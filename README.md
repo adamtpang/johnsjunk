@@ -4,6 +4,8 @@ A simple menu of family items for sale, at [johnsjunk.vercel.app](https://johnsj
 
 Categories for now, in page order: Guns and Purses. Electronics and Comic Books are paused and can be added back later (see below).
 
+Each shop has its own link: [johnsjunk.vercel.app/guns](https://johnsjunk.vercel.app/guns) and [johnsjunk.vercel.app/purses](https://johnsjunk.vercel.app/purses). `vercel.json` serves the same page for both, so a new category needs a line there too. Older `#guns`, `#purses` and `#<item id>` links still work.
+
 Purses get a **Pay with PayPal** button. Guns are cash only, in person, with no online payment.
 
 It is a plain static site: HTML, CSS and JavaScript, no build step. As of December 16, 2026, the Guns shop lists 44 guns: 41 available, adding up to $33,955, and 3 sold. Each has a real photo with serial numbers covered. The Purses shop lists 11 purses, adding up to $5,060. The placeholder purse items are still in `items.json`, marked `"hidden": true`.

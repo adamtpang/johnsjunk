@@ -615,7 +615,7 @@
     var shareDone = el('span', 'share-done');
     shareDone.setAttribute('aria-live', 'polite');
     shareBtn.addEventListener('click', function () {
-      var url = location.origin + location.pathname + '#' + encodeURIComponent(item.id);
+      var url = location.origin + '/' + slug(item.category) + '#' + encodeURIComponent(item.id);
       if (navigator.share) {
         navigator.share({ title: name, url: url }).catch(function () {});
       } else if (navigator.clipboard) {
@@ -691,7 +691,7 @@
     if (!dlg.open) return;
     if (openedInPage) {
       openedInPage = false;
-      history.back(); // the hashchange handler closes the view
+      history.back(); // the route handler closes the view
     } else {
       history.replaceState(null, '', location.pathname + location.search);
       hideDetail();
@@ -781,10 +781,20 @@
     if (changed && scroll) window.scrollTo(0, 0);
   }
 
-  function routeHash(initial) {
+  // Each shop has its own address: /guns and /purses (vercel.json serves this same page for both).
+  // An open item adds its id, for example /guns#gun-kel-tec-ksg. The plain address shows the first shop.
+  function shopInPath() {
+    var s = location.pathname.replace(/^\/+|\/+$/g, '');
+    return shops.indexOf(s) !== -1 ? s : null;
+  }
+
+  function route(initial) {
     var id = decodeURIComponent(location.hash.slice(1));
     if (id && itemsById[id]) {
-      setShop(slug(itemsById[id].category), false);
+      var shop = slug(itemsById[id].category);
+      // Older links look like /#gun-kel-tec-ksg. They still open, and the address is tidied.
+      if (shopInPath() !== shop) history.replaceState(null, '', '/' + shop + '#' + id);
+      setShop(shop, false);
       if (!dlg.open) openedInPage = !initial;
       showDetail(id);
       return;
@@ -794,8 +804,9 @@
         openedInPage = false;
         hideDetail();
       }
-      // Closing an item keeps its shop; a bare address opens the first shop.
-      if (id || !currentShop) setShop(id || shops[0], !initial);
+      // Older links look like /#purses. They still open, and the address is tidied.
+      if (id) history.replaceState(null, '', '/' + id);
+      setShop(shopInPath() || shops[0], !initial);
       return;
     }
     if (dlg.open) {
@@ -807,7 +818,20 @@
       if (target && initial) target.scrollIntoView();
     }
   }
-  window.addEventListener('hashchange', function () { routeHash(false); });
+  window.addEventListener('hashchange', function () { route(false); });
+  window.addEventListener('popstate', function () { route(false); });
+
+  // The shop tabs and the logo switch shops without reloading the page.
+  document.querySelector('.top').addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!shops.length) return; // not loaded yet: follow the link normally
+    e.preventDefault();
+    var path = a.getAttribute('href');
+    if (location.pathname !== path || location.hash) history.pushState(null, '', path);
+    route(false);
+    window.scrollTo(0, 0);
+  });
 
   /* ---------- Load ---------- */
 
@@ -843,15 +867,15 @@
       if (!list.length && !hasNote) return;
       list.forEach(function (i) { if (i.id) itemsById[i.id] = i; });
       var a = el('a', null, cat);
-      a.href = '#' + slug(cat);
+      a.href = '/' + slug(cat);
       a.dataset.shop = slug(cat);
       nav.appendChild(a);
       shops.push(slug(cat));
       menu.appendChild(renderCategory(cat, list));
     });
 
-    routeHash(true);
-    if (!currentShop) setShop(shops[0], false);
+    route(true);
+    if (!currentShop) setShop(shopInPath() || shops[0], false);
   }).catch(function (err) {
     document.getElementById('menu').appendChild(el('p', 'meta', err.message));
   });
