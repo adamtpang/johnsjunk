@@ -66,6 +66,18 @@
   // Display only: search, alt text and the data still use the plain name.
   function displayName(s) { return String(s).replace(/-/g, String.fromCharCode(0x2011)); }
 
+  // The item name as a heading. On purses the maker gets its own small line, so the bag's own name leads.
+  var MAKERS = /^(Louis Vuitton) (.+)$/;
+  function nameHeading(tag, cls, item) {
+    var name = item.name || 'Untitled item';
+    var made = !isGun(item) && MAKERS.exec(name);
+    if (!made) return el(tag, cls, displayName(name));
+    var h = el(tag, cls);
+    h.appendChild(el('span', 'maker', made[1] + ' '));
+    h.appendChild(document.createTextNode(displayName(made[2])));
+    return h;
+  }
+
   function isSold(item) { return item.status === 'sold'; }
 
   // Every photo of an item, in order: the `photos` list if it has one, otherwise
@@ -210,7 +222,7 @@
     card.appendChild(photo);
 
     var body = el('div', 'body');
-    body.appendChild(el('h3', 'name', displayName(item.name || 'Untitled item')));
+    body.appendChild(nameHeading('h3', 'name', item));
     var t = tags(item);
     if (t) body.appendChild(t);
     var cond = realCondition(item);
@@ -472,6 +484,14 @@
       if (prices.length > 1) summary.appendChild(el('span', 'range', ', ' + money(Math.min.apply(null, prices)) + ' to ' + money(Math.max.apply(null, prices))));
       head.appendChild(summary);
     }
+    // Purses: the same kind of summary, for example "11 pieces, pre-owned, $75 to $750".
+    if (name === 'Purses' && items.length) {
+      var open = items.filter(function (i) { return !isSold(i); });
+      var asks = open.map(function (i) { return Number(i.price); }).filter(function (n) { return isFinite(n) && n > 0; });
+      var line = open.length + (open.length === 1 ? ' piece' : ' pieces') + ', pre-owned';
+      if (asks.length > 1) line += ', ' + money(Math.min.apply(null, asks)) + ' to ' + money(Math.max.apply(null, asks));
+      head.appendChild(el('p', 'cat-sub', line));
+    }
     sec.appendChild(head);
 
     if (name === 'Guns') sec.appendChild(howToBuy(true));
@@ -486,7 +506,7 @@
     if (name === 'Purses' && !items.length && config.paypal && config.paypal.value) {
       holder.appendChild(el('p', 'pay-later', 'Purses will be paid by PayPal.'));
     } else if (name === 'Purses' && config.paypal && config.paypal.value && config.paypal.type === 'email') {
-      // A rose button, with the PayPal address in small text underneath so buyers can check it.
+      // A button in the title row, with the PayPal address in small text underneath so buyers can check it.
       var ppEmail = String(config.paypal.value).trim();
       var pp = el('div', 'purse-paypal');
       var pa = el('a', 'btn pay', 'Pay with PayPal');
@@ -495,18 +515,31 @@
       pa.rel = 'noopener';
       pp.appendChild(pa);
       pp.appendChild(el('p', 'pay-to', 'PayPal: ' + ppEmail));
-      holder.appendChild(pp);
+      head.appendChild(pp);
     }
     if (holder !== sec && holder.children.length) sec.appendChild(holder);
 
     if (items.length) {
       var grid = el('div', 'grid');
       items.forEach(function (it) { grid.appendChild(renderItem(it)); });
+      // One purse leads, shown large and first. If it is sold, the first one still for sale leads.
+      if (name === 'Purses') {
+        var leadItem = items.filter(function (i) { return i.id === config.leadPurse && !isSold(i); })[0] ||
+          items.filter(function (i) { return !isSold(i); })[0];
+        if (leadItem) {
+          var lead = grid.children[items.indexOf(leadItem)];
+          lead.classList.add('lead');
+          // It is shown large, so it uses the full-size photo instead of the small card copy.
+          var leadImg = lead.querySelector('img');
+          if (leadImg) leadImg.src = photosOf(leadItem)[0];
+          grid.insertBefore(lead, grid.firstChild);
+        }
+      }
       if (name === 'Guns') {
         sec.appendChild(buildGunFilters(items, grid, sec, summary));
       } else {
-        var first = grid.querySelector('img');
-        if (first) first.loading = 'eager';
+        // The first six photos cover the first screen, so they load right away.
+        Array.prototype.slice.call(grid.querySelectorAll('img'), 0, 6).forEach(function (img) { img.loading = 'eager'; });
       }
       sec.appendChild(grid);
     }
@@ -562,7 +595,7 @@
 
     info.innerHTML = '';
     if (item.example) info.appendChild(el('span', 'badge example inline', 'Placeholder'));
-    var h = el('h2', 'dname', displayName(name));
+    var h = nameHeading('h2', 'dname', item);
     h.id = 'detail-name';
     info.appendChild(h);
     var t = tags(item);
@@ -600,11 +633,11 @@
     } else {
       var link = paypalLink(config.paypal, item);
       if (link) {
-        var a = el('a', 'btn', 'Buy with PayPal');
+        var a = el('a', 'btn buy', 'Buy with PayPal');
         a.href = link;
         a.target = '_blank';
         a.rel = 'noopener';
-        info.appendChild(a);
+        info.insertBefore(a, shareRow);
       }
     }
     gallery.scrollLeft = 0;

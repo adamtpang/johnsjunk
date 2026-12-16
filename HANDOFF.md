@@ -10,7 +10,7 @@ John's Junk is Uncle John's family sale menu, at https://johnsjunk.vercel.app. T
 
 - **44 guns are listed** (23 handguns, 21 long guns). **41 are available**, adding up to $33,955: 21 handguns ($13,800) and 20 long guns ($20,155). **3 are sold** ($4,475): FN SCAR 17S, Ruger GP100 and SIG Sauer P365.
 - **11 Louis Vuitton purses are listed**, adding up to $5,060. They are counted separately from the guns. The 4 example purses are still in items.json with `"hidden": true`.
-- Guns and Purses are two separate pages behind a Guns / Purses switch in the header. The Guns page is dark and compact. The Purses page is light, with a rose "Pay with PayPal" button.
+- Guns and Purses are two separate pages behind a Guns / Purses switch in the header. The Guns page is dark and compact. The Purses page is a cool grey gallery: Tenor Sans for names and titles, square corners, no boxes, a black "Pay with PayPal" button, and one large lead bag set by `leadPurse` in `config.json`.
 - Prices are $100 to $4,275.
 
 ## Current features on main

@@ -114,6 +114,8 @@ Any non-gun category gets the PayPal button automatically. Only the `Guns` categ
 
 ## "Coming soon" note for a category
 
+`leadPurse` in `config.json` is the `id` of the purse shown first and large on the Purses page. If that purse is sold or the id is wrong, the first purse still for sale leads instead.
+
 `categoryNotes` in `config.json` sets a short note that shows under a category heading while that category has no visible items:
 
 ```json
