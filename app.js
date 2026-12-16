@@ -232,9 +232,9 @@
     var row = el('div', 'row');
     var p = money(item.price);
     row.appendChild(el('span', 'price' + (p ? '' : ' tbd'), priceText(item)));
-    if (sold) row.appendChild(el('span', 'pill muted', 'Sold'));
-    else if (isGun(item)) row.appendChild(el('span', 'pill', 'Cash only'));
-    else row.appendChild(el('span', 'pill', 'Details'));
+    // A sold card already has the SOLD badge on its photo, so the row keeps just the price.
+    if (!sold && isGun(item)) row.appendChild(el('span', 'pill', 'Cash only'));
+    else if (!sold) row.appendChild(el('span', 'pill', 'Details'));
     body.appendChild(row);
     card.appendChild(body);
     return card;
@@ -754,7 +754,7 @@
 
   var shops = [];      // slugs in config order, for example ['guns', 'purses']
   var currentShop = null;
-  var THEME_COLOR = { guns: '#09090b', purses: '#fbf7f4' };
+  var THEME_COLOR = { guns: '#09090b', purses: '#e9eaeb' };
 
   function setShop(name, scroll) {
     if (shops.indexOf(name) === -1) name = shops[0];
@@ -778,10 +778,12 @@
     });
     var tc = document.querySelector('meta[name="theme-color"]');
     if (tc) tc.setAttribute('content', THEME_COLOR[name] || '#ffffff');
+    var label = document.querySelector('#catnav a[data-shop="' + name + '"]');
+    document.title = (label ? label.textContent + ' | ' : '') + (config.siteName || "John's Junk");
     if (changed && scroll) window.scrollTo(0, 0);
   }
 
-  // Each shop has its own address: /guns and /purses (vercel.json serves this same page for both).
+  // Each shop has its own address: /guns and /purses (guns.html and purses.html, made by tools/make-pages.py).
   // An open item adds its id, for example /guns#gun-kel-tec-ksg. The plain address shows the first shop.
   function shopInPath() {
     var s = location.pathname.replace(/^\/+|\/+$/g, '');
@@ -847,7 +849,6 @@
     var items = Array.isArray(res[1]) ? res[1] : [];
 
     if (config.siteName) {
-      document.title = config.siteName;
       document.querySelector('.brand-name').textContent = config.siteName;
     }
     // Placeholder note at the top and in the footer: only if a visible item is a placeholder.

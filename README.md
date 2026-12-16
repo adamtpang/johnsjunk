@@ -4,7 +4,7 @@ A simple menu of family items for sale, at [johnsjunk.vercel.app](https://johnsj
 
 Categories for now, in page order: Guns and Purses. Electronics and Comic Books are paused and can be added back later (see below).
 
-Each shop has its own link: [johnsjunk.vercel.app/guns](https://johnsjunk.vercel.app/guns) and [johnsjunk.vercel.app/purses](https://johnsjunk.vercel.app/purses). `vercel.json` serves the same page for both, so a new category needs a line there too. Older `#guns`, `#purses` and `#<item id>` links still work.
+Each shop has its own link: [johnsjunk.vercel.app/guns](https://johnsjunk.vercel.app/guns) and [johnsjunk.vercel.app/purses](https://johnsjunk.vercel.app/purses). Each is its own small file (`guns.html`, `purses.html`) so a shared link shows the right title and picture. After editing `index.html`, run `python tools/make-pages.py` to remake them. A new category needs an entry in that script too. Older `#guns`, `#purses` and `#<item id>` links still work.
 
 Purses get a **Pay with PayPal** button. Guns are cash only, in person, with no online payment.
 
@@ -15,6 +15,7 @@ It is a plain static site: HTML, CSS and JavaScript, no build step. As of Decemb
 | File | What it does |
 | --- | --- |
 | `index.html` | The page. |
+| `guns.html`, `purses.html` | Copies of the page with their own title and link preview. Made by `tools/make-pages.py`, do not edit by hand. |
 | `styles.css` | The look: a dark Guns shop and a light Purses shop, minimal, mobile first. |
 | `app.js` | Loads the data and draws the menu and PayPal links. |
 | `config.json` | Site name, tagline, the list of categories to show, the one PayPal value, and the guns contact. |
